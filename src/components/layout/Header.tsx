@@ -36,9 +36,13 @@ export function Header({ onOpenSearch, onToggleMobileMenu }: HeaderProps) {
           </button>
 
           <Link to="/" className="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-white shrink-0">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1e40af] text-xs font-extrabold text-white shadow-xs">
-              UF
-            </span>
+            <img
+              src="/uiforge-logo.png"
+              alt="UIForge Logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-contain shadow-xs"
+            />
             <span className="text-[15px] font-bold">UIForge</span>
             <span className="hidden rounded-md border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300 sm:inline-block">
               v1.0.3
