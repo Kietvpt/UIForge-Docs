@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
+import { useThemeEngine } from '@kietvpt/uiforge-core'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -9,7 +10,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
 })
@@ -19,9 +20,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem('uiforge-docs-theme') as ThemeMode | null
       if (saved === 'light' || saved === 'dark') return saved
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      return 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
 
@@ -29,7 +30,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
     root.setAttribute('data-theme', theme)
+    root.setAttribute('data-uf-mode', theme)
+    root.style.colorScheme = theme
     try {
+      useThemeEngine.getState().updateTheme({ mode: theme })
       localStorage.setItem('uiforge-docs-theme', theme)
     } catch {
       // ignore storage errors

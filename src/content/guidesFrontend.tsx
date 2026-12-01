@@ -56,12 +56,12 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
       return (
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. Cài đặt Frontend (@kietvpt/uiforge-core)' : '1. Frontend Installation (@kietvpt/uiforge-core)'}
+            {isVi ? '1. Cài đặt Frontend (@kietvpt/uiforge-core v1.0.3)' : '1. Frontend Installation (@kietvpt/uiforge-core v1.0.3)'}
           </h2>
           <p>
             {isVi
-              ? 'Cấu hình file .npmrc trỏ về GitHub Packages (dùng biến môi trường GITHUB_TOKEN — tuyệt đối không commit token thật vào Git):'
-              : 'Configure .npmrc to point @kietvpt to GitHub Packages (use GITHUB_TOKEN env var — never commit raw PAT tokens):'}
+              ? 'Cấu hình file .npmrc trỏ về GitHub Packages (dùng biến môi trường GITHUB_TOKEN — tuyệt đối không commit token thật vào Git) hoặc dùng gói offline .tgz trong thư mục packages/:'
+              : 'Configure .npmrc to point @kietvpt to GitHub Packages (use GITHUB_TOKEN env var — never commit raw PAT tokens), or install from an offline packages/*.tgz tarball:'}
           </p>
           <CodeBlock
             language="ini"
@@ -71,8 +71,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
           />
           <CodeBlock
             language="bash"
-            title="Install Package & Peer Dependencies"
-            code={`npm install @kietvpt/uiforge-core react react-dom zustand axios zod lucide-react @tanstack/react-query @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`}
+            title="Install Package & Peer Dependencies (v1.0.3)"
+            code={`npm install @kietvpt/uiforge-core@1.0.3 react react-dom zustand axios zod lucide-react @tanstack/react-query @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`}
           />
           <CodeBlock
             language="tsx"
@@ -113,6 +113,80 @@ docker compose up -d --build
 # Hoặc SQL Server 2022
 docker compose --profile sqlserver up -d --build`}
           />
+        </div>
+      )
+
+    case 'theme-multishell':
+      return (
+        <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p>
+            {isVi
+              ? 'Từ phiên bản v1.0.3, UIForge Core tích hợp sẵn Dynamic Theme Engine (useThemeEngine) và hệ thống 4 kiểu bố cục điều hướng (Multi-Shell Layout) chuyển đổi tức thì 0ms qua CSS Variables (--uf-*). Mọi cấu hình được lưu bền vững vào localStorage và đồng bộ lên Backend (/api/core/user-settings).'
+              : 'Starting in v1.0.3, UIForge Core ships with a 0ms CSS-Variable Dynamic Theme Engine (useThemeEngine) and 4 switchable Multi-Shell Navigation Layouts, persisted to localStorage and synced with /api/core/user-settings.'}
+          </p>
+
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {isVi ? '1. 4 Kiểu Bố Cục Điều Hướng (shellLayout)' : '1. Four Multi-Shell Navigation Layouts'}
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
+                <tr>
+                  <th className="px-4 py-3">shellLayout</th>
+                  <th className="px-4 py-3">{isVi ? 'Mô tả & Ứng dụng phù hợp' : 'Description & Best Fit'}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">sidebar-left</td>
+                  <td className="px-4 py-3">{isVi ? 'Sidebar cây phân tầng bên trái (chuẩn ERP truyền thống, hỗ trợ kéo thả nhóm).' : 'Classic left hierarchical sidebar tree with drag-and-drop grouping.'}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">top-nav</td>
+                  <td className="px-4 py-3">{isVi ? 'Đưa toàn bộ menu lên thanh ngang TopNav kèm dropdown Portal — ẩn hoàn toàn Leftbar để tối ưu 100% chiều ngang cho DataGrid nhiều cột.' : 'Horizontal top menu with Portal dropdowns — hides Leftbar for 100% canvas width.'}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">dual-rail</td>
+                  <td className="px-4 py-3">{isVi ? 'Thanh icon phân hệ 56px cố định bên trái + Submenu tự động lọc theo Module đang chọn.' : 'Fixed 56px icon rail + contextual submenu scoped to the active module.'}</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">mix-header</td>
+                  <td className="px-4 py-3">{isVi ? 'Chọn phân hệ lớn ở Header trên + danh sách màn hình con nằm ở Sidebar trái.' : 'Top-bar module switcher combined with a scoped left submenu.'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {isVi ? '2. Cấu hình White-Label & Theme mặc định cho Host App' : '2. White-Label Branding & Host Default Theme'}
+          </h2>
+          <CodeBlock
+            language="tsx"
+            title="src/main.tsx (Host App)"
+            code={`import { setDefaultTheme } from '@kietvpt/uiforge-core'
+
+setDefaultTheme({
+  mode: 'light',                // 'light' | 'dark'
+  shellLayout: 'sidebar-left',  // 'sidebar-left' | 'top-nav' | 'dual-rail' | 'mix-header'
+  sidebarTheme: 'dark',         // 'dark' | 'light' | 'tinted'
+  primaryColor: '#1e40af',      // Màu thương hiệu khách hàng (Cobalt ERP)
+  density: 'standard',          // 'compact' | 'standard' | 'comfortable'
+  radius: 'modern',             // 'sharp' | 'modern' | 'soft'
+  surfaceStyle: 'bordered',     // 'bordered' | 'elevated'
+  formLabelPosition: 'top',     // 'default' | 'left' | 'top' | 'bottom'
+  branding: {
+    appName: 'Acme Logistics ERP',
+    appSubtitle: 'Supply Chain Operations',
+    logoMark: 'AL',
+  },
+})`}
+          />
+
+          <Callout type="info" title={isVi ? 'Phân quyền cấu hình Giao diện (Dev vs End-User)' : 'Theme Governance (Dev vs End-User)'}>
+            {isVi
+              ? 'Mọi người dùng (kể cả nhân viên vận hành) đều có nút chuyển nhanh Light / Dark Mode trên TopNav. Riêng bảng tùy biến giao diện tổng (ThemeCustomizerDrawer — đổi 4 Shell Layouts, màu thương hiệu, White-Label, mật độ, bo góc, vị trí nhãn Form) chỉ hiển thị cho vai trò Dev.'
+              : 'All users can toggle Light/Dark mode on TopNav. The global Theme Studio Drawer (4 Shell Layouts, White-Label, Density, Radius, Form Label Position) is restricted strictly to the Dev role.'}
+          </Callout>
         </div>
       )
 

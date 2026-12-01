@@ -35,29 +35,44 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
 }`}
           />
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Program.cs</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {isVi ? 'Program.cs (v1.0.3 — Hangfire-Style Auto-Schema Bootstrapper)' : 'Program.cs (v1.0.3 — Hangfire-Style Auto-Schema Bootstrapper)'}
+          </h2>
+          <p>
+            {isVi
+              ? 'Từ v1.0.3, bạn không cần viết tay bất kỳ câu SQL khởi tạo bảng nào trong Program.cs. Chỉ cần gọi AddUIForgeCore<AppDbContext>() và UseUIForgeAutoSchemaAsync() — Core sẽ tự động đồng bộ toàn bộ bảng lõi + bảng nghiệp vụ trên PostgreSQL, SQL Server hoặc SQLite.'
+              : 'Starting in v1.0.3, zero raw SQL is needed in Program.cs. Call AddUIForgeCore<AppDbContext>() and UseUIForgeAutoSchemaAsync() to auto-bootstrap all core and domain tables on PostgreSQL, SQL Server, or SQLite.'}
+          </p>
           <CodeBlock
             language="csharp"
-            title="Program.cs"
-            code={`builder.Services.AddDbContext<AppDbContext>((sp, opts) => {
-    var http = sp.GetRequiredService<IHttpContextAccessor>().HttpContext;
-    var branch = http?.User?.FindFirst("branch")?.Value
-                 ?? http?.Request.Headers["X-Branch"].FirstOrDefault();
-    opts.UseUIForgeDatabase(builder.Configuration, branch);
+            title="Program.cs (v1.0.3)"
+            code={`builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration, opts =>
+{
+    opts.AutoMigrateSchema = true;
+    opts.SeedDefaultAdmin = true;
+    opts.SeedDefaultRoles = true;
 });
-
-builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
 builder.Services.AddUIForgeJwtAuthentication(builder.Configuration);
 builder.Services.AddControllers().AddUIForgeControllers();
 builder.Services.AddSignalR();
-builder.Services.AddHostedService<ScheduledMaintenanceService>();
 
-// Pipeline
+var app = builder.Build();
+
+// Tự động tạo & nâng cấp Schema đa chi nhánh (PostgreSQL / SQL Server / SQLite)
+await app.UseUIForgeAutoSchemaAsync();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-app.MapHub<UIForgeHub>("/hubs/uiforge");`}
+app.MapHub<UIForgeHub>("/hubs/uiforge");
+app.Run();`}
           />
+
+          <Callout type="info" title={isVi ? 'Bảo mật Enterprise v1.0.3' : 'Enterprise Security Hardening (v1.0.3)'}>
+            {isVi
+              ? 'Mọi Core Controller và UIForgeHub đều bật [Authorize]; RequireEntityPermission hoạt động theo cơ chế Fail-Closed; mật khẩu băm bằng PBKDF2-HMAC-SHA256 kèm tự động nâng cấp hash cũ.'
+              : 'All Core Controllers & UIForgeHub enforce [Authorize]; RequireEntityPermission is fail-closed; passwords use PBKDF2-HMAC-SHA256 with automatic legacy rehash.'}
+          </Callout>
         </div>
       )
 

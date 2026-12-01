@@ -1,32 +1,33 @@
 <!doctype html>
-<html lang="vi" class="dark">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UIForge Docs — Enterprise Low-Code UI Framework</title>
+    <title>UIForge Docs — Enterprise Low-Code UI Framework v1.0.3</title>
     <meta
       name="description"
-      content="Tài liệu chính thức và Live Component Playground cho UIForge Core (@kietvpt/uiforge-core & UIForge.Core .NET 8)."
+      content="Tài liệu chính thức & Live Interactive Playground cho UIForge Core v1.0.3 (@kietvpt/uiforge-core & UIForge.Core .NET 8)."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('uiforge-docs-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved || (prefersDark ? 'dark' : 'light');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.setAttribute('data-uf-mode', theme);
+          document.documentElement.style.colorScheme = theme;
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <body class="antialiased selection:bg-blue-500/20 selection:text-blue-700 dark:selection:text-blue-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

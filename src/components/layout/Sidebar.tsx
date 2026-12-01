@@ -37,15 +37,15 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                 <Link
                   to={path}
                   onClick={onNavigate}
-                  className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition ${
+                  className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
                     active
-                      ? 'bg-indigo-500/12 font-semibold text-indigo-600 dark:text-indigo-400'
+                      ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
                   }`}
                 >
                   <span className="truncate">{t(item.title)}</span>
                   {item.badge && (
-                    <span className="ml-2 shrink-0 rounded bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-indigo-600 dark:text-indigo-300">
+                    <span className="ml-2 shrink-0 rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
                       {item.badge}
                     </span>
                   )}
@@ -80,9 +80,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                     <Link
                       to={path}
                       onClick={onNavigate}
-                      className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition ${
+                      className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition-colors ${
                         active
-                          ? 'bg-indigo-500/12 font-semibold text-indigo-600 dark:text-indigo-400'
+                          ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
                       }`}
                     >

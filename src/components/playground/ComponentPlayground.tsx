@@ -8,7 +8,11 @@ import {
   ForgeSearchModal,
   ForgeTabs,
   ForgeTabStack,
+  useThemeEngine,
   type ComponentNode,
+  type DensityType,
+  type FormLabelPositionType,
+  type RadiusType,
 } from '@kietvpt/uiforge-core'
 import { Code2, Eye, FileJson, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import type { ComponentDocEntry } from '@/registry/types'
@@ -22,6 +26,8 @@ interface ComponentPlaygroundProps {
 
 export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
   const { ui, t } = useI18n()
+  const themeConfig = useThemeEngine((s: any) => s.config)
+  const updateTheme = useThemeEngine((s: any) => s.updateTheme)
   const [activeTab, setActiveTab] = useState<'preview' | 'json' | 'code'>('preview')
   const [node, setNode] = useState<ComponentNode>(() => structuredClone(entry.defaultNode))
   const [jsonDraft, setJsonDraft] = useState('')
@@ -338,12 +344,74 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
         </button>
       </div>
 
+      {/* Live v1.0.3 Core Theme Controls (Density · Radius · Label Position) */}
+      {activeTab === 'preview' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 text-[11px] dark:border-slate-800 dark:bg-[#0d1117]">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1">
+              <span className="font-semibold text-slate-500 dark:text-slate-400">Mật độ:</span>
+              {(['compact', 'standard', 'comfortable'] as DensityType[]).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => updateTheme({ density: d })}
+                  className={`rounded px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                    themeConfig.density === d
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {d === 'compact' ? 'Compact' : d === 'standard' ? 'Standard' : 'Thoáng'}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1">
+              <span className="font-semibold text-slate-500 dark:text-slate-400">Bo góc:</span>
+              {(['sharp', 'modern', 'soft'] as RadiusType[]).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => updateTheme({ radius: r })}
+                  className={`rounded px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                    themeConfig.radius === r
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {r === 'sharp' ? 'Vuông' : r === 'modern' ? 'Chuẩn' : 'Mềm'}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1">
+              <span className="font-semibold text-slate-500 dark:text-slate-400">Nhãn:</span>
+              {(['left', 'top', 'bottom'] as FormLabelPositionType[]).map((pos) => (
+                <button
+                  key={pos}
+                  type="button"
+                  onClick={() => updateTheme({ formLabelPosition: pos })}
+                  className={`rounded px-2 py-0.5 font-medium transition-colors cursor-pointer ${
+                    (themeConfig.formLabelPosition || 'left') === pos
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {pos === 'left' ? 'Trái' : pos === 'top' ? 'Trên' : 'Dưới'}
+                </button>
+              ))}
+            </div>
+          </div>
+          <span className="font-mono text-[10px] text-slate-400">Live @kietvpt/uiforge-core v1.0.3</span>
+        </div>
+      )}
+
       {/* Main Content */}
       {activeTab === 'preview' && (
         <div className={`grid grid-cols-1 ${entry.controls.length > 0 ? 'lg:grid-cols-12' : ''}`}>
           <div
-            className={`playground-grid-bg flex min-h-[240px] items-center justify-center bg-[#0f172a] p-6 text-slate-100 ${
-              entry.controls.length > 0 ? 'lg:col-span-8 lg:border-r lg:border-slate-800' : ''
+            className={`uf-workspace-area playground-grid-bg flex min-h-[260px] items-center justify-center p-6 ${
+              entry.controls.length > 0 ? 'lg:col-span-8 lg:border-r lg:border-slate-200 dark:lg:border-slate-800' : ''
             }`}
           >
             {renderLiveComponent()}

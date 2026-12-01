@@ -34,9 +34,16 @@ declare module '@kietvpt/uiforge-core' {
   export const ForgeSearchModal: ComponentType<any>
   export const UIForgeApp: ComponentType<any>
   export const PermissionGuard: ComponentType<{ node: ComponentNode; children: ReactNode; isEditing?: boolean }>
+  export type DensityType = 'compact' | 'standard' | 'comfortable'
+  export type RadiusType = 'sharp' | 'modern' | 'soft'
+  export type FormLabelPositionType = 'default' | 'left' | 'top' | 'bottom'
+  export type ShellLayoutType = 'sidebar-left' | 'top-nav' | 'dual-rail' | 'mix-header'
+  export type SidebarThemeType = 'dark' | 'light' | 'tinted'
   export const useDataEngine: any
   export const usePermissionEngine: any
   export const useNavigationEngine: any
   export const useRealtimeEngine: any
+  export const useThemeEngine: any
+  export const setDefaultTheme: (theme: Record<string, any>) => void
   export const setApiBaseUrl: (url: string) => void
 }

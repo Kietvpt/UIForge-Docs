@@ -3,7 +3,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* =========================================================================
+   🎨 UIForge Docs — Enterprise Developer Portal Theme (Sora Redesign)
+   Aligned with MASTER.md: Enterprise Cobalt (#1E40AF) + Clean Slate Neutrals
+   Typography: Plus Jakarta Sans + Fira Code (tabular-nums)
+   ========================================================================= */
 :root {
+  color-scheme: light;
   --bg-page: #ffffff;
   --bg-subtle: #f8fafc;
   --bg-surface: #ffffff;
@@ -11,33 +17,36 @@
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
   --text-primary: #0f172a;
-  --text-secondary: #475569;
+  --text-secondary: #334155;
   --text-muted: #64748b;
-  --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.1);
+  --accent: #1e40af;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(30, 64, 175, 0.09);
   --code-bg: #0f172a;
   --code-border: #1e293b;
 }
 
 .dark {
-  --bg-page: #090b10;
-  --bg-subtle: #0d1117;
-  --bg-surface: #111520;
-  --bg-elevated: #171d2c;
+  color-scheme: dark;
+  --bg-page: #0b1120;
+  --bg-subtle: #0f172a;
+  --bg-surface: #111827;
+  --bg-elevated: #1e293b;
   --border-subtle: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.25);
   --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --accent: #818cf8;
-  --accent-soft: rgba(99, 102, 241, 0.16);
-  --code-bg: #0b0f17;
-  --code-border: rgba(148, 163, 184, 0.15);
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --code-bg: #090e1a;
+  --code-border: rgba(148, 163, 184, 0.16);
 }
 
 html,
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-page) !important;
   color: var(--text-primary) !important;
   height: auto !important;
@@ -45,6 +54,7 @@ body {
   overflow-x: hidden !important;
   overflow-y: auto !important;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
@@ -56,10 +66,15 @@ body {
 code,
 pre,
 .font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars */
+/* Sleek subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -68,20 +83,22 @@ pre,
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.55);
 }
 
-/* Playground canvas subtle dot grid */
+/* Playground canvas crisp subtle dot grid (adapts natively to Light & Dark) */
 .playground-grid-bg {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+  background-color: var(--uf-bg-canvas);
+  background-image: radial-gradient(rgba(100, 116, 139, 0.18) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
 .dark .playground-grid-bg {
+  background-color: var(--uf-bg-canvas);
   background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 16px 16px;
 }
