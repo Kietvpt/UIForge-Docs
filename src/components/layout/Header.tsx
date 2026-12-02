@@ -72,7 +72,7 @@ export function Header({ onOpenSearch, onToggleMobileMenu }: HeaderProps) {
         {/* Right: Live Demo + Search + VI/EN + Theme */}
         <div className="flex items-center gap-2 shrink-0">
           <a
-            href="http://uiforgedemo.online/"
+            href="https://uiforgedemo.online/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e40af] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1d4ed8]"
