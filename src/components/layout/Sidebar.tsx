@@ -20,7 +20,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
   const renderGuideGroup = (
     title: string,
-    section: 'getting-started' | 'engines' | 'backend' | 'maintaining'
+    section: 'getting-started' | 'engines' | 'mcp' | 'backend' | 'maintaining'
   ) => {
     const items = GUIDE_PAGES.filter((g) => g.section === section)
     return (
@@ -102,6 +102,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
       </div>
 
       {renderGuideGroup(ui.sidebar.coreEngines, 'engines')}
+      {renderGuideGroup(ui.sidebar.mcpAi, 'mcp')}
       {renderGuideGroup(ui.sidebar.backendCore, 'backend')}
       {renderGuideGroup(ui.sidebar.maintaining, 'maintaining')}
     </aside>

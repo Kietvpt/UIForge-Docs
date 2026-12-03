@@ -1,7 +1,7 @@
 {
   "name": "uiforge-docs",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^5.9.1",
-    "@kietvpt/uiforge-core": "file:./packages/uiforge-core-1.0.4.tgz",
+    "@kietvpt/uiforge-core": "^1.1.3",
     "@mdx-js/react": "^3.1.0",
     "@tanstack/react-query": "^5.104.2",
     "axios": "^1.20.0",

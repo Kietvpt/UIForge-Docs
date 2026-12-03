@@ -12,8 +12,8 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge.Core (.NET 8.0) cung cấp toàn bộ động cơ Metadata động, OData Query, Multi-DB (PostgreSQL / SQL Server / SQLite), Multi-Branch, SignalR và bộ xuất Excel/PDF/DOCX không phụ thuộc thư viện ngoài.'
-              : 'UIForge.Core (.NET 8.0) provides the generic Dynamic Metadata Engine, OData querying, Multi-DB (PostgreSQL / SQL Server / SQLite), Multi-Branch routing, SignalR, and Zero-Dependency Excel/PDF/DOCX generators.'}
+              ? 'UIForge.Core v1.1.3 (.NET 8.0) cung cấp toàn bộ động cơ Metadata động, OData Query, Multi-DB (PostgreSQL / SQL Server / SQLite), Multi-Branch, SignalR Record Locking, Cổng MCP 2025-03-26 tích hợp sẵn và bộ xuất Excel/PDF/DOCX hoàn toàn Zero-Dependency.'
+              : 'UIForge.Core v1.1.3 (.NET 8.0) provides the generic Dynamic Metadata Engine, OData querying, Multi-DB (PostgreSQL / SQL Server / SQLite), Multi-Branch routing, SignalR Record Locking, Built-in MCP 2025-03-26 Server, and Zero-Dependency Excel/PDF/DOCX generators.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">appsettings.json</h2>
@@ -36,16 +36,16 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? 'Program.cs (v1.0.3 — Hangfire-Style Auto-Schema Bootstrapper)' : 'Program.cs (v1.0.3 — Hangfire-Style Auto-Schema Bootstrapper)'}
+            {isVi ? 'Program.cs (v1.1.3 — Auto-Schema + MCP Gateway)' : 'Program.cs (v1.1.3 — Auto-Schema + MCP Gateway)'}
           </h2>
           <p>
             {isVi
-              ? 'Từ v1.0.3, bạn không cần viết tay bất kỳ câu SQL khởi tạo bảng nào trong Program.cs. Chỉ cần gọi AddUIForgeCore<AppDbContext>() và UseUIForgeAutoSchemaAsync() — Core sẽ tự động đồng bộ toàn bộ bảng lõi + bảng nghiệp vụ trên PostgreSQL, SQL Server hoặc SQLite.'
-              : 'Starting in v1.0.3, zero raw SQL is needed in Program.cs. Call AddUIForgeCore<AppDbContext>() and UseUIForgeAutoSchemaAsync() to auto-bootstrap all core and domain tables on PostgreSQL, SQL Server, or SQLite.'}
+              ? 'Chỉ cần 4 dòng cấu hình chuẩn — Core tự động đồng bộ toàn bộ 14 bảng lõi (bao gồm McpApiKeys & PageRevisions) + bảng nghiệp vụ trên PostgreSQL, SQL Server hoặc SQLite, đồng thời bật sẵn endpoint POST /mcp.'
+              : 'With 4 clean wiring calls, Core auto-bootstraps all 14 core tables (including McpApiKeys & PageRevisions) plus domain tables on PostgreSQL, SQL Server, or SQLite, and automatically exposes POST /mcp.'}
           </p>
           <CodeBlock
             language="csharp"
-            title="Program.cs (v1.0.3)"
+            title="Program.cs (UIForge.Core v1.1.3)"
             code={`builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration, opts =>
 {
     opts.AutoMigrateSchema = true;
@@ -53,12 +53,12 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
     opts.SeedDefaultRoles = true;
 });
 builder.Services.AddUIForgeJwtAuthentication(builder.Configuration);
-builder.Services.AddControllers().AddUIForgeControllers();
+builder.Services.AddControllers().AddUIForgeControllers(); // Bao gồm McpGatewayController (/mcp)
 builder.Services.AddSignalR();
 
 var app = builder.Build();
 
-// Tự động tạo & nâng cấp Schema đa chi nhánh (PostgreSQL / SQL Server / SQLite)
+// Tự động tạo & nâng cấp 14 bảng lõi + bảng nghiệp vụ đa chi nhánh
 await app.UseUIForgeAutoSchemaAsync();
 
 app.UseAuthentication();
@@ -68,10 +68,10 @@ app.MapHub<UIForgeHub>("/hubs/uiforge");
 app.Run();`}
           />
 
-          <Callout type="info" title={isVi ? 'Bảo mật Enterprise v1.0.3' : 'Enterprise Security Hardening (v1.0.3)'}>
+          <Callout type="info" title={isVi ? 'Bảo mật Enterprise Fail-Closed (v1.1.3)' : 'Enterprise Fail-Closed Security (v1.1.3)'}>
             {isVi
-              ? 'Mọi Core Controller và UIForgeHub đều bật [Authorize]; RequireEntityPermission hoạt động theo cơ chế Fail-Closed; mật khẩu băm bằng PBKDF2-HMAC-SHA256 kèm tự động nâng cấp hash cũ.'
-              : 'All Core Controllers & UIForgeHub enforce [Authorize]; RequireEntityPermission is fail-closed; passwords use PBKDF2-HMAC-SHA256 with automatic legacy rehash.'}
+              ? 'Mọi REST Controller & UIForgeHub đều yêu cầu [Authorize] JWT; RequireEntityPermission hoạt động theo cơ chế Fail-Closed; cổng POST /mcp xác thực độc lập bằng McpAuthService (Scoped SHA-256 API Key); mật khẩu băm bằng PBKDF2-HMAC-SHA256.'
+              : 'All REST Controllers & UIForgeHub enforce JWT [Authorize]; RequireEntityPermission is fail-closed; POST /mcp authenticates independently via McpAuthService (Scoped SHA-256 API Key); passwords use PBKDF2-HMAC-SHA256.'}
           </Callout>
         </div>
       )
@@ -81,8 +81,8 @@ app.Run();`}
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Mọi bảng nghiệp vụ của doanh nghiệp bắt buộc kế thừa BaseEntity để được DynamicMetadataController tự động khám phá, hỗ trợ Xóa Mềm (Active = false) và Audit Trail.'
-              : 'All business tables must inherit from BaseEntity to be auto-discovered by DynamicMetadataController with Soft Delete (Active = false) and full Audit Trail.'}
+              ? 'Mọi bảng nghiệp vụ của doanh nghiệp kế thừa BaseEntity để được DynamicMetadataController tự động khám phá, hỗ trợ Xóa Mềm (Active = false), Audit Trail và tự động hiển thị trong MCP tool uiforge_list_entities.'
+              : 'All domain tables inherit from BaseEntity for automatic discovery by DynamicMetadataController, Soft Delete (Active = false), Audit Trail, and live reflection via MCP tool uiforge_list_entities.'}
           </p>
           <CodeBlock
             language="csharp"
@@ -100,24 +100,26 @@ app.Run();`}
 public class AppDbContext : UIForgeDbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {}
-    public DbSet<Customer> Customers => Set<Customer>();
-    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+    public DbSet<WarehouseReceipt> WarehouseReceipts => Set<WarehouseReceipt>();
 }`}
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '12 Bảng Lõi trong UIForgeDbContext' : '12 Core Tables in UIForgeDbContext'}
+            {isVi ? '14 Bảng Lõi trong UIForgeDbContext (v1.1.3)' : '14 Core Tables in UIForgeDbContext (v1.1.3)'}
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
-              ['Projects & Pages', 'Quản lý workspace và cây màn hình phân cấp (Parent/Children).'],
-              ['UIComponents', 'Lưu cây component JSON (PropsJson, StyleJson, EventsJson, DataBindingJson, ValidationJson, PermissionsJson).'],
-              ['Users, Roles, UserRoles', 'Tài khoản, vai trò động và gán vai trò N-N.'],
-              ['FeaturePolicies & ComponentPolicies', 'Ma trận phân quyền 13 cột cấp màn hình và 5 quyền cấp component/cột.'],
-              ['RolePermissions', 'Bảng phân quyền dự phòng cấp EntityName (hỗ trợ wildcard *).'],
-              ['MasterDatas', 'Danh mục dùng chung phân cấp (ParentId / Path).'],
-              ['UserSettings', 'Lưu cá nhân hóa giao diện & GridPolicy theo từng người dùng.'],
-              ['AuditLogs', 'Lịch sử thay đổi từng trường (CREATE / UPDATE / PATCH / DELETE).'],
+              ['Projects & Pages', isVi ? 'Quản lý workspace, cây menu phân cấp, ScriptFile và Page.ScriptContent (Inline Feature Script Tầng 2).' : 'Workspaces, menu hierarchy, ScriptFile, and Page.ScriptContent (Tier 2 Inline Feature Script).'],
+              ['UIComponents', isVi ? 'Lưu cây component JSON (PropsJson gồm scriptContent/dropdownColumns/options, StyleJson, EventsJson, DataBindingJson, ValidationJson, PermissionsJson).' : 'Component JSON tree (PropsJson including scriptContent/dropdownColumns/options, StyleJson, EventsJson, DataBindingJson, ValidationJson, PermissionsJson).'],
+              ['Users, Roles, UserRoles', isVi ? 'Tài khoản PBKDF2-HMAC-SHA256, vai trò động và gán vai trò N-N.' : 'PBKDF2-HMAC-SHA256 users, dynamic roles, and N-N role assignments.'],
+              ['FeaturePolicies & ComponentPolicies', isVi ? 'Ma trận phân quyền 13 cột cấp màn hình và 5 quyền cấp component/cột.' : '13-column Feature permission matrix and 5-permission Component/Column policies.'],
+              ['RolePermissions', isVi ? 'Bảng phân quyền dự phòng cấp EntityName (hỗ trợ wildcard *).' : 'Entity-level fallback permission table with wildcard * support.'],
+              ['MasterDatas', isVi ? 'Danh mục dùng chung phân cấp (Type / Code / Name / ParentId) phục vụ Dynamic Select khi chưa cần tạo bảng riêng.' : 'Hierarchical shared lookup table (Type / Code / Name / ParentId) ideal for Dynamic Select dropdowns.'],
+              ['UserSettings', isVi ? 'Lưu cá nhân hóa giao diện (ThemeConfig) & GridPolicy theo từng người dùng.' : 'Per-user ThemeConfig & GridPolicy persistence.'],
+              ['AuditLogs', isVi ? 'Lịch sử thay đổi từng trường (CREATE / UPDATE / PATCH / DELETE).' : 'Field-level change history (CREATE / UPDATE / PATCH / DELETE).'],
+              ['McpApiKeys (NEW)', isVi ? 'Quản lý khóa API MCP dạng băm SHA-256 (KeyPrefix, KeyHash, Scopes, IsRevoked, ExpiresAt, LastUsedAt).' : 'SHA-256 hashed MCP API keys (KeyPrefix, KeyHash, Scopes, IsRevoked, ExpiresAt, LastUsedAt).'],
+              ['PageRevisions (NEW)', isVi ? 'Lưu bản chụp SnapshotJson đầy đủ (cây component + ScriptContent) cho mỗi thay đổi từ AI/Studio để Rollback 1-click.' : 'Full SnapshotJson backups (component tree + ScriptContent) for every AI/Studio update enabling 1-click Rollback.'],
             ].map(([name, desc]) => (
               <div key={name} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
                 <div className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">{name}</div>
@@ -133,8 +135,8 @@ public class AppDbContext : UIForgeDbContext
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? '10 Controller được tự động nạp qua AddUIForgeControllers():'
-              : '10 REST Controllers auto-registered via AddUIForgeControllers():'}
+              ? 'Toàn bộ 12 Controller được tự động đăng ký qua AddUIForgeControllers() trong UIForge.Core v1.1.3:'
+              : 'All 12 Controllers auto-registered via AddUIForgeControllers() in UIForge.Core v1.1.3:'}
           </p>
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -147,16 +149,18 @@ public class AppDbContext : UIForgeDbContext
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {[
-                  ['AuthController', 'POST /api/auth/login', 'Đăng nhập theo nhánh DB (branch), cấp JWT token.'],
-                  ['DynamicMetadataController', '/api/core/data/{entity}', 'OData ($filter, $top, $skip, $orderby), Field Masking, Optimistic Concurrency (409), Check-Unique, Audit Logs.'],
-                  ['PagesController', '/api/pages', 'CRUD trang, lưu cây component giao dịch (save), reorder, clone, toggle-active.'],
-                  ['ProjectsController', '/api/projects', 'Danh sách và khởi tạo Project workspace.'],
-                  ['FeaturePoliciesController', '/api/core/feature-policies', 'CRUD Roles, Users và ma trận 13 quyền FeaturePolicy.'],
-                  ['ComponentPoliciesController', '/api/core/component-policies', 'Đồng bộ ma trận 5 quyền cấp Component/Cột + cache JSON.'],
-                  ['UserSettingsController', '/api/core/user-settings', 'Lưu/đọc/reset cá nhân hóa GridPolicy theo user.'],
-                  ['FilesController', '/api/core/files', 'Upload đa tệp, chặn đuôi nguy hiểm, chống Directory Traversal, Range Download.'],
-                  ['ExcelExportController', '/api/core/export/excel', 'Xuất .xlsx OpenXML chuẩn từ dữ liệu grid hoặc trực tiếp từ Entity DB.'],
-                  ['ReportsController', '/api/core/reports/pdf|docx', 'Xuất PDF 1.4 (watermark, chữ ký), HTML Print View và điền mẫu Word .docx ({Key}).'],
+                  ['AuthController', 'POST /api/auth/login', isVi ? 'Đăng nhập theo nhánh DB (branch), cấp JWT token.' : 'Multi-branch login issuing signed JWT tokens.'],
+                  ['DynamicMetadataController', '/api/core/data/{entity}', isVi ? 'OData ($filter, $top, $skip, $orderby), Field Masking, Optimistic Concurrency (409), Check-Unique, Audit Logs.' : 'OData ($filter, $top, $skip, $orderby), Field Masking, Optimistic Concurrency (409), Check-Unique, Audit Logs.'],
+                  ['PagesController', '/api/pages', isVi ? 'CRUD trang, lưu cây component + Page.ScriptContent giao dịch, reorder, clone, toggle-active.' : 'Page CRUD, transactional component tree + Page.ScriptContent save, reorder, clone, toggle-active.'],
+                  ['McpGatewayController', 'POST /mcp', isVi ? 'Built-in MCP 2025-03-26 JSON-RPC 2.0 Server (11 Tools, 7 Resources, Living Handbook & Delta Auto-Sync).' : 'Built-in MCP 2025-03-26 JSON-RPC 2.0 Server (11 Tools, 7 Resources, Living Handbook & Delta Auto-Sync).'],
+                  ['McpKeysController', '/api/core/mcp-keys', isVi ? 'Cấp phát, liệt kê và thu hồi (Revoke) Scoped MCP API Keys từ UIForge Studio.' : 'Create, list, and revoke Scoped MCP API Keys from UIForge Studio.'],
+                  ['ProjectsController', '/api/projects', isVi ? 'Danh sách và khởi tạo Project workspace.' : 'List and initialize Project workspaces.'],
+                  ['FeaturePoliciesController', '/api/core/feature-policies', isVi ? 'CRUD Roles, Users và ma trận 13 quyền FeaturePolicy.' : 'CRUD Roles, Users, and 13-permission FeaturePolicy matrix.'],
+                  ['ComponentPoliciesController', '/api/core/component-policies', isVi ? 'Đồng bộ ma trận 5 quyền cấp Component/Cột + cache JSON.' : 'Sync 5-permission Component/Column matrix + JSON cache.'],
+                  ['UserSettingsController', '/api/core/user-settings', isVi ? 'Lưu/đọc/reset cá nhân hóa Theme & GridPolicy theo user.' : 'Save/read/reset per-user Theme & GridPolicy settings.'],
+                  ['FilesController', '/api/core/files', isVi ? 'Upload đa tệp, chặn đuôi nguy hiểm, chống Directory Traversal, Range Download.' : 'Multi-file upload, extension allowlist, traversal guard, Range Download.'],
+                  ['ExcelExportController', '/api/core/export/excel', isVi ? 'Xuất .xlsx OpenXML chuẩn từ dữ liệu grid hoặc trực tiếp từ Entity DB.' : 'Zero-dependency OpenXML .xlsx export from grid data or DB Entity.'],
+                  ['ReportsController', '/api/core/reports/pdf|docx', isVi ? 'Xuất PDF 1.4 (watermark, chữ ký), HTML Print View và điền mẫu Word .docx ({Key}).' : 'Zero-dependency PDF 1.4, HTML Print View, and Word .docx template merger.'],
                 ].map(([ctrl, route, desc]) => (
                   <tr key={ctrl}>
                     <td className="px-4 py-2.5 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">{ctrl}</td>
@@ -176,7 +180,7 @@ public class AppDbContext : UIForgeDbContext
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">SignalR UIForgeHub (/hubs/uiforge)</h2>
           <CodeBlock
             language="text"
-            title="Hub Methods & Broadcast Events"
+            title="Hub Methods & Broadcast Events (v1.1.3)"
             code={`Client -> Server:
   JoinFeatureGroup(featureCode) / LeaveFeatureGroup(featureCode)
   LockRecord(entityName, recordId, username) -> Task<bool> (auto-expire 30m)
@@ -186,20 +190,22 @@ public class AppDbContext : UIForgeDbContext
   SendNotification(title, message, type)
 
 Server -> Clients:
-  RecordLocked | RecordUnlocked | RecordUpdated | ReceiveNotification`}
+  RecordLocked | RecordUnlocked | RecordUpdated | ReceiveNotification
+  PageForgedByAI { pageId, pageName, route, action, revisionNumber, actor, summary, timestamp }
+  ThemeUpdatedByAI { themeConfig, actor, timestamp }`}
           />
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">[RequireEntityPermission] RBAC / ABAC Filter</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">[RequireEntityPermission] & McpAuthService</h2>
           <p>
             {isVi
-              ? 'Hỗ trợ header X-Preview-Role (mô phỏng vai trò) và X-Feature-Id. Nếu vai trò chỉ có CanRead ở FeaturePolicy nhưng có ít nhất 1 ComponentPolicy với CanWrite=true, hệ thống tự kích hoạt Partial Edit Mode (Method B) và kiểm tra chặt từng trường trong DynamicMetadataController.'
-              : 'Supports X-Preview-Role simulation and X-Feature-Id headers. When a role has CanRead at Feature level but CanWrite on specific ComponentPolicies, Partial Edit Mode (Method B) allows PUT/PATCH while enforcing field-level write restrictions.'}
+              ? 'Hệ thống kết hợp 2 lớp phòng vệ Fail-Closed: [RequireEntityPermission] bảo vệ toàn bộ REST API (hỗ trợ X-Preview-Role và Partial Edit Mode cấp từng trường), còn McpAuthService bảo vệ cổng POST /mcp bằng khóa băm SHA-256, kiểm tra thu hồi (IsRevoked), thời hạn (ExpiresAt) và từng scope cụ thể.'
+              : 'Two Fail-Closed security layers protect your app: [RequireEntityPermission] guards all REST endpoints (with X-Preview-Role and field-level Partial Edit Mode), while McpAuthService guards POST /mcp using SHA-256 hashed keys, revocation checks, expiration, and granular scopes.'}
           </p>
 
-          <Callout type="info" title="Zero-Dependency Services">
+          <Callout type="info" title="Zero-Dependency Core Services">
             {isVi
-              ? 'ExcelExportService (.xlsx), PdfReportService (%PDF-1.4), DocxReplacerService (.docx) và ScheduledMaintenanceService (dọn tệp tạm mỗi 30 phút) được viết hoàn toàn bằng .NET 8 BCL — không cần thư viện trả phí bên ngoài.'
-              : 'ExcelExportService (.xlsx), PdfReportService (%PDF-1.4), DocxReplacerService (.docx), and ScheduledMaintenanceService (30-min cleanup) are built natively with .NET 8 BCL with zero paid third-party dependencies.'}
+              ? 'McpComponentCatalog, McpCoreHandbook, McpAuthService, ExcelExportService (.xlsx), PdfReportService (%PDF-1.4), DocxReplacerService (.docx) và ScheduledMaintenanceService đều được viết thuần bằng .NET 8 BCL — 0 thư viện trả phí bên ngoài.'
+              : 'McpComponentCatalog, McpCoreHandbook, McpAuthService, ExcelExportService (.xlsx), PdfReportService (%PDF-1.4), DocxReplacerService (.docx), and ScheduledMaintenanceService are built purely on .NET 8 BCL with zero paid dependencies.'}
           </Callout>
         </div>
       )
@@ -209,50 +215,31 @@ Server -> Clients:
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge-Docs v2 được thiết kế theo kiến trúc Registry-Driven để khi UIForge Core phát triển thêm component, thuộc tính hoặc engine mới, việc cập nhật tài liệu chỉ mất vài phút:'
-              : 'UIForge-Docs v2 uses a Registry-Driven architecture so adding new components, props, or engines takes only minutes as UIForge Core evolves:'}
+              ? 'UIForge-Docs sử dụng kiến trúc Registry-Driven kết hợp rào chắn Cross-Stack Drift Guard giúp tài liệu, Monaco IDE và MCP Living Handbook luôn đồng bộ 100%:'
+              : 'UIForge-Docs uses a Registry-Driven architecture paired with the Cross-Stack Drift Guard so Docs, Monaco IDE, and the MCP Living Handbook stay 100% synchronized:'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? 'Bước 1: Nâng cấp phiên bản @kietvpt/uiforge-core' : 'Step 1: Upgrade @kietvpt/uiforge-core'}
+            {isVi ? '1. Luật Bắt buộc khi nâng cấp Core Engine (Single Source of Truth)' : '1. Mandatory Core Engine Sync Rule'}
           </h2>
-          <CodeBlock language="bash" code={`npm install @kietvpt/uiforge-core@latest`} />
+          <Callout type="warning" title={isVi ? 'Luôn cập nhật đồng thời 2 Catalog khi thêm Engine mới' : 'Always Keep Both Catalogs Synchronized'}>
+            {isVi
+              ? 'Mỗi khi thêm hoặc nâng cấp hàm Core Engine trên Frontend, bắt buộc cập nhật CORE_ENGINE_API_CATALOG trong frontend/src/core/engines/coreEngineCatalog.ts (tự sinh .d.ts cho Monaco Web IDE) VÀ đồng bộ sang backend/UIForge.Core/Services/McpCoreHandbook.cs. Bài test xUnit McpLivingHandbookTests.AC04 sẽ tự động xác minh khớp 100%!'
+              : 'Whenever you add or modify a Core Engine method, update CORE_ENGINE_API_CATALOG in frontend/src/core/engines/coreEngineCatalog.ts (auto-generating Monaco .d.ts IntelliSense) AND mirror it in backend/UIForge.Core/Services/McpCoreHandbook.cs. The xUnit Cross-Stack Drift Guard test verifies 100% parity!'}
+          </Callout>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? 'Bước 2: Thêm hoặc chỉnh sửa Component trong src/registry/components/' : 'Step 2: Add or edit a Component in src/registry/components/'}
+            {isVi ? '2. Nâng cấp phiên bản @kietvpt/uiforge-core trong Docs' : '2. Upgrading @kietvpt/uiforge-core in Docs'}
+          </h2>
+          <CodeBlock language="bash" code={`npm install @kietvpt/uiforge-core@1.1.3`} />
+
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {isVi ? '3. Thêm Component hoặc Trang Hướng dẫn mới' : '3. Adding New Components or Guide Pages'}
           </h2>
           <p>
             {isVi
-              ? 'Chỉ cần thêm 1 object ComponentDocEntry vào file nhóm tương ứng (formInputs.ts, layout.ts, dataDisplay.ts, navigation.ts, media.ts). Hệ thống sẽ TỰ ĐỘNG cập nhật Sidebar, tìm kiếm Ctrl+K, bảng Props song ngữ VI/EN và Live Interactive Playground!'
-              : 'Add a ComponentDocEntry object to the matching category file (formInputs.ts, layout.ts, dataDisplay.ts, navigation.ts, media.ts). Sidebar navigation, Ctrl+K Search, bilingual Props Table, and Live Interactive Playground update automatically!'}
-          </p>
-          <CodeBlock
-            language="ts"
-            title="src/registry/components/formInputs.ts"
-            code={`{
-  id: 'forge-switch',
-  slug: 'forge-switch',
-  name: 'ForgeSwitch',
-  exportName: 'ForgeSwitch',
-  componentType: 'Switch',
-  rendererSupported: true,
-  category: 'form-inputs',
-  summary: { vi: 'Nút gạt bật/tắt trạng thái.', en: 'Toggle switch control.' },
-  description: { vi: 'Mô tả chi tiết...', en: 'Detailed description...' },
-  defaultNode: { /* ComponentNode mẫu */ },
-  controls: [{ key: 'label', label: { vi: 'Nhãn', en: 'Label' }, type: 'text' }],
-  props: [/* Danh sách PropDoc */],
-  reactSnippet: \`...\`,
-}`}
-          />
-
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? 'Bước 3: Thêm trang hướng dẫn hoặc MDX mới' : 'Step 3: Add a new Guide or MDX page'}
-          </h2>
-          <p>
-            {isVi
-              ? 'Đăng ký slug mới trong src/registry/index.ts (GUIDE_PAGES) và thêm nội dung vào src/content/guidesFrontend.tsx, src/content/guidesBackend.tsx hoặc tạo file .mdx trực tiếp (đã cấu hình sẵn @mdx-js/rollup + remark-gfm trong vite.config.ts).'
-              : 'Register the new slug in src/registry/index.ts (GUIDE_PAGES) and add its content in src/content/guidesFrontend.tsx, src/content/guidesBackend.tsx, or author a standalone .mdx file (@mdx-js/rollup + remark-gfm is preconfigured).'}
+              ? 'Thêm 1 ComponentDocEntry vào src/registry/components/*.ts để tự động cập nhật Sidebar, tìm kiếm Ctrl+K, bảng Props song ngữ VI/EN và Live Interactive Playground; hoặc đăng ký slug hướng dẫn mới vào src/registry/index.ts (GUIDE_PAGES).'
+              : 'Add a ComponentDocEntry to src/registry/components/*.ts to auto-update Sidebar, Ctrl+K Search, bilingual Props Table, and Live Playground; or register a new guide slug in src/registry/index.ts (GUIDE_PAGES).'}
           </p>
         </div>
       )

@@ -15,9 +15,9 @@ const sharedFieldProps = [
   },
   {
     name: 'labelPosition',
-    type: "'left' | 'top'",
+    type: "'left' | 'top' | 'bottom'",
     defaultValue: "'left'",
-    description: { vi: 'Vị trí nhãn: ngang bên trái hoặc xếp phía trên.', en: 'Label alignment: left or top.' },
+    description: { vi: 'Vị trí nhãn: ngang bên trái, xếp phía trên hoặc bên dưới.', en: 'Label alignment: left, top, or bottom.' },
   },
   {
     name: 'labelWidth',
@@ -54,6 +54,12 @@ const sharedFieldProps = [
     type: 'string',
     defaultValue: 'undefined',
     description: { vi: 'Thông báo lỗi hiển thị viền đỏ bên dưới trường.', en: 'Validation error text displayed below the input.' },
+  },
+  {
+    name: 'scriptContent',
+    type: 'string',
+    defaultValue: '""',
+    description: { vi: 'Mã Inline UI Script (Tầng 1b — ưu tiên cao hơn Feature Script & *.bl.ts), soạn thảo bằng VS Code Monaco IDE trong tab <> SCRIPT.', en: 'Component-level Inline UI Script (Tier 1b — overrides Feature Script & *.bl.ts), authored in the Monaco IDE <> SCRIPT tab.' },
   },
 ]
 

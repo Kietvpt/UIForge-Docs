@@ -5,6 +5,7 @@ import { GUIDE_PAGES, getGuideBySlug } from '@/registry'
 import { useI18n } from '@/i18n/LanguageContext'
 import { renderFrontendGuide } from '@/content/guidesFrontend'
 import { renderBackendGuide } from '@/content/guidesBackend'
+import { renderMcpGuide } from '@/content/guidesMcp'
 
 export function GuidePage() {
   const { slug } = useParams<{ slug: string }>()
@@ -29,7 +30,10 @@ export function GuidePage() {
   const prev = idx > 0 ? GUIDE_PAGES[idx - 1] : null
   const next = idx < GUIDE_PAGES.length - 1 ? GUIDE_PAGES[idx + 1] : null
 
-  const body = renderFrontendGuide(guide.slug, locale) || renderBackendGuide(guide.slug, locale)
+  const body =
+    renderFrontendGuide(guide.slug, locale) ||
+    renderMcpGuide(guide.slug, locale) ||
+    renderBackendGuide(guide.slug, locale)
 
   return (
     <DocsLayout>

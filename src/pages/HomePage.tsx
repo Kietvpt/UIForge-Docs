@@ -11,13 +11,13 @@ import {
 import {
   ArrowRight,
   Blocks,
+  Bot,
+  Code2,
   Cpu,
   Database,
-  Layout,
   Layers,
-  Palette,
   Server,
-  ShieldCheck,
+  Sparkles,
   Terminal,
 } from 'lucide-react'
 import { DocsLayout } from '@/components/layout/DocsLayout'
@@ -28,7 +28,7 @@ import { seedDocsMockDatasets } from '@/registry/mockSeed'
 
 export function HomePage() {
   const { ui, locale } = useI18n()
-  const [installTab, setInstallTab] = useState<'frontend' | 'backend'>('frontend')
+  const [installTab, setInstallTab] = useState<'frontend' | 'backend' | 'mcp'>('frontend')
   const themeConfig = useThemeEngine((s: any) => s.config)
   const updateTheme = useThemeEngine((s: any) => s.updateTheme)
 
@@ -43,7 +43,7 @@ export function HomePage() {
     pageId: 'home_showcase',
     order: 1,
     props: {
-      label: locale === 'vi' ? 'GENERAL — FCL IMPORT (Live v1.0.3)' : 'GENERAL — FCL IMPORT (Live v1.0.3)',
+      label: locale === 'vi' ? 'GENERAL — PHIẾU NHẬP KHO (Live v1.1.3)' : 'GENERAL — WAREHOUSE RECEIPT (Live v1.1.3)',
       collapsible: true,
       layoutMode: 'grid',
       gridConfig: { columns: 12, gap: '12px' },
@@ -57,7 +57,7 @@ export function HomePage() {
         parentId: 'home_showcase_section',
         pageId: 'home_showcase',
         order: 1,
-        props: { label: 'Job No.', value: 'FCLI-260200033345', colSpan: 6, labelPosition: 'top', required: true },
+        props: { label: 'Doc No.', value: 'WHR-2026-000112', colSpan: 6, labelPosition: 'top', required: true },
         style: {},
         events: [],
       },
@@ -67,7 +67,7 @@ export function HomePage() {
         parentId: 'home_showcase_section',
         pageId: 'home_showcase',
         order: 2,
-        props: { label: locale === 'vi' ? 'Ngày phát hành' : 'Issued Date', value: '25/01/2026', colSpan: 6, labelPosition: 'top' },
+        props: { label: locale === 'vi' ? 'Ngày phát hành' : 'Issued Date', value: '03/12/2026', colSpan: 6, labelPosition: 'top' },
         style: {},
         events: [],
       },
@@ -78,8 +78,9 @@ export function HomePage() {
         pageId: 'home_showcase',
         order: 3,
         props: {
-          label: locale === 'vi' ? 'Nhà Cung Cấp (Dropdown Đa Cột)' : 'Vendor (Multi-Column Dropdown)',
+          label: locale === 'vi' ? 'Nhà Cung Cấp (Dynamic OData Multi-Column)' : 'Vendor (Dynamic OData Multi-Column)',
           reference: 'Vendor',
+          dataSource: 'Active eq true',
           formatData: '{code} — {name}',
           colSpan: 12,
           labelPosition: 'top',
@@ -102,7 +103,7 @@ export function HomePage() {
     pageId: 'home_showcase',
     order: 2,
     props: {
-      label: locale === 'vi' ? 'Sản Lượng Lô Hàng 2026' : '2026 Shipment Throughput',
+      label: locale === 'vi' ? 'Sản Lượng Vận Hành 2026' : '2026 Operational Throughput',
       subtitle: 'Pure SVG • Bar / Line / Donut',
       chartType: 'bar',
       data: [
@@ -118,15 +119,13 @@ export function HomePage() {
 
   return (
     <DocsLayout fullWidth>
-      {/* Hero Section — Clean Enterprise Editorial Layout */}
+      {/* Hero Section */}
       <section className="relative border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0b1120]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300">
-              <Palette className="h-3.5 w-3.5" />
-              {locale === 'vi'
-                ? 'v1.0.3 · Enterprise Theme Engine, 4 Shell Layouts & Auto-Schema .NET 8'
-                : 'v1.0.3 · Enterprise Theme Engine, 4 Shell Layouts & .NET 8 Auto-Schema'}
+              <Sparkles className="h-3.5 w-3.5" />
+              {ui.home.badge}
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
               {ui.home.title}
@@ -144,11 +143,18 @@ export function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/docs/theme-multishell"
+                to="/docs/inline-scripting"
                 className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300"
               >
-                <Layout className="h-4 w-4" />
-                {locale === 'vi' ? 'Theme & 4 Shell Layouts' : 'Theme & 4 Shell Layouts'}
+                <Code2 className="h-4 w-4" />
+                {locale === 'vi' ? 'Inline Scripting & Monaco IDE' : 'Inline Scripting & Monaco IDE'}
+              </Link>
+              <Link
+                to="/docs/mcp-gateway"
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300"
+              >
+                <Bot className="h-4 w-4" />
+                {locale === 'vi' ? 'MCP Gateway & Living Handbook' : 'MCP Gateway & Living Handbook'}
               </Link>
               <Link
                 to="/components/forge-table"
@@ -190,26 +196,52 @@ export function HomePage() {
                 >
                   Backend (.NET 8)
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setInstallTab('mcp')}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    installTab === 'mcp'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-950 dark:text-white'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  MCP AI Client
+                </button>
               </div>
             </div>
-            {installTab === 'frontend' ? (
+            {installTab === 'frontend' && (
               <CodeBlock
                 language="bash"
-                title="GitHub Packages (@kietvpt/uiforge-core v1.0.3)"
-                code={`npm install @kietvpt/uiforge-core@1.0.3`}
+                title="GitHub Packages (@kietvpt/uiforge-core v1.1.3)"
+                code={`npm install @kietvpt/uiforge-core@1.1.3`}
               />
-            ) : (
+            )}
+            {installTab === 'backend' && (
               <CodeBlock
                 language="bash"
-                title="NuGet (.NET 8 — UIForge.Core v1.0.3)"
-                code={`dotnet add package UIForge.Core --version 1.0.3`}
+                title="NuGet (.NET 8 — UIForge.Core v1.1.3)"
+                code={`dotnet add package UIForge.Core --version 1.1.3`}
+              />
+            )}
+            {installTab === 'mcp' && (
+              <CodeBlock
+                language="json"
+                title="mcp_config.json (MCP 2025-03-26 Streamable HTTP)"
+                code={`{
+  "mcpServers": {
+    "uiforge-core": {
+      "url": "https://your-uiforge-app.com/mcp",
+      "headers": { "Authorization": "Bearer uf_mcp_live_..." }
+    }
+  }
+}`}
               />
             )}
           </div>
         </div>
       </section>
 
-      {/* Live Interactive ERP Showcase (100% Real v1.0.3 Components — Native Light & Dark) */}
+      {/* Live Interactive ERP Showcase */}
       <section className="border-b border-slate-200 bg-slate-50/70 py-14 dark:border-slate-800 dark:bg-[#0f172a]/50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -219,8 +251,8 @@ export function HomePage() {
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {locale === 'vi'
-                  ? 'Render trực tiếp từ lõi @kietvpt/uiforge-core v1.0.3 — thử đổi Mật độ, Bo góc & Vị trí nhãn ngay bên dưới.'
-                  : 'Rendered directly from @kietvpt/uiforge-core v1.0.3 — try switching Density, Border Radius & Label Position live.'}
+                  ? 'Render trực tiếp từ lõi @kietvpt/uiforge-core v1.1.3 — thử đổi Mật độ, Bo góc & Vị trí nhãn ngay bên dưới.'
+                  : 'Rendered directly from @kietvpt/uiforge-core v1.1.3 — try switching Density, Border Radius & Label Position live.'}
               </p>
             </div>
             <Link
@@ -235,7 +267,7 @@ export function HomePage() {
           {/* Live Theme Mini-Controls */}
           <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-[#111827]">
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">Mật độ:</span>
+              <span className="font-semibold text-slate-500 dark:text-slate-400">{locale === 'vi' ? 'Mật độ:' : 'Density:'}</span>
               {(['compact', 'standard', 'comfortable'] as DensityType[]).map((d) => (
                 <button
                   key={d}
@@ -247,12 +279,12 @@ export function HomePage() {
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {d === 'compact' ? 'Compact' : d === 'standard' ? 'Standard' : 'Thoáng'}
+                  {d === 'compact' ? 'Compact' : d === 'standard' ? 'Standard' : locale === 'vi' ? 'Thoáng' : 'Comfortable'}
                 </button>
               ))}
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">Bo góc:</span>
+              <span className="font-semibold text-slate-500 dark:text-slate-400">{locale === 'vi' ? 'Bo góc:' : 'Radius:'}</span>
               {(['sharp', 'modern', 'soft'] as RadiusType[]).map((r) => (
                 <button
                   key={r}
@@ -264,12 +296,12 @@ export function HomePage() {
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {r === 'sharp' ? 'Vuông' : r === 'modern' ? 'Chuẩn' : 'Mềm'}
+                  {r === 'sharp' ? (locale === 'vi' ? 'Vuông' : 'Sharp') : r === 'modern' ? (locale === 'vi' ? 'Chuẩn' : 'Modern') : (locale === 'vi' ? 'Mềm' : 'Soft')}
                 </button>
               ))}
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">Vị trí nhãn:</span>
+              <span className="font-semibold text-slate-500 dark:text-slate-400">{locale === 'vi' ? 'Vị trí nhãn:' : 'Label:'}</span>
               {(['left', 'top', 'bottom'] as FormLabelPositionType[]).map((pos) => (
                 <button
                   key={pos}
@@ -281,7 +313,7 @@ export function HomePage() {
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
-                  {pos === 'left' ? 'Trái' : pos === 'top' ? 'Trên' : 'Dưới'}
+                  {pos === 'left' ? (locale === 'vi' ? 'Trái' : 'Left') : pos === 'top' ? (locale === 'vi' ? 'Trên' : 'Top') : (locale === 'vi' ? 'Dưới' : 'Bottom')}
                 </button>
               ))}
             </div>
@@ -298,12 +330,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3 Core Pillars */}
+      {/* 4 Core Pillars */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <h2 className="mb-8 text-center text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           {ui.home.pillarsTitle}
         </h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <Link
             to="/components/forge-table"
             className="group rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-blue-500/60 dark:border-slate-800 dark:bg-[#111827]"
@@ -320,13 +352,13 @@ export function HomePage() {
           </Link>
 
           <Link
-            to="/docs/backend-setup"
-            className="group rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-500/60 dark:border-slate-800 dark:bg-[#111827]"
+            to="/docs/inline-scripting"
+            className="group rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-violet-500/60 dark:border-slate-800 dark:bg-[#111827]"
           >
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
-              <Server className="h-5 w-5" />
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400">
+              <Code2 className="h-5 w-5" />
             </div>
-            <h3 className="font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
+            <h3 className="font-bold text-slate-900 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-400">
               {ui.home.pillar2Title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -335,19 +367,32 @@ export function HomePage() {
           </Link>
 
           <Link
-            to="/docs/theme-multishell"
+            to="/docs/backend-setup"
+            className="group rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-emerald-500/60 dark:border-slate-800 dark:bg-[#111827]"
+          >
+            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
+              <Server className="h-5 w-5" />
+            </div>
+            <h3 className="font-bold text-slate-900 group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-400">
+              {ui.home.pillar3Title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {ui.home.pillar3Desc}
+            </p>
+          </Link>
+
+          <Link
+            to="/docs/mcp-gateway"
             className="group rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-amber-500/60 dark:border-slate-800 dark:bg-[#111827]"
           >
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
-              <ShieldCheck className="h-5 w-5" />
+              <Bot className="h-5 w-5" />
             </div>
             <h3 className="font-bold text-slate-900 group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-400">
-              {locale === 'vi' ? 'Dynamic Theme Engine & 4 Shell Layouts' : 'Dynamic Theme Engine & 4 Shell Layouts'}
+              {ui.home.pillar4Title}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              {locale === 'vi'
-                ? 'Tùy biến Light/Dark, 4 kiểu thanh điều hướng, White-Label, mật độ, bo góc & vị trí nhãn 0ms qua CSS Variables.'
-                : 'Customize Light/Dark, 4 navigation shells, White-Label branding, density, radius & label position at 0ms.'}
+              {ui.home.pillar4Desc}
             </p>
           </Link>
         </div>
@@ -356,27 +401,27 @@ export function HomePage() {
         <div className="mt-10 grid grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-6 text-center dark:border-slate-800 dark:bg-[#111827] md:grid-cols-4">
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-blue-700 dark:text-blue-400">
-              <Blocks className="h-5 w-5" /> 26
+              <Blocks className="h-5 w-5" /> 26 / 23
             </div>
-            <div className="mt-1 text-xs font-medium text-slate-500">ERP UI Components</div>
+            <div className="mt-1 text-xs font-medium text-slate-500">Studio / MCP Components</div>
+          </div>
+          <div>
+            <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-violet-700 dark:text-violet-400">
+              <Cpu className="h-5 w-5" /> 11 SDK
+            </div>
+            <div className="mt-1 text-xs font-medium text-slate-500">uiforge.* Core Engines + Monaco IDE</div>
           </div>
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-emerald-700 dark:text-emerald-400">
-              <Cpu className="h-5 w-5" /> 15
+              <Bot className="h-5 w-5" /> 11 Tools
             </div>
-            <div className="mt-1 text-xs font-medium text-slate-500">Frontend Core Engines</div>
-          </div>
-          <div>
-            <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-slate-800 dark:text-slate-200">
-              <Server className="h-5 w-5" /> 4 Shells
-            </div>
-            <div className="mt-1 text-xs font-medium text-slate-500">Sidebar • Top • Dual • Mix</div>
+            <div className="mt-1 text-xs font-medium text-slate-500">MCP 2025-03-26 • 7 Resources</div>
           </div>
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-amber-700 dark:text-amber-400">
-              <Database className="h-5 w-5" /> Auto-Schema
+              <Database className="h-5 w-5" /> 14 Tables
             </div>
-            <div className="mt-1 text-xs font-medium text-slate-500">PostgreSQL • SQL Server • SQLite</div>
+            <div className="mt-1 text-xs font-medium text-slate-500">Auto-Schema PG • MSSQL • SQLite</div>
           </div>
         </div>
       </section>

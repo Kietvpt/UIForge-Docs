@@ -64,7 +64,7 @@ export interface ComponentDocEntry {
 
 export interface GuideDocEntry {
   slug: string
-  section: 'getting-started' | 'engines' | 'backend' | 'maintaining'
+  section: 'getting-started' | 'engines' | 'mcp' | 'backend' | 'maintaining'
   title: BilingualText
   summary: BilingualText
   badge?: string
