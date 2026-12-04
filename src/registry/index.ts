@@ -34,21 +34,21 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'getting-started',
     title: { vi: 'Giới thiệu UIForge', en: 'Introduction to UIForge' },
     summary: {
-      vi: 'Tổng quan nền tảng Enterprise Low-Code + AI-Native MCP Framework (v1.1.3) trung lập nghiệp vụ.',
-      en: 'Overview of the UIForge Domain-Agnostic Enterprise Low-Code + AI-Native MCP Framework (v1.1.3).',
+      vi: 'Tổng quan nền tảng Enterprise Low-Code + AI-Native MCP Framework (v1.2.0) trung lập nghiệp vụ — 41 Components & 21 Core Tables.',
+      en: 'Overview of the UIForge Domain-Agnostic Enterprise Low-Code + AI-Native MCP Framework (v1.2.0) — 41 Components & 21 Core Tables.',
     },
-    keywords: ['overview', 'manifesto', 'architecture', 'low-code', 'v1.1.3'],
+    keywords: ['overview', 'manifesto', 'architecture', 'low-code', 'v1.2.0', '41 components'],
   },
   {
     slug: 'installation',
     section: 'getting-started',
     title: { vi: 'Cài đặt & Quick Start', en: 'Installation & Quick Start' },
     summary: {
-      vi: 'Cài đặt @kietvpt/uiforge-core v1.1.3, UIForge.Core (.NET 8 NuGet), chuẩn CSS Host App & Docker + Nginx /mcp.',
-      en: 'Install @kietvpt/uiforge-core v1.1.3, UIForge.Core (.NET 8 NuGet), Host CSS cascade rules, and Docker + Nginx /mcp.',
+      vi: 'Cài đặt @kietvpt/uiforge-core v1.2.0, UIForge.Core (.NET 8 NuGet), chuẩn CSS Host App & Docker + Nginx /mcp.',
+      en: 'Install @kietvpt/uiforge-core v1.2.0, UIForge.Core (.NET 8 NuGet), Host CSS cascade rules, and Docker + Nginx /mcp.',
     },
-    badge: 'v1.1.3',
-    keywords: ['install', 'npmrc', 'nuget', 'docker', 'github packages', '1.1.3', 'css', 'nginx'],
+    badge: 'v1.2.0',
+    keywords: ['install', 'npmrc', 'nuget', 'docker', 'github packages', '1.2.0', 'css', 'nginx'],
   },
   {
     slug: 'theme-multishell',
@@ -65,10 +65,10 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'getting-started',
     title: { vi: 'Kiến trúc & ComponentNode Schema', en: 'Architecture & ComponentNode Schema' },
     summary: {
-      vi: 'Cấu trúc cây JSON ComponentNode, 23 MCP Component Types, ComponentRenderer, PermissionGuard và tách biệt Core/BL.',
-      en: 'ComponentNode JSON tree, 23 MCP Component Types, ComponentRenderer, PermissionGuard, and Core/BL separation.',
+      vi: 'Cấu trúc cây JSON ComponentNode, 41/41 MCP Component Types, Declarative Rules (showExp/disabledExp), ComponentRenderer và PermissionGuard.',
+      en: 'ComponentNode JSON tree, 41/41 MCP Component Types, Declarative Rules (showExp/disabledExp), ComponentRenderer, and PermissionGuard.',
     },
-    keywords: ['schema', 'ComponentNode', 'ComponentRenderer', 'PermissionGuard', 'BaseBL', '23 components'],
+    keywords: ['schema', 'ComponentNode', 'ComponentRenderer', 'PermissionGuard', 'BaseBL', '41 components', 'showExp', 'disabledExp'],
   },
   // Core Engines & Scripting
   {
@@ -79,8 +79,8 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
       vi: 'Viết mã JS/async trực tiếp trên Studio với VS Code Monaco IDE (Lazy CDN + .d.ts IntelliSense), 4 tầng ưu tiên & lưu qua MCP.',
       en: 'Author inline JS/async logic directly in Studio via VS Code Monaco IDE (Lazy CDN + .d.ts IntelliSense), 4-tier precedence & MCP persistence.',
     },
-    badge: 'v1.1.3',
-    keywords: ['inline script', 'monaco', 'scriptContent', 'ScriptCodeEditor', '4-tier', 'Grid Policy', 'LRU cache'],
+    badge: 'v1.2.0',
+    keywords: ['inline script', 'monaco', 'scriptContent', 'ScriptCodeEditor', '4-tier', 'Grid Policy', 'LRU cache', 'showExp', 'addMenuItems'],
   },
   {
     slug: 'core-engines-sdk',
@@ -164,7 +164,7 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
       en: '7 MCP Resources, deterministic SHA-256 catalogHash (>90% token savings), Cross-Stack Drift Guard & Agent Pack export.',
     },
     badge: 'NEW',
-    keywords: ['uiforge_get_core_handbook', 'catalogHash', 'Delta Auto-Sync', 'Living Handbook', 'Drift Guard', 'export-agent-pack', '23 components'],
+    keywords: ['uiforge_get_core_handbook', 'catalogHash', 'Delta Auto-Sync', 'Living Handbook', 'Drift Guard', 'export-agent-pack', '41 components'],
   },
   // Backend Core
   {
@@ -172,8 +172,8 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'backend',
     title: { vi: 'Backend UIForge.Core (.NET 8) Setup', en: 'Backend UIForge.Core (.NET 8) Setup' },
     summary: {
-      vi: 'Cấu hình Program.cs v1.1.3, Auto-Schema Multi-DB (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
-      en: 'Program.cs v1.1.3 wiring, Auto-Schema Multi-DB (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
+      vi: 'Cấu hình Program.cs v1.2.0, Auto-Schema Multi-DB 21 bảng (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
+      en: 'Program.cs v1.2.0 wiring, 21-table Auto-Schema Multi-DB (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
     },
     badge: '.NET 8',
     keywords: ['AddUIForgeCore', 'UseUIForgeAutoSchemaAsync', 'UIForgeDbContext', 'Multi-Branch'],
@@ -181,22 +181,22 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
   {
     slug: 'backend-entities',
     section: 'backend',
-    title: { vi: 'BaseEntity & 14 Core Entities', en: 'BaseEntity & 14 Core Entities' },
+    title: { vi: 'BaseEntity & 21 Core Entities', en: 'BaseEntity & 21 Core Entities' },
     summary: {
-      vi: 'Quy chuẩn BaseEntity (Soft Delete, Audit Trail) và sơ đồ 14 bảng lõi (gồm McpApiKeys, PageRevisions & Page.ScriptContent).',
-      en: 'BaseEntity conventions (Soft Delete, Audit Trail) and all 14 core DbSet tables including McpApiKeys, PageRevisions & Page.ScriptContent.',
+      vi: 'Quy chuẩn BaseEntity (Soft Delete, Audit Trail) và sơ đồ 21 bảng lõi (gồm CoreSequences, Approvals, Comments, Dictionary, Webhooks, RecordShares).',
+      en: 'BaseEntity conventions (Soft Delete, Audit Trail) and all 21 core DbSet tables including CoreSequences, Approvals, Comments, Dictionary, Webhooks & RecordShares.',
     },
-    keywords: ['BaseEntity', 'UIForgeDbContext', 'AuditLog', 'FeaturePolicy', 'ComponentPolicy', 'McpApiKey', 'PageRevision'],
+    keywords: ['BaseEntity', 'UIForgeDbContext', 'AuditLog', 'FeaturePolicy', 'ComponentPolicy', 'McpApiKey', 'PageRevision', 'CoreSequence', 'ApprovalConfig', 'CoreWebhook'],
   },
   {
     slug: 'backend-api',
     section: 'backend',
-    title: { vi: 'REST & MCP API Reference (12 Controllers)', en: 'REST & MCP API Reference (12 Controllers)' },
+    title: { vi: 'REST & MCP API Reference (18 Controllers)', en: 'REST & MCP API Reference (18 Controllers)' },
     summary: {
-      vi: 'Toàn bộ 12 Controller: OData CRUD, Pages (ScriptContent), MCP Gateway, MCP Keys, Policies, Files & Zero-Dependency Reports.',
-      en: 'All 12 Controllers: OData CRUD, Pages (ScriptContent), MCP Gateway, MCP Keys, Policies, Files & Zero-Dependency Reports.',
+      vi: 'Toàn bộ 18 Controller: OData CRUD, Bulk/Aggregate/Import, AutoCode, Approval, Comments, Shares, i18n, Webhooks, GitOps Bundle & MCP.',
+      en: 'All 18 Controllers: OData CRUD, Bulk/Aggregate/Import, AutoCode, Approval, Comments, Shares, i18n, Webhooks, GitOps Bundle & MCP.',
     },
-    keywords: ['DynamicMetadataController', 'PagesController', 'McpGatewayController', 'McpKeysController', 'FilesController', 'ReportsController'],
+    keywords: ['DynamicMetadataController', 'PagesController', 'McpGatewayController', 'SequencesController', 'ApprovalsController', 'WebhooksController', 'FilesController', 'ReportsController'],
   },
   {
     slug: 'backend-realtime-security',

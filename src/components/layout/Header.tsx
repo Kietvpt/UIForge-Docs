@@ -45,7 +45,7 @@ export function Header({ onOpenSearch, onToggleMobileMenu }: HeaderProps) {
             />
             <span className="text-[15px] font-bold">UIForge</span>
             <span className="hidden rounded-md border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300 sm:inline-block">
-              v1.1.3
+              v1.2.0
             </span>
           </Link>
 

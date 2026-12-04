@@ -40,7 +40,7 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Toàn bộ 11 MCP Tools Chính Thức (v1.1.3)' : '2. Complete 11 Official MCP Tools (v1.1.3)'}
+            {isVi ? '2. Toàn bộ 11 MCP Tools Chính Thức (v1.2.0)' : '2. Complete 11 Official MCP Tools (v1.2.0)'}
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -54,7 +54,7 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {[
                   ['uiforge_get_core_handbook', 'Auth Key', isVi ? 'Living Handbook với Delta Auto-Sync qua lastKnownHash (SHA-256). Tiết kiệm >90% token khi Core chưa đổi.' : 'Server-Driven Living Handbook with SHA-256 lastKnownHash Delta Auto-Sync (>90% token savings when up to date).'],
-                  ['uiforge_get_component_catalog', 'Auth Key', isVi ? 'Trả về danh mục đầy đủ 23/23 Components, quy ước đặt tên & mẫu Master-Detail 12 cột.' : 'Returns the complete 23/23 Component catalog, naming conventions, and a 12-column Master-Detail sample.'],
+                  ['uiforge_get_component_catalog', 'Auth Key', isVi ? 'Trả về danh mục đầy đủ 41/41 Components, quy ước đặt tên & mẫu Master-Detail 12 cột.' : 'Returns the complete 41/41 Component catalog, naming conventions, and a 12-column Master-Detail sample.'],
                   ['uiforge_list_entities', 'schema:read', isVi ? 'Phản chiếu trực tiếp toàn bộ bảng & cột EF Core thật của ứng dụng Host.' : 'Reflects live EF Core tables and columns registered in the host UIForgeDbContext.'],
                   ['uiforge_list_pages', 'pages:read', isVi ? 'Liệt kê toàn bộ cây menu & màn hình hiện có (id, code, name, route, parentId, entityName).' : 'Lists all feature pages and menu hierarchy (id, code, name, route, parentId, entityName).'],
                   ['uiforge_get_page_schema', 'pages:read', isVi ? 'Đọc toàn bộ cây ComponentNode JSON + Page.scriptContent + scriptFile theo pageId hoặc route.' : 'Reads full ComponentNode JSON tree + Page.scriptContent + scriptFile by pageId or route.'],
@@ -106,8 +106,8 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Từ v1.1.3, UIForge Core biến chính MCP Server thành Nguồn Sự Thật Sống (Server-Driven Living Handbook). Thay vì để các AI Agent nhớ kiến thức cũ kỹ trong prompt tĩnh, mọi phiên làm việc đều bắt đầu bằng một cú bắt tay Delta Auto-Sync siêu nhẹ qua mã băm SHA-256.'
-              : 'Starting in v1.1.3, the UIForge Core MCP Server acts as a Server-Driven Living Handbook. Instead of relying on stale static prompts, AI Agents perform a lightweight SHA-256 Delta Auto-Sync handshake at session start.'}
+              ? 'UIForge Core (v1.2.0) biến chính MCP Server thành Nguồn Sự Thật Sống (Server-Driven Living Handbook). Thay vì để các AI Agent nhớ kiến thức cũ kỹ trong prompt tĩnh, mọi phiên làm việc đều bắt đầu bằng một cú bắt tay Delta Auto-Sync siêu nhẹ qua mã băm SHA-256.'
+              : 'UIForge Core (v1.2.0) turns the MCP Server into a Server-Driven Living Handbook. Instead of relying on stale static prompts, AI Agents perform a lightweight SHA-256 Delta Auto-Sync handshake at session start.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -124,8 +124,8 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {[
-                  ['uiforge://meta/version', 'application/json', isVi ? 'Phiên bản Core, số lượng Component (23) & Engine Groups (11), danh mục resources, changelogHighlights và SHA-256 catalogHash.' : 'Core version, componentCount (23), engineGroupCount (11), resource index, changelogHighlights & deterministic SHA-256 catalogHash.'],
-                  ['uiforge://catalog/components', 'application/json', isVi ? 'Đủ 23/23 Component hợp lệ (gồm FormContainer, Tabs, TabStack, Modal, RecordSelector, SearchEntry, Label, AdvancedGrid, FileUploadGrid...) kèm supportsDataBinding & supportsScript.' : 'Complete 23/23 valid component types with category, description, keyProps, supportsDataBinding, supportsScript & Master-Detail template.'],
+                  ['uiforge://meta/version', 'application/json', isVi ? 'Phiên bản Core (1.2.0), số lượng Component (41) & Engine Groups (11), danh mục resources, changelogHighlights và SHA-256 catalogHash.' : 'Core version (1.2.0), componentCount (41), engineGroupCount (11), resource index, changelogHighlights & deterministic SHA-256 catalogHash.'],
+                  ['uiforge://catalog/components', 'application/json', isVi ? 'Đủ 41/41 Component hợp lệ (gồm MultiSelect, DateRange, AdvancedFilter, RichTextEditor, Barcode, PdfViewer, Drawer, AuditTimeline, CommentThread, NotificationCenter...) kèm supportsDataBinding & supportsScript.' : 'Complete 41/41 valid component types with category, description, keyProps, supportsDataBinding, supportsScript & Master-Detail template.'],
                   ['uiforge://catalog/engines-api', 'application/json', isVi ? 'Đầy đủ 11 nhóm Core Engines SDK (uiforge.data..uiforge.api) đồng bộ 1-1 với Frontend coreEngineCatalog.ts.' : 'All 11 uiforge.* Core Engine SDK groups synced 1-to-1 with Frontend coreEngineCatalog.ts.'],
                   ['uiforge://schema/entities', 'application/json', isVi ? 'Danh sách bảng & cột EF Core thực tế của Host App (yêu cầu scope schema:read).' : 'Reflected EF Core tables and columns of the Host App (requires schema:read).'],
                   ['uiforge://guide/erp-layout-rules', 'text/markdown', isVi ? 'Chuẩn lưới 12 cột ERP, Action Bar, TabStack và quy tắc rèn giao diện cho Agent Ornn.' : '12-column ERP grid rules, Action Bar, TabStack, and forging conventions for Agent Ornn.'],
@@ -165,7 +165,7 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
 // Response khi Core CHƯA thay đổi (< 250 bytes, tiết kiệm >90% token):
 {
   "upToDate": true,
-  "coreVersion": "1.1.1",
+  "coreVersion": "1.2.0",
   "catalogHash": "a1b2c3...64_hex_chars",
   "message": "Agent knowledge is already synchronized with current UIForge Core."
 }

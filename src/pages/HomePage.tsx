@@ -43,7 +43,7 @@ export function HomePage() {
     pageId: 'home_showcase',
     order: 1,
     props: {
-      label: locale === 'vi' ? 'GENERAL — PHIẾU NHẬP KHO (Live v1.1.3)' : 'GENERAL — WAREHOUSE RECEIPT (Live v1.1.3)',
+      label: locale === 'vi' ? 'GENERAL — PHIẾU NHẬP KHO (Live v1.2.0)' : 'GENERAL — WAREHOUSE RECEIPT (Live v1.2.0)',
       collapsible: true,
       layoutMode: 'grid',
       gridConfig: { columns: 12, gap: '12px' },
@@ -212,15 +212,15 @@ export function HomePage() {
             {installTab === 'frontend' && (
               <CodeBlock
                 language="bash"
-                title="GitHub Packages (@kietvpt/uiforge-core v1.1.3)"
-                code={`npm install @kietvpt/uiforge-core@1.1.3`}
+                title="GitHub Packages (@kietvpt/uiforge-core v1.2.0)"
+                code={`npm install @kietvpt/uiforge-core@1.2.0`}
               />
             )}
             {installTab === 'backend' && (
               <CodeBlock
                 language="bash"
-                title="NuGet (.NET 8 — UIForge.Core v1.1.3)"
-                code={`dotnet add package UIForge.Core --version 1.1.3`}
+                title="NuGet (.NET 8 — UIForge.Core v1.2.0)"
+                code={`dotnet add package UIForge.Core --version 1.2.0`}
               />
             )}
             {installTab === 'mcp' && (
@@ -251,8 +251,8 @@ export function HomePage() {
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {locale === 'vi'
-                  ? 'Render trực tiếp từ lõi @kietvpt/uiforge-core v1.1.3 — thử đổi Mật độ, Bo góc & Vị trí nhãn ngay bên dưới.'
-                  : 'Rendered directly from @kietvpt/uiforge-core v1.1.3 — try switching Density, Border Radius & Label Position live.'}
+                  ? 'Render trực tiếp từ lõi @kietvpt/uiforge-core v1.2.0 — thử đổi Mật độ, Bo góc & Vị trí nhãn ngay bên dưới.'
+                  : 'Rendered directly from @kietvpt/uiforge-core v1.2.0 — try switching Density, Border Radius & Label Position live.'}
               </p>
             </div>
             <Link
@@ -401,9 +401,9 @@ export function HomePage() {
         <div className="mt-10 grid grid-cols-2 gap-4 rounded-xl border border-slate-200 bg-slate-50/80 p-6 text-center dark:border-slate-800 dark:bg-[#111827] md:grid-cols-4">
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-blue-700 dark:text-blue-400">
-              <Blocks className="h-5 w-5" /> 26 / 23
+              <Blocks className="h-5 w-5" /> 44 / 41
             </div>
-            <div className="mt-1 text-xs font-medium text-slate-500">Studio / MCP Components</div>
+            <div className="mt-1 text-xs font-medium text-slate-500">Live Docs / MCP Components</div>
           </div>
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-violet-700 dark:text-violet-400">
@@ -419,7 +419,7 @@ export function HomePage() {
           </div>
           <div>
             <div className="flex items-center justify-center gap-1.5 font-mono text-2xl font-extrabold text-amber-700 dark:text-amber-400">
-              <Database className="h-5 w-5" /> 14 Tables
+              <Database className="h-5 w-5" /> 21 Tables
             </div>
             <div className="mt-1 text-xs font-medium text-slate-500">Auto-Schema PG • MSSQL • SQLite</div>
           </div>

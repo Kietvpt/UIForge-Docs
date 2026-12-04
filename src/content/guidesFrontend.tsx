@@ -12,8 +12,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge (v1.1.3) là Enterprise Low-Code & AI-Native UI Framework trung lập nghiệp vụ (100% Domain-Agnostic). Nền tảng giúp cả kỹ sư con người lẫn AI Agent (qua cổng MCP 2025-03-26 tích hợp sẵn) xây dựng phần mềm ERP, Kho bãi, Logistics, Kế toán, CRM với tốc độ vượt bậc mà vẫn giữ được kiến trúc sạch và bền vững.'
-              : 'UIForge (v1.1.3) is a 100% Domain-Agnostic Enterprise Low-Code & AI-Native Framework. It empowers both human engineers and AI Agents (via the native MCP 2025-03-26 Gateway) to build ERP, Warehouse, Logistics, Finance, and CRM software at extraordinary velocity without sacrificing architectural rigor.'}
+              ? 'UIForge (v1.2.0) là Enterprise Low-Code & AI-Native UI Framework trung lập nghiệp vụ (100% Domain-Agnostic). Nền tảng giúp cả kỹ sư con người lẫn AI Agent (qua cổng MCP 2025-03-26 tích hợp sẵn) xây dựng phần mềm ERP, Kho bãi, Logistics, Kế toán, CRM với tốc độ vượt bậc mà vẫn giữ được kiến trúc sạch và bền vững.'
+              : 'UIForge (v1.2.0) is a 100% Domain-Agnostic Enterprise Low-Code & AI-Native Framework. It empowers both human engineers and AI Agents (via the native MCP 2025-03-26 Gateway) to build ERP, Warehouse, Logistics, Finance, and CRM software at extraordinary velocity without sacrificing architectural rigor.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -24,7 +24,7 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
                 <tr>
                   <th className="px-4 py-3">Repository / Package</th>
-                  <th className="px-4 py-3">{isVi ? 'Vai trò (v1.1.3)' : 'Role (v1.1.3)'}</th>
+                  <th className="px-4 py-3">{isVi ? 'Vai trò (v1.2.0)' : 'Role (v1.2.0)'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -32,24 +32,24 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
                   <td className="px-4 py-3 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">@kietvpt/uiforge-core & UIForge.Core</td>
                   <td className="px-4 py-3">
                     {isVi
-                      ? 'Lõi Framework v1.1.3: 26 Studio Components (23/23 MCP Catalog), VS Code Monaco Web IDE, 4-Tier Inline Scripting, 11 Core Engines SDK, 12 Backend .NET 8 Controllers, 14 Core Tables & Built-in MCP Living Handbook.'
-                      : 'Core Framework v1.1.3: 26 Studio Components (23/23 MCP Catalog), VS Code Monaco Web IDE, 4-Tier Inline Scripting, 11 Core Engine SDKs, 12 .NET 8 Controllers, 14 Core Tables & Built-in MCP Living Handbook.'}
+                      ? 'Lõi Framework v1.2.0: 41/41 MCP Components, Declarative AST Rules (showExp/disabledExp/formatRow), VS Code Monaco Web IDE, 4-Tier Inline Scripting, 11 Core Engines SDK, 18 .NET 8 Controllers, 21 Auto-Schema Core Tables & Built-in MCP Living Handbook.'
+                      : 'Core Framework v1.2.0: 41/41 MCP Components, Declarative AST Rules (showExp/disabledExp/formatRow), VS Code Monaco Web IDE, 4-Tier Inline Scripting, 11 Core Engine SDKs, 18 .NET 8 Controllers, 21 Auto-Schema Core Tables & Built-in MCP Living Handbook.'}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">UIForge-App-Template</td>
                   <td className="px-4 py-3">
                     {isVi
-                      ? 'Dự án mẫu sẵn sàng Production cài đặt UIForge Core v1.1.3 kèm Docker Compose, Nginx /mcp reverse proxy & Caddy HTTPS.'
-                      : 'Production-ready starter host app consuming UIForge Core v1.1.3 with Docker Compose, Nginx /mcp proxy & Caddy HTTPS.'}
+                      ? 'Dự án mẫu sẵn sàng Production cài đặt UIForge Core v1.2.0 kèm Docker Compose, Nginx /mcp reverse proxy & Caddy HTTPS.'
+                      : 'Production-ready starter host app consuming UIForge Core v1.2.0 with Docker Compose, Nginx /mcp proxy & Caddy HTTPS.'}
                   </td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono text-xs font-semibold text-violet-600 dark:text-violet-400">UIForge-Docs</td>
                   <td className="px-4 py-3">
                     {isVi
-                      ? 'Cổng tài liệu chính thức song ngữ VI/EN & Live Interactive Playground chạy trực tiếp trên @kietvpt/uiforge-core v1.1.3.'
-                      : 'Official bilingual VI/EN documentation portal & Live Interactive Playground powered directly by @kietvpt/uiforge-core v1.1.3.'}
+                      ? 'Cổng tài liệu chính thức song ngữ VI/EN & Live Interactive Playground (44 components) chạy trực tiếp trên @kietvpt/uiforge-core v1.2.0.'
+                      : 'Official bilingual VI/EN documentation portal & Live Interactive Playground (44 components) powered directly by @kietvpt/uiforge-core v1.2.0.'}
                   </td>
                 </tr>
               </tbody>
@@ -68,12 +68,12 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
       return (
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. Cài đặt Frontend (@kietvpt/uiforge-core v1.1.3)' : '1. Frontend Installation (@kietvpt/uiforge-core v1.1.3)'}
+            {isVi ? '1. Cài đặt Frontend (@kietvpt/uiforge-core v1.2.0)' : '1. Frontend Installation (@kietvpt/uiforge-core v1.2.0)'}
           </h2>
           <p>
             {isVi
-              ? 'Cấu hình file .npmrc trỏ về GitHub Packages (dùng biến môi trường GITHUB_TOKEN — không commit token vào Git) hoặc cài đặt trực tiếp từ gói offline packages/uiforge-core-1.1.3.tgz:'
-              : 'Point @kietvpt to GitHub Packages in .npmrc (using GITHUB_TOKEN env var — never commit raw tokens), or install from an offline packages/uiforge-core-1.1.3.tgz tarball:'}
+              ? 'Cấu hình file .npmrc trỏ về GitHub Packages (dùng biến môi trường GITHUB_TOKEN — không commit token vào Git) hoặc cài đặt trực tiếp từ gói offline packages/uiforge-core-1.2.0.tgz:'
+              : 'Point @kietvpt to GitHub Packages in .npmrc (using GITHUB_TOKEN env var — never commit raw tokens), or install from an offline packages/uiforge-core-1.2.0.tgz tarball:'}
           </p>
           <CodeBlock
             language="ini"
@@ -83,14 +83,14 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
           />
           <CodeBlock
             language="bash"
-            title="Install Package & Peer Dependencies (v1.1.3)"
-            code={`npm install @kietvpt/uiforge-core@1.1.3 react react-dom zustand axios zod lucide-react @tanstack/react-query @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`}
+            title="Install Package & Peer Dependencies (v1.2.0)"
+            code={`npm install @kietvpt/uiforge-core@1.2.0 react react-dom zustand axios zod lucide-react @tanstack/react-query @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`}
           />
 
-          <Callout type="warning" title={isVi ? 'Quy chuẩn CSS Cascade cho Host App (Tailwind v4 — v1.1.3)' : 'Host App CSS Cascade Rule (Tailwind v4 — v1.1.3)'}>
+          <Callout type="warning" title={isVi ? 'Quy chuẩn CSS Cascade cho Host App (Tailwind v4 — v1.2.0)' : 'Host App CSS Cascade Rule (Tailwind v4 — v1.2.0)'}>
             {isVi
-              ? 'Trong src/main.tsx, luôn import ./index.css TRƯỚC App (nơi import @kietvpt/uiforge-core/style.css), và KHÔNG dùng @source trỏ vào file dist-lib JS đã mã hóa. Từ v1.1.3, Core trang bị sẵn lớp unlayered .uf-modal-grid-* bảo vệ tuyệt đối bố cục 5 Studio Modals trên mọi môi trường Production.'
-              : 'In src/main.tsx, always import ./index.css BEFORE App (which imports @kietvpt/uiforge-core/style.css), and do NOT @source the obfuscated dist-lib bundle. Core v1.1.3 also ships unlayered .uf-modal-grid-* classes shielding all 5 Studio Modals in production.'}
+              ? 'Trong src/main.tsx, luôn import ./index.css TRƯỚC App (nơi import @kietvpt/uiforge-core/style.css), và KHÔNG dùng @source trỏ vào file dist-lib JS đã mã hóa. Core trang bị sẵn lớp unlayered .uf-modal-grid-* bảo vệ tuyệt đối bố cục 5 Studio Modals trên mọi môi trường Production.'
+              : 'In src/main.tsx, always import ./index.css BEFORE App (which imports @kietvpt/uiforge-core/style.css), and do NOT @source the obfuscated dist-lib bundle. Core also ships unlayered .uf-modal-grid-* classes shielding all 5 Studio Modals in production.'}
           </Callout>
 
           <CodeBlock
@@ -116,13 +116,13 @@ export function App() {
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Cài đặt Backend (UIForge.Core v1.1.3 — .NET 8 NuGet)' : '2. Backend Installation (UIForge.Core v1.1.3 — .NET 8 NuGet)'}
+            {isVi ? '2. Cài đặt Backend (UIForge.Core v1.2.0 — .NET 8 NuGet)' : '2. Backend Installation (UIForge.Core v1.2.0 — .NET 8 NuGet)'}
           </h2>
           <CodeBlock
             language="bash"
-            title="Add NuGet Source & Package (v1.1.3)"
+            title="Add NuGet Source & Package (v1.2.0)"
             code={`dotnet nuget add source "https://nuget.pkg.github.com/Kietvpt/index.json" --name github --username Kietvpt --password "$GITHUB_TOKEN"
-dotnet add package UIForge.Core --version 1.1.3`}
+dotnet add package UIForge.Core --version 1.2.0`}
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -216,31 +216,37 @@ setDefaultTheme({
               ? 'Mọi màn hình trong UIForge được mô tả bằng cây JSON chuẩn hóa (FeaturePage → ComponentNode[]). ComponentRenderer duyệt cây, tự động bọc mỗi node trong PermissionGuard, áp dụng lưới 12 cột/Flexbox và nạp trực tiếp Inline UI Scripts theo 4 tầng ưu tiên.'
               : 'Every UIForge screen is a declarative JSON tree (FeaturePage → ComponentNode[]). ComponentRenderer traverses the tree, applies PermissionGuard & 12-column Grid/Flex layouts, and resolves 4-Tier Inline UI Scripts.'}
           </p>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">ComponentNode Schema (v1.1.3)</h2>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">ComponentNode Schema (v1.2.0)</h2>
           <CodeBlock
             language="ts"
             title="ComponentNode Interface"
             code={`interface ComponentNode {
   id: string
-  type: ComponentType // 23 MCP valid types: Section, Container, FormContainer, Tabs, TabStack, Modal, Divider,
-                      // TextBox, Number, DatePicker, Select, Autocomplete, RecordSelector, SearchEntry,
-                      // Textarea, Checkbox, Label, Button, Table, AdvancedGrid, FileUploadGrid, Chart, TreeView
+  type: ComponentType // 41 MCP valid types:
+                      // Layout (4): Section, Container, FormContainer, Divider
+                      // Inputs (19): TextBox, Number, DatePicker, TimePicker, MonthPicker, DateRange,
+                      //   Select, MultiSelect, Autocomplete, RecordSelector, SearchEntry, AdvancedFilter,
+                      //   Textarea, RichTextEditor, Password, Checkbox, Rating, CodeEditor, Link
+                      // Data & Collab (10): Table, AdvancedGrid, FileUploadGrid, Chart, TreeView,
+                      //   Label, Barcode, StatusBadge, AuditTimeline, CommentThread
+                      // Navigation & Media (8): Tabs, TabStack, Modal, Drawer, Button,
+                      //   NotificationCenter, ImageUploader, PdfViewer
   parentId: string | null
   pageId: string
   order: number
-  props: ComponentProps // bao gồm scriptContent (Tier 1b), dropdownColumns, options, dataSource, colSpan...
+  props: ComponentProps // gồm showExp, disabledExp, scriptContent, dropdownColumns, options, dataSource, colSpan...
   style: ComponentStyle
   events: ComponentEvent[]
   children?: ComponentNode[]
   dataBinding?: DataBindingConfig
-  validation?: ValidationConfig
+  validation?: ValidationConfig // hỗ trợ rule.condition (Zero-Eval AST Expression)
   permissions?: ComponentPermissionConfig
 }`}
           />
-          <Callout type="info" title={isVi ? '23 MCP Component Types & 26 Studio Exports' : '23 MCP Component Types & 26 Studio Exports'}>
+          <Callout type="info" title={isVi ? '41 MCP Component Types & 44 Live Docs Entries (v1.2.0)' : '41 MCP Component Types & 44 Live Docs Entries (v1.2.0)'}>
             {isVi
-              ? 'Toàn bộ 23/23 ComponentType hợp lệ đều được mô tả đầy đủ trong McpComponentCatalog (uiforge://catalog/components) kèm cờ supportsDataBinding & supportsScript. Ngoài ra @kietvpt/uiforge-core còn export thêm các primitive chuyên dụng (EnterpriseSelect, EnterpriseDatePicker, ForgeSearchModal, ScriptCodeEditor) cho nhu cầu lập trình trực tiếp.'
-              : 'All 23/23 valid ComponentTypes are documented in McpComponentCatalog (uiforge://catalog/components) with supportsDataBinding & supportsScript flags, alongside specialized direct-import primitives (EnterpriseSelect, EnterpriseDatePicker, ForgeSearchModal, ScriptCodeEditor).'}
+              ? 'Toàn bộ 41/41 ComponentType hợp lệ đều được mô tả đầy đủ trong McpComponentCatalog (uiforge://catalog/components) kèm cờ supportsDataBinding & supportsScript. Ngoài ra @kietvpt/uiforge-core còn export thêm các primitive chuyên dụng (EnterpriseSelect, EnterpriseDatePicker, ForgeSearchModal, ScriptCodeEditor, ForgeConfirmDialog, ForgeSpinner) cho nhu cầu lập trình trực tiếp.'
+              : 'All 41/41 valid ComponentTypes are documented in McpComponentCatalog (uiforge://catalog/components) with supportsDataBinding & supportsScript flags, alongside specialized direct-import primitives (EnterpriseSelect, EnterpriseDatePicker, ForgeSearchModal, ScriptCodeEditor, ForgeConfirmDialog, ForgeSpinner).'}
           </Callout>
         </div>
       )
@@ -250,8 +256,8 @@ setDefaultTheme({
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Tính năng đột phá từ v1.1.3: cho phép viết và chạy logic nghiệp vụ JavaScript / async-await trực tiếp trên UIForge Studio (hoặc đẩy từ AI Agent qua MCP) với trình soạn thảo VS Code Monaco Web IDE — KHÔNG cần build lại hay deploy lại Frontend!'
-              : 'Introduced in v1.1.3: author and execute live JavaScript / async-await business logic right inside UIForge Studio (or via MCP from AI Agents) powered by the VS Code Monaco Web IDE — zero frontend rebuild or redeploy required!'}
+              ? 'UIForge Core cho phép kết hợp Luật khai báo không cần eval (Declarative Zero-Eval AST Rules: showExp, disabledExp, formatRow, formatCell, rule.condition) với Inline UI Scripting JavaScript / async-await 4 tầng trên VS Code Monaco Web IDE — KHÔNG cần build lại hay deploy lại Frontend!'
+              : 'UIForge Core combines Zero-Eval Declarative AST Rules (showExp, disabledExp, formatRow, formatCell, rule.condition) with 4-Tier Inline JS / async-await Scripting in the VS Code Monaco Web IDE — zero frontend rebuild or redeploy required!'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -370,16 +376,16 @@ let methods = {
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 {[
-                  ['uiforge.data', 'getFieldValue, setFieldValue, getFormRecord, setFormRecord, queryEntity, getDataset, saveRecord, deleteRecord, applyPopulate'],
+                  ['uiforge.data', 'getFieldValue, setFieldValue, getFormRecord, setFormRecord, queryEntity, getDataset, saveRecord, deleteRecord, applyPopulate, bulkUpsert, aggregate, importRecords, nextCode, requestApproval, approveRecord, rejectRecord, shareRecord'],
                   ['uiforge.nav', 'openTab(route, params?, title?), openPopup(route, params?, title?), closeTab(id?), closePopup(id?)'],
                   ['uiforge.permission', 'evaluateFeature(featureId), evaluateComponent(featureId, nodeId), canWrite(featureId)'],
-                  ['uiforge.validate', 'validateField(value, rules), validateForm(record, schemaRules), validateDateSequence(start, end), parseDDMMYYYY(str)'],
+                  ['uiforge.validate', 'validateField(value, rules), validateForm(record, schemaRules), validateDateSequence(start, end), parseDDMMYYYY(str), evaluateExpression(expr, ctx)'],
                   ['uiforge.cascade', 'getCascadedOptions(allOptions, parentField, parentValue), calculateAutoPopulatedFields(selectedItem, mapping)'],
                   ['uiforge.realtime', 'lockRecord(entityName, recordId), unlockRecord(entityName, recordId)'],
-                  ['uiforge.export', 'exportGridToExcel({ fileName, sheetName, columns, rows })'],
-                  ['uiforge.report', 'printGridReport(opts), downloadBackendPdfReport(opts), downloadBackendDocxReport(opts)'],
+                  ['uiforge.export', 'exportGridToExcel({ fileName, sheetName, columns, rows }), exportCustomData({ fileName, title, columns, rows })'],
+                  ['uiforge.report', 'printGridReport(opts), downloadBackendPdfReport(opts), downloadBackendDocxReport(opts), exportPageBundle(pageId), importPageBundle(bundle)'],
                   ['uiforge.theme', 'getConfig(), setMode("light" | "dark")'],
-                  ['uiforge.ui', 'success(msg), error(msg), warn(msg), info(msg)'],
+                  ['uiforge.ui', 'success(msg), error(msg), warn(msg), info(msg), confirm(opts), prompt(opts), alert(opts), showSpinner(msg?), hideSpinner(), t(key, fallback?)'],
                   ['uiforge.api', 'get(path), post(path, body), put(path, body), delete(path) — tự gắn JWT Bearer & Branch Header'],
                 ].map(([ns, methods]) => (
                   <tr key={ns}>
@@ -439,8 +445,8 @@ ctx.navigationEngine // Truy cập trực tiếp NavigationEngine state`}
             <li>
               <strong>Static props.options (Chỉ dùng cho Enum cố định nhỏ):</strong>{' '}
               {isVi
-                ? 'Chỉ dùng cho enum tĩnh (Nháp / Đã duyệt / Hủy). Từ v1.1.3, ComponentPropertiesModal hiển thị badge cảnh báo nguồn tĩnh và bảng CRUD chỉnh sửa trực tiếp Static Options trong tab CỘT DROPDOWN.'
-                : 'Use only for tiny immutable enums. Since v1.1.3, ComponentPropertiesModal displays a static-source badge and a full CRUD editor for Static Options inside the DROPDOWN COLUMNS tab.'}
+                ? 'Chỉ dùng cho enum tĩnh (Nháp / Đã duyệt / Hủy). ComponentPropertiesModal hiển thị badge cảnh báo nguồn tĩnh và bảng CRUD chỉnh sửa trực tiếp Static Options trong tab CỘT DROPDOWN.'
+                : 'Use only for tiny immutable enums. ComponentPropertiesModal displays a static-source badge and a full CRUD editor for Static Options inside the DROPDOWN COLUMNS tab.'}
             </li>
           </ol>
 
@@ -475,8 +481,8 @@ const result = await engine.saveRecord('WarehouseReceipt', engine.collectScreenD
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'eventRunner điều phối mọi tương tác giao diện (click, change, dblclick, rowClick, actionClick) và vòng đời màn hình (onInit, beforeSave, onSave, afterSave, beforeDelete, onFieldChange, onDispose). Từ v1.1.3, eventRunner tự động kiểm tra theo thứ tự 4 tầng: Grid Policy Column Script → Component Script → Feature Script → cuối cùng mới fallback về module *.bl.ts (BaseBL).'
-              : 'eventRunner dispatches all UI interactions and screen lifecycles. Since v1.1.3, it resolves handlers strictly across 4 tiers: Grid Policy Column Script → Component Script → Feature Script → *.bl.ts (BaseBL) fallback.'}
+              ? 'eventRunner điều phối mọi tương tác giao diện (click, change, dblclick, rowClick, actionClick) và vòng đời màn hình (onInit, beforeSave, onSave, afterSave, beforeDelete, onFieldChange, onDispose). eventRunner tự động kiểm tra theo thứ tự 4 tầng: Grid Policy Column Script → Component Script → Feature Script → cuối cùng mới fallback về module *.bl.ts (BaseBL).'
+              : 'eventRunner dispatches all UI interactions and screen lifecycles. It resolves handlers strictly across 4 tiers: Grid Policy Column Script → Component Script → Feature Script → *.bl.ts (BaseBL) fallback.'}
           </p>
           <CodeBlock
             language="ts"

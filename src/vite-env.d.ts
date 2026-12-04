@@ -32,6 +32,9 @@ declare module '@kietvpt/uiforge-core' {
   export const ForgeTabs: ComponentType<any>
   export const ForgeTabStack: ComponentType<any>
   export const ForgeSearchModal: ComponentType<any>
+  export const ForgeConfirmDialog: ComponentType<any>
+  export const ForgeSpinner: ComponentType<any>
+  export const ForgeExportModal: ComponentType<any>
   export const UIForgeApp: ComponentType<any>
   export const PermissionGuard: ComponentType<{ node: ComponentNode; children: ReactNode; isEditing?: boolean }>
   export type DensityType = 'compact' | 'standard' | 'comfortable'

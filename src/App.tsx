@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { ForgeConfirmDialog, ForgeSpinner } from '@kietvpt/uiforge-core'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { LanguageProvider } from '@/i18n/LanguageContext'
 import { HomePage } from '@/pages/HomePage'
@@ -16,6 +17,8 @@ export function App() {
             <Route path="/components/:slug" element={<ComponentDetailPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <ForgeConfirmDialog />
+          <ForgeSpinner />
         </BrowserRouter>
       </LanguageProvider>
     </ThemeProvider>
