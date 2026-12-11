@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import { useThemeEngine } from '@kietvpt/uiforge-core'
+import { useThemeEngine } from '@kietvpt/uiforge-core/runtime'
 
 export type ThemeMode = 'light' | 'dark'
 

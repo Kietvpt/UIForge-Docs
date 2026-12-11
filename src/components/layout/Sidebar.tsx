@@ -20,7 +20,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
   const renderGuideGroup = (
     title: string,
-    section: 'getting-started' | 'engines' | 'mcp' | 'backend' | 'maintaining'
+    section: 'getting-started' | 'components-logic' | 'backend' | 'ai'
   ) => {
     const items = GUIDE_PAGES.filter((g) => g.section === section)
     return (
@@ -61,6 +61,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   return (
     <aside className="h-full overflow-y-auto px-3 py-6">
       {renderGuideGroup(ui.sidebar.gettingStarted, 'getting-started')}
+      {renderGuideGroup(ui.sidebar.componentsLogic, 'components-logic')}
+      {renderGuideGroup(ui.sidebar.backendCore, 'backend')}
+      {renderGuideGroup(ui.sidebar.aiWorkflow, 'ai')}
 
       <div className="mb-6">
         <div className="mb-2 px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
@@ -100,11 +103,6 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           </div>
         ))}
       </div>
-
-      {renderGuideGroup(ui.sidebar.coreEngines, 'engines')}
-      {renderGuideGroup(ui.sidebar.mcpAi, 'mcp')}
-      {renderGuideGroup(ui.sidebar.backendCore, 'backend')}
-      {renderGuideGroup(ui.sidebar.maintaining, 'maintaining')}
     </aside>
   )
 }

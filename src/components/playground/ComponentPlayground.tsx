@@ -8,14 +8,16 @@ import {
   ForgeSearchModal,
   ForgeTabs,
   ForgeTabStack,
+  useDataEngine,
   useThemeEngine,
   type ComponentNode,
   type DensityType,
   type FormLabelPositionType,
   type RadiusType,
-} from '@kietvpt/uiforge-core'
-import { Code2, Eye, FileJson, RotateCcw, SlidersHorizontal } from 'lucide-react'
-import type { ComponentDocEntry } from '@/registry/types'
+} from '@kietvpt/uiforge-core/runtime'
+import { Activity, Code2, Eye, FileJson, RotateCcw, SlidersHorizontal, Sparkles } from 'lucide-react'
+import type { ComponentDocEntry, ComponentScenarioPreset } from '@/registry/types'
+import { getComponentEnhancement } from '@/registry/componentEnhancements'
 import { seedDocsMockDatasets } from '@/registry/mockSeed'
 import { useI18n } from '@/i18n/LanguageContext'
 import { CodeBlock } from '@/components/docs/CodeBlock'
@@ -25,9 +27,13 @@ interface ComponentPlaygroundProps {
 }
 
 export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
-  const { ui, t } = useI18n()
+  const { ui, locale, t } = useI18n()
+  const enhancement = useMemo(() => getComponentEnhancement(entry), [entry])
+  const scenarios = enhancement.scenarios || []
+  const [activeScenarioId, setActiveScenarioId] = useState<string | null>(null)
   const themeConfig = useThemeEngine((s: any) => s.config)
   const updateTheme = useThemeEngine((s: any) => s.updateTheme)
+  const formRecords = useDataEngine((s: any) => s.formRecords)
   const [activeTab, setActiveTab] = useState<'preview' | 'json' | 'code'>('preview')
   const [node, setNode] = useState<ComponentNode>(() => structuredClone(entry.defaultNode))
   const [jsonDraft, setJsonDraft] = useState('')
@@ -49,8 +55,26 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
     setNode(cloned)
     setJsonDraft(JSON.stringify(cloned, null, 2))
     setJsonError(null)
+    setActiveScenarioId(null)
     setResetKey((k) => k + 1)
   }, [entry])
+
+  const applyScenario = (scenario: ComponentScenarioPreset) => {
+    const nextNode: ComponentNode = scenario.node
+      ? structuredClone(scenario.node)
+      : {
+          ...structuredClone(entry.defaultNode),
+          props: {
+            ...structuredClone(entry.defaultNode.props),
+            ...(scenario.propsPatch || {}),
+          },
+        }
+    setNode(nextNode)
+    setJsonDraft(JSON.stringify(nextNode, null, 2))
+    setJsonError(null)
+    setActiveScenarioId(scenario.id)
+    setResetKey((k) => k + 1)
+  }
 
   const updateProp = (key: string, value: unknown) => {
     setNode((prev) => {
@@ -71,8 +95,22 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
     setNode(cloned)
     setJsonDraft(JSON.stringify(cloned, null, 2))
     setJsonError(null)
+    setActiveScenarioId(null)
     setResetKey((k) => k + 1)
   }
+
+  const liveFieldKey = String(node.dataBinding?.fieldName || node.props?.name || '')
+  const liveFormId = String(node.pageId || 'docs_playground')
+  const liveFieldValue =
+    entry.directMode === 'EnterpriseSelect'
+      ? directSelectVal
+      : entry.directMode === 'EnterpriseDatePicker'
+        ? directDateVal
+        : entry.directMode === 'ForgeSearchModal'
+          ? pickedRecord
+          : liveFieldKey
+            ? formRecords?.[liveFormId]?.[liveFieldKey] ?? node.props?.value
+            : undefined
 
   const handleJsonChange = (raw: string) => {
     setJsonDraft(raw)
@@ -344,7 +382,41 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
         </button>
       </div>
 
-      {/* Live v1.0.3 Core Theme Controls (Density · Radius · Label Position) */}
+      {/* Scenario Presets Bar (when component has rich multi-scenario demos) */}
+      {activeTab === 'preview' && scenarios.length > 0 && (
+        <div className="border-b border-slate-200 bg-blue-50/40 px-4 py-2.5 dark:border-slate-800 dark:bg-blue-950/20">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <Sparkles className="h-3.5 w-3.5" />
+              {locale === 'vi' ? 'Kịch bản thử:' : 'Try Scenario:'}
+            </span>
+            {scenarios.map((sc) => {
+              const isActive = activeScenarioId === sc.id
+              return (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => applyScenario(sc)}
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    isActive
+                      ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-blue-500'
+                  }`}
+                >
+                  {t(sc.label)}
+                </button>
+              )
+            })}
+          </div>
+          {activeScenarioId && (
+            <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
+              {t(scenarios.find((s) => s.id === activeScenarioId)!.summary)}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Live Core Theme Controls (Density · Radius · Label Position) */}
       {activeTab === 'preview' && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-2 text-[11px] dark:border-slate-800 dark:bg-[#0d1117]">
           <div className="flex flex-wrap items-center gap-3">
@@ -402,12 +474,13 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
               ))}
             </div>
           </div>
-          <span className="font-mono text-[10px] text-slate-400">Live @kietvpt/uiforge-core v1.0.3</span>
+          <span className="font-mono text-[10px] text-slate-400">Live @kietvpt/uiforge-core/runtime v2.0</span>
         </div>
       )}
 
       {/* Main Content */}
       {activeTab === 'preview' && (
+        <>
         <div className={`grid grid-cols-1 ${entry.controls.length > 0 ? 'lg:grid-cols-12' : ''}`}>
           <div
             className={`uf-workspace-area playground-grid-bg flex min-h-[260px] items-center justify-center p-6 ${
@@ -483,6 +556,23 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
             </div>
           )}
         </div>
+        {liveFieldValue !== undefined && (
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50/90 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900/70">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600 dark:text-slate-300">
+              <Activity className="h-3.5 w-3.5 text-emerald-500" />
+              {locale === 'vi' ? 'Giá trị đầu ra trực tiếp:' : 'Live Output Value:'}
+            </span>
+            {liveFieldKey && (
+              <span className="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                {liveFieldKey}
+              </span>
+            )}
+            <code className="max-w-full truncate rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-300">
+              {typeof liveFieldValue === 'string' ? liveFieldValue || '""' : JSON.stringify(liveFieldValue)}
+            </code>
+          </div>
+        )}
+        </>
       )}
 
       {activeTab === 'json' && (

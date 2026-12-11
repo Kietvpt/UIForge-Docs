@@ -10,28 +10,30 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  locale: 'vi',
+  locale: 'en',
   setLocale: () => {},
   toggleLocale: () => {},
-  t: (text) => text.vi,
-  ui: translations.vi,
+  t: (text) => text.en,
+  ui: translations.en,
 })
+
+const LOCALE_STORAGE_KEY = 'uiforge-docs-locale-v2'
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => {
     try {
-      const saved = localStorage.getItem('uiforge-docs-locale')
+      const saved = localStorage.getItem(LOCALE_STORAGE_KEY)
       if (saved === 'vi' || saved === 'en') return saved
     } catch {
       // ignore
     }
-    return 'vi'
+    return 'en'
   })
 
   useEffect(() => {
     document.documentElement.lang = locale
     try {
-      localStorage.setItem('uiforge-docs-locale', locale)
+      localStorage.setItem(LOCALE_STORAGE_KEY, locale)
     } catch {
       // ignore
     }

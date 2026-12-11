@@ -1,17 +1,19 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CheckCircle2, Package } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, Compass, Layers, Package } from 'lucide-react'
 import { DocsLayout } from '@/components/layout/DocsLayout'
 import { ComponentPlayground } from '@/components/playground/ComponentPlayground'
 import { PropsTable } from '@/components/docs/PropsTable'
 import { Callout } from '@/components/docs/Callout'
 import { ALL_COMPONENTS, getComponentBySlug } from '@/registry'
+import { getComponentEnhancement } from '@/registry/componentEnhancements'
 import { useI18n } from '@/i18n/LanguageContext'
 
 export function ComponentDetailPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { ui, t } = useI18n()
+  const { ui, locale, t } = useI18n()
 
   const entry = slug ? getComponentBySlug(slug) : ALL_COMPONENTS[0]
+  const enhancement = entry ? getComponentEnhancement(entry) : null
 
   if (!entry) {
     return (
@@ -37,7 +39,7 @@ export function ComponentDetailPage() {
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
             <Package className="h-3.5 w-3.5" />
-            @kietvpt/uiforge-core
+            @kietvpt/uiforge-core/runtime
           </span>
           {entry.componentType && (
             <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -63,6 +65,35 @@ export function ComponentDetailPage() {
           {t(entry.description)}
         </p>
       </div>
+
+      {/* Capabilities & Real-World Use Cases */}
+      {enhancement && (
+        <section className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-12">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/50 md:col-span-5">
+            <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <Compass className="h-4 w-4" />
+              {locale === 'vi' ? 'Tác dụng & Khi nào nên dùng' : 'Purpose & When to Use'}
+            </div>
+            <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {t(enhancement.whenToUse)}
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#0d1117] md:col-span-7">
+            <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <Layers className="h-4 w-4" />
+              {locale === 'vi' ? 'Chức năng nổi bật' : 'Key Capabilities'}
+            </div>
+            <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+              {enhancement.capabilities.map((cap, idxCap) => (
+                <li key={idxCap} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                  <span>{t(cap)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Live Interactive Playground */}
       <section className="mb-10">

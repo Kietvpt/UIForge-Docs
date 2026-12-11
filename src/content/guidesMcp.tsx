@@ -12,27 +12,27 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core tích hợp sẵn một Model Context Protocol Server chuẩn mở (MCP 2025-03-26 · Streamable HTTP · JSON-RPC 2.0) ngay tại endpoint POST /mcp của ứng dụng Backend .NET 8. Bất kỳ AI Agent nào (Ornn trên Aevum OS, Antigravity, Claude Desktop, Cursor) đều có thể đọc lược đồ Database thật, tạo hoặc vá giao diện 12 cột, viết Inline UI Script, cấu hình Theme và đẩy cập nhật trực tiếp lên trình duyệt qua SignalR mà không cần sửa tay mã nguồn.'
-              : 'UIForge Core embeds a native Model Context Protocol Server (MCP 2025-03-26 · Streamable HTTP · JSON-RPC 2.0) directly at POST /mcp on your .NET 8 Backend. Any AI Client (Ornn on Aevum OS, Antigravity, Claude Desktop, Cursor) can inspect live EF Core entities, forge or surgically patch 12-column screens, persist Inline UI Scripts, configure Themes, and broadcast live updates via SignalR.'}
+              ? 'UIForge Core tích hợp sẵn máy chủ chuẩn mở MCP (Model Context Protocol) ngay tại endpoint POST /mcp của Backend .NET 8. Thay vì để AI tự sửa mã nguồn rồi gây lỗi biên dịch, AI tương tác qua 21 công cụ chuẩn hóa có phân quyền chi tiết và tự động lưu lịch sử để hoàn tác bất cứ lúc nào.'
+              : 'UIForge Core includes a native MCP (Model Context Protocol) server at POST /mcp on your .NET 8 backend. Rather than letting AI blindly edit source files, AI operates through 21 structured tools protected by granular scopes and automatic revision history.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. Kết nối MCP Client & Bảo mật Fail-Closed Scoped API Keys' : '1. Connecting MCP Clients & Fail-Closed Scoped API Keys'}
+            {isVi ? '1. Kết nối bằng Khóa phân quyền (Scoped API Keys)' : '1. Connecting via Scoped API Keys'}
           </h2>
           <p>
             {isVi
-              ? 'Tạo khóa API ngay trong UIForge Studio → MCP Gateway Modal (hoặc gọi POST /api/core/mcp-keys). Mỗi khóa có tiền tố uf_mcp_live_..., chỉ hiển thị 1 lần duy nhất, lưu băm SHA-256 trong bảng McpApiKeys và kiểm soát chặt theo 4 quyền: schema:read, pages:read, pages:write, theme:write.'
-              : 'Issue keys from UIForge Studio → MCP Gateway Modal (or POST /api/core/mcp-keys). Keys use the uf_mcp_live_... prefix, are shown once, stored as SHA-256 hashes in McpApiKeys, and enforce 4 granular scopes: schema:read, pages:read, pages:write, and theme:write.'}
+              ? 'Tạo khóa ngay trong Studio → AI / MCP Gateway. Mỗi khóa chỉ được cấp đúng quyền cần thiết trong 7 mức: schema:read, pages:read, pages:write, theme:write, và 3 quyền mở rộng bảng động tách riêng (schema:create, schema:alter, schema:drop).'
+              : 'Issue keys inside Studio → AI / MCP Gateway. Each key grants only the scopes you choose across 7 granular permissions: schema:read, pages:read, pages:write, theme:write, plus separate dynamic DDL scopes (schema:create, schema:alter, schema:drop).'}
           </p>
           <CodeBlock
             language="json"
-            title="mcp_config.json (Aevum OS / Antigravity / Cursor / Claude Desktop)"
+            title="mcp_config.json"
             code={`{
   "mcpServers": {
     "uiforge-core": {
-      "url": "https://your-uiforge-app.com/mcp",
+      "url": "https://your-app-domain/mcp",
       "headers": {
-        "Authorization": "Bearer uf_mcp_live_your_scoped_key_here"
+        "Authorization": "Bearer uf_mcp_live_your_scoped_key"
       }
     }
   }
@@ -40,158 +40,116 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Toàn bộ 11 MCP Tools Chính Thức (v1.2.0)' : '2. Complete 11 Official MCP Tools (v1.2.0)'}
+            {isVi ? '2. Toàn bộ 21 Công cụ MCP (v2.0)' : '2. Complete 21 MCP Tools (v2.0)'}
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
                 <tr>
-                  <th className="px-4 py-3">Tool Name</th>
-                  <th className="px-4 py-3">Scope</th>
-                  <th className="px-4 py-3">{isVi ? 'Chức năng' : 'Purpose'}</th>
+                  <th className="px-4 py-2.5">{isVi ? 'Nhóm công cụ' : 'Tool Group'}</th>
+                  <th className="px-4 py-2.5">Tools</th>
+                  <th className="px-4 py-2.5">{isVi ? 'Scope' : 'Scope'}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {[
-                  ['uiforge_get_core_handbook', 'Auth Key', isVi ? 'Living Handbook với Delta Auto-Sync qua lastKnownHash (SHA-256). Tiết kiệm >90% token khi Core chưa đổi.' : 'Server-Driven Living Handbook with SHA-256 lastKnownHash Delta Auto-Sync (>90% token savings when up to date).'],
-                  ['uiforge_get_component_catalog', 'Auth Key', isVi ? 'Trả về danh mục đầy đủ 41/41 Components, quy ước đặt tên & mẫu Master-Detail 12 cột.' : 'Returns the complete 41/41 Component catalog, naming conventions, and a 12-column Master-Detail sample.'],
-                  ['uiforge_list_entities', 'schema:read', isVi ? 'Phản chiếu trực tiếp toàn bộ bảng & cột EF Core thật của ứng dụng Host.' : 'Reflects live EF Core tables and columns registered in the host UIForgeDbContext.'],
-                  ['uiforge_list_pages', 'pages:read', isVi ? 'Liệt kê toàn bộ cây menu & màn hình hiện có (id, code, name, route, parentId, entityName).' : 'Lists all feature pages and menu hierarchy (id, code, name, route, parentId, entityName).'],
-                  ['uiforge_get_page_schema', 'pages:read', isVi ? 'Đọc toàn bộ cây ComponentNode JSON + Page.scriptContent + scriptFile theo pageId hoặc route.' : 'Reads full ComponentNode JSON tree + Page.scriptContent + scriptFile by pageId or route.'],
-                  ['uiforge_validate_page_schema', 'Auth Key', isVi ? 'Kiểm định dry-run cây ComponentNode (loại hợp lệ, trùng ID, colSpan, cảnh báo Data Binding Select).' : 'Dry-run validator checking component types, duplicate IDs, colSpan, nesting depth, and Select data-binding guardrails.'],
-                  ['uiforge_upsert_page', 'pages:write', isVi ? 'Tạo mới hoặc cập nhật trang kèm scriptContent, tự lưu Revision Snapshot và phát SignalR PageForgedByAI.' : 'Creates or updates a page including scriptContent, records a rollback PageRevision, and broadcasts SignalR PageForgedByAI.'],
-                  ['uiforge_patch_components', 'pages:write', isVi ? 'Vá phẫu thuật tiết kiệm token (add / update / delete từng nodeId cụ thể) trên trang đang có.' : 'Token-efficient surgical patching (add / update / delete specific nodeIds) on an existing page.'],
-                  ['uiforge_configure_theme', 'theme:write', isVi ? 'Cập nhật cấu hình Theme Engine toàn cục (mode, shellLayout, primaryColor, branding) thời gian thực.' : 'Updates global Theme Engine configuration (mode, shellLayout, primaryColor, branding) live.'],
-                  ['uiforge_list_revisions', 'pages:read', isVi ? 'Xem lịch sử các bản chụp (PageRevision) do AI hoặc Người tạo để kiểm toán.' : 'Lists historical PageRevision snapshots created by AI agents or Studio developers.'],
-                  ['uiforge_rollback_page', 'pages:write', isVi ? 'Khôi phục 1-click toàn bộ cây component & scriptContent của trang về một Revision trước đó.' : '1-click restores a page ComponentNode tree and scriptContent to a prior PageRevision.'],
-                ].map(([tool, scope, desc]) => (
-                  <tr key={tool}>
-                    <td className="px-4 py-2.5 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">{tool}</td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{scope}</td>
-                    <td className="px-4 py-2.5 text-slate-700 dark:text-slate-300">{desc}</td>
-                  </tr>
-                ))}
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    {isVi ? 'Tra cứu & Tổng quan (4)' : 'Discovery & System Map (4)'}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
+                    uiforge_get_core_handbook, uiforge_get_component_catalog, uiforge_list_entities, uiforge_get_system_map
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs">Auth / schema:read</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    {isVi ? 'Dựng & Chỉnh sửa màn hình (6)' : 'Screen Building & Theme (6)'}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
+                    uiforge_list_pages, uiforge_get_page_schema, uiforge_validate_page_schema, uiforge_upsert_page, uiforge_patch_components, uiforge_configure_theme
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs">pages:read / pages:write / theme:write</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    {isVi ? 'Kiểm soát & Hoàn tác an toàn (3)' : 'Drift Guard & Safe Rollback (3)'}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
+                    uiforge_list_revisions, uiforge_rollback_page, uiforge_detect_human_changes
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs">pages:read / pages:write</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    {isVi ? 'Bảng nghiệp vụ động Runtime (5)' : 'Runtime Dynamic Entities (5)'}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
+                    uiforge_define_entity, uiforge_add_entity_fields, uiforge_alter_entity, uiforge_drop_entity, uiforge_seed_entity_data
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs">schema:create / alter / drop</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                    {isVi ? 'Bản thiết kế Blueprint (3)' : 'Blueprint Management (3)'}
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
+                    uiforge_push_blueprint, uiforge_get_blueprint, uiforge_list_blueprints
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs">pages:read / pages:write</td>
+                </tr>
               </tbody>
             </table>
           </div>
 
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '3. Cấu hình Nginx Reverse Proxy cho Production (/mcp)' : '3. Production Nginx Reverse Proxy (/mcp)'}
-          </h2>
-          <CodeBlock
-            language="nginx"
-            title="nginx.conf"
-            code={`location /mcp {
-    proxy_pass http://backend:5048;
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-    proxy_buffering off;
-    proxy_read_timeout 300s;
-}`}
-          />
-
-          <Callout type="tip" title={isVi ? 'Quy trình rèn màn hình chuẩn Zero-Hallucination' : 'Zero-Hallucination AI Forging Workflow'}>
+          <Callout type="info" title={isVi ? 'Chống ghi đè chỉnh sửa của con người & Hoàn tác 1 chạm' : 'Human-Edit Protection & 1-Click Rollback'}>
             {isVi
-              ? '1) Gọi uiforge_get_core_handbook(lastKnownHash) để đồng bộ tri thức → 2) Gọi uiforge_list_entities & uiforge_list_pages → 3) Chạy dry-run uiforge_validate_page_schema → 4) Gọi uiforge_upsert_page (hoặc uiforge_patch_components). Nếu có sai sót, gọi uiforge_rollback_page để hoàn tác tức thì.'
-              : '1) Call uiforge_get_core_handbook(lastKnownHash) → 2) Call uiforge_list_entities & uiforge_list_pages → 3) Dry-run uiforge_validate_page_schema → 4) Commit via uiforge_upsert_page or uiforge_patch_components. Roll back instantly with uiforge_rollback_page if needed.'}
+              ? 'Mỗi lần AI thay đổi màn hình, Core tự chụp phiên bản (PageRevision) gom theo phiên làm việc. Quản trị viên có thể xem khác biệt (Diff), hoàn tác từng màn hình hoặc cả phiên chỉ bằng một nút bấm, và kiểm tra xem con người có vừa sửa tay trên Studio hay không trước khi AI cập nhật.'
+              : 'Every AI edit snapshots a PageRevision grouped by session. Admins can inspect diffs, roll back a page or whole session in one click, and detect manual Studio edits before AI overwrites anything.'}
           </Callout>
         </div>
       )
 
-    case 'mcp-living-handbook':
+    case 'blueprint-system-map':
       return (
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core (v1.2.0) biến chính MCP Server thành Nguồn Sự Thật Sống (Server-Driven Living Handbook). Thay vì để các AI Agent nhớ kiến thức cũ kỹ trong prompt tĩnh, mọi phiên làm việc đều bắt đầu bằng một cú bắt tay Delta Auto-Sync siêu nhẹ qua mã băm SHA-256.'
-              : 'UIForge Core (v1.2.0) turns the MCP Server into a Server-Driven Living Handbook. Instead of relying on stale static prompts, AI Agents perform a lightweight SHA-256 Delta Auto-Sync handshake at session start.'}
+              ? 'Trước khi tạo bảng dữ liệu hay dựng hàng loạt màn hình, UIForge cung cấp Blueprint Studio để đội ngũ (và AI) thống nhất trước thiết kế bằng sơ đồ trực quan rồi mới triển khai.'
+              : 'Before creating tables or building multiple screens, UIForge provides Blueprint Studio so teams (and AI) align on visual diagrams first and build only after approval.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. Toàn bộ 7 MCP Resources Chính Thức' : '1. All 7 Official MCP Resources'}
+            {isVi ? '1. Thiết kế trực quan trước khi dựng (Diagram-First)' : '1. Visual Design Before Building'}
           </h2>
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-            <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
-                <tr>
-                  <th className="px-4 py-3">Resource URI</th>
-                  <th className="px-4 py-3">MIME</th>
-                  <th className="px-4 py-3">{isVi ? 'Nội dung' : 'Contents'}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                {[
-                  ['uiforge://meta/version', 'application/json', isVi ? 'Phiên bản Core (1.2.0), số lượng Component (41) & Engine Groups (11), danh mục resources, changelogHighlights và SHA-256 catalogHash.' : 'Core version (1.2.0), componentCount (41), engineGroupCount (11), resource index, changelogHighlights & deterministic SHA-256 catalogHash.'],
-                  ['uiforge://catalog/components', 'application/json', isVi ? 'Đủ 41/41 Component hợp lệ (gồm MultiSelect, DateRange, AdvancedFilter, RichTextEditor, Barcode, PdfViewer, Drawer, AuditTimeline, CommentThread, NotificationCenter...) kèm supportsDataBinding & supportsScript.' : 'Complete 41/41 valid component types with category, description, keyProps, supportsDataBinding, supportsScript & Master-Detail template.'],
-                  ['uiforge://catalog/engines-api', 'application/json', isVi ? 'Đầy đủ 11 nhóm Core Engines SDK (uiforge.data..uiforge.api) đồng bộ 1-1 với Frontend coreEngineCatalog.ts.' : 'All 11 uiforge.* Core Engine SDK groups synced 1-to-1 with Frontend coreEngineCatalog.ts.'],
-                  ['uiforge://schema/entities', 'application/json', isVi ? 'Danh sách bảng & cột EF Core thực tế của Host App (yêu cầu scope schema:read).' : 'Reflected EF Core tables and columns of the Host App (requires schema:read).'],
-                  ['uiforge://guide/erp-layout-rules', 'text/markdown', isVi ? 'Chuẩn lưới 12 cột ERP, Action Bar, TabStack và quy tắc rèn giao diện cho Agent Ornn.' : '12-column ERP grid rules, Action Bar, TabStack, and forging conventions for Agent Ornn.'],
-                  ['uiforge://guide/data-binding-odata', 'text/markdown', isVi ? 'Tháp ưu tiên Data Binding: Dynamic Entity → MasterData → Static Options (enum nhỏ).' : 'Data Binding priority hierarchy: Dynamic Entity → MasterData → Static Options (small enums only).'],
-                  ['uiforge://guide/inline-scripting', 'text/markdown', isVi ? 'Hướng dẫn 4-Tier Inline Scripting, 3 cú pháp JS, uiforge.* SDK & lưu scriptContent qua MCP.' : '4-Tier Inline Scripting guide, 3 JS syntaxes, uiforge.* SDK, and MCP scriptContent persistence.'],
-                ].map(([uri, mime, desc]) => (
-                  <tr key={uri}>
-                    <td className="px-4 py-2.5 font-mono text-xs font-semibold text-blue-700 dark:text-blue-400">{uri}</td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-slate-500">{mime}</td>
-                    <td className="px-4 py-2.5 text-slate-700 dark:text-slate-300">{desc}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            <li>
+              <strong>{isVi ? 'Sơ đồ dữ liệu (Interactive ERD):' : 'Interactive ERD:'}</strong>{' '}
+              {isVi
+                ? 'Xem rõ từng bảng, cột, khóa ngoại và quan hệ giữa các thực thể trước khi áp dụng xuống CSDL.'
+                : 'Inspect tables, columns, and relationships visually before touching the database.'}
+            </li>
+            <li>
+              <strong>{isVi ? 'Sơ đồ luồng màn hình & Quan hệ phụ thuộc:' : 'Screen Flows & Dependencies:'}</strong>{' '}
+              {isVi
+                ? 'Thấy rõ phân hệ nào phụ thuộc phân hệ nào (Constellation View) để tránh sửa một chỗ ảnh hưởng dây chuyền.'
+                : 'Visualize cross-feature dependencies (Constellation View) to avoid unintended ripple effects.'}
+            </li>
+            <li>
+              <strong>{isVi ? 'Xuất tài liệu HTML độc lập:' : 'Standalone HTML Export:'}</strong>{' '}
+              {isVi
+                ? 'Xuất toàn bộ bản thiết kế sang 1 file HTML duy nhất gửi cho khách hàng hoặc ban lãnh đạo xem và ký duyệt.'
+                : 'Export any Blueprint or System Map as a self-contained HTML file for stakeholder sign-off.'}
+            </li>
+          </ul>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Giao thức Delta Auto-Sync (Tiết kiệm >90% Token)' : '2. Delta Auto-Sync Protocol (>90% Token Savings)'}
-          </h2>
-          <CodeBlock
-            language="json"
-            title="POST /mcp — uiforge_get_core_handbook"
-            code={`// Request từ Agent (truyền lastKnownHash lưu ở phiên trước):
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "uiforge_get_core_handbook",
-    "arguments": {
-      "section": "all",
-      "lastKnownHash": "a1b2c3...64_hex_chars"
-    }
-  }
-}
-
-// Response khi Core CHƯA thay đổi (< 250 bytes, tiết kiệm >90% token):
-{
-  "upToDate": true,
-  "coreVersion": "1.2.0",
-  "catalogHash": "a1b2c3...64_hex_chars",
-  "message": "Agent knowledge is already synchronized with current UIForge Core."
-}
-
-// Response khi Core VỪA nâng cấp -> trả về upToDate: false + changelogHighlights + handbook mới nhất!`}
-          />
-
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '3. Cross-Stack Drift Guard & Đồng bộ Gói Agent Đa Workspace' : '3. Cross-Stack Drift Guard & Multi-Workspace Agent Pack'}
+            {isVi ? '2. Cổng phê duyệt (Human Gates) & Bản đồ vận hành' : '2. Human Approval Gates & Operational Map'}
           </h2>
           <p>
             {isVi
-              ? 'Bài kiểm thử xUnit McpLivingHandbookTests.AC04 đọc trực tiếp file frontend/src/core/engines/coreEngineCatalog.ts và đối chiếu 1-1 với uiforge://catalog/engines-api phía Backend. Nếu bất kỳ ai bổ sung Core Engine mới mà quên cập nhật một trong hai đầu, CI/CD sẽ lập tức chặn lỗi lệch chuẩn.'
-              : 'The xUnit test McpLivingHandbookTests.AC04 directly parses frontend/src/core/engines/coreEngineCatalog.ts and verifies a 1-to-1 match against backend uiforge://catalog/engines-api, preventing cross-stack documentation drift in CI/CD.'}
+              ? 'Mỗi bản thiết kế đi qua các cổng duyệt rõ ràng (Phân tích nghiệp vụ → Thiết kế dữ liệu/màn hình → Nghiệm thu). Sau khi vận hành, Bản đồ Hệ thống (System Map) phản ánh trực tiếp trạng thái thực tế của từng màn hình và bảng dữ liệu, đồng thời tự phát hiện nếu có thay đổi thủ công ngoài bản thiết kế ban đầu (Reverse Reconciliation).'
+              : 'Blueprints advance through explicit approval gates (Analysis → Schema/UI Design → Verification). Once live, the System Map reflects the real operational state of every screen and database entity and flags manual changes for clean reconciliation.'}
           </p>
-          <CodeBlock
-            language="powershell"
-            title="Đồng bộ Ornn & Nexus Persona/Skills sang dự án khách hàng (giữ nguyên memory cục bộ)"
-            code={`powershell -ExecutionPolicy Bypass -File .\\scripts\\export-agent-pack.ps1 -TargetWorkspace "D:\\I2FLabs\\Quan Ly Kho"`}
-          />
-
-          <Callout type="info" title={isVi ? 'An toàn dữ liệu cục bộ khi đồng bộ Agent' : 'Workspace-Safe Agent Sync'}>
-            {isVi
-              ? 'Script export-agent-pack.ps1 chỉ đồng bộ persona.json, thư mục skills/** và khởi tạo knowledge/core_sync_state.json; tuyệt đối KHÔNG ghi đè memory.md hay decisions.jsonl đặc thù của từng dự án khách hàng.'
-              : 'export-agent-pack.ps1 syncs persona.json, skills/**, and initializes knowledge/core_sync_state.json while strictly preserving workspace-local memory.md and decisions.jsonl.'}
-          </Callout>
         </div>
       )
 

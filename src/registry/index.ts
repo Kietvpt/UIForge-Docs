@@ -28,196 +28,128 @@ export function getComponentBySlug(slug: string): ComponentDocEntry | undefined 
 }
 
 export const GUIDE_PAGES: GuideDocEntry[] = [
-  // Getting Started
+  // 1. Tổng quan (3 trang)
   {
     slug: 'introduction',
     section: 'getting-started',
-    title: { vi: 'Giới thiệu UIForge', en: 'Introduction to UIForge' },
+    title: { vi: 'UIForge là gì?', en: 'What is UIForge?' },
     summary: {
-      vi: 'Tổng quan nền tảng Enterprise Low-Code + AI-Native MCP Framework (v1.2.0) trung lập nghiệp vụ — 41 Components & 21 Core Tables.',
-      en: 'Overview of the UIForge Domain-Agnostic Enterprise Low-Code + AI-Native MCP Framework (v1.2.0) — 41 Components & 21 Core Tables.',
+      vi: 'Bài toán UIForge Core hướng tới, giá trị mang lại cho doanh nghiệp & đội phát triển và phạm vi áp dụng thực tế.',
+      en: 'What problems UIForge Core solves, the practical value it delivers to business teams, and where it fits best.',
     },
-    keywords: ['overview', 'manifesto', 'architecture', 'low-code', 'v1.2.0', '41 components'],
+    keywords: ['giới thiệu', 'overview', 'value', 'giá trị', 'v2.0', 'erp'],
   },
   {
-    slug: 'installation',
+    slug: 'quick-start',
     section: 'getting-started',
-    title: { vi: 'Cài đặt & Quick Start', en: 'Installation & Quick Start' },
+    title: { vi: 'Tích hợp nhanh (Quick Start)', en: 'Quick Start' },
     summary: {
-      vi: 'Cài đặt @kietvpt/uiforge-core v1.2.0, UIForge.Core (.NET 8 NuGet), chuẩn CSS Host App & Docker + Nginx /mcp.',
-      en: 'Install @kietvpt/uiforge-core v1.2.0, UIForge.Core (.NET 8 NuGet), Host CSS cascade rules, and Docker + Nginx /mcp.',
+      vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @kietvpt/uiforge-core/runtime + lazy studio vào ứng dụng của bạn.',
+      en: '3 clean steps to wire UIForge.Core (.NET 8) and @kietvpt/uiforge-core/runtime + lazy studio into your host app.',
     },
-    badge: 'v1.2.0',
-    keywords: ['install', 'npmrc', 'nuget', 'docker', 'github packages', '1.2.0', 'css', 'nginx'],
-  },
-  {
-    slug: 'theme-multishell',
-    section: 'getting-started',
-    title: { vi: 'Theme Engine & 4 Shell Layouts', en: 'Theme Engine & 4 Shell Layouts' },
-    summary: {
-      vi: 'Tùy biến giao diện động 0ms: Light/Dark, 4 kiểu điều hướng, White-Label, Mật độ, Bo góc & Vị trí nhãn Form.',
-      en: '0ms Dynamic Theme Engine: Light/Dark, 4 Shell Layouts, White-Label, Density, Radius & Form Label Position.',
-    },
-    keywords: ['theme', 'useThemeEngine', 'setDefaultTheme', 'top-nav', 'dual-rail', 'mix-header', 'white-label', 'label position'],
+    badge: 'v2.0',
+    keywords: ['quick start', 'install', 'runtime', 'studio', 'Program.cs', 'css'],
   },
   {
     slug: 'architecture',
     section: 'getting-started',
-    title: { vi: 'Kiến trúc & ComponentNode Schema', en: 'Architecture & ComponentNode Schema' },
+    title: { vi: 'Kiến trúc & Giao diện động', en: 'Architecture & Dynamic UI' },
     summary: {
-      vi: 'Cấu trúc cây JSON ComponentNode, 41/41 MCP Component Types, Declarative Rules (showExp/disabledExp), ComponentRenderer và PermissionGuard.',
-      en: 'ComponentNode JSON tree, 41/41 MCP Component Types, Declarative Rules (showExp/disabledExp), ComponentRenderer, and PermissionGuard.',
+      vi: 'Cách tách nhẹ Runtime / Studio, mô hình màn hình theo Schema JSON, đổi Theme Light/Dark, White-Label và 4 kiểu bố cục Shell.',
+      en: 'Runtime vs Studio separation, JSON schema screens, Light/Dark & White-Label theming, and 4 Shell layouts.',
     },
-    keywords: ['schema', 'ComponentNode', 'ComponentRenderer', 'PermissionGuard', 'BaseBL', '41 components', 'showExp', 'disabledExp'],
+    keywords: ['architecture', 'runtime', 'studio', 'ComponentNode', 'theme', 'shell', 'white-label'],
   },
-  // Core Engines & Scripting
+
+  // 2. Thành phần, Logic & Bảo mật (4 trang)
   {
-    slug: 'inline-scripting',
-    section: 'engines',
-    title: { vi: 'Inline UI Scripting (4 Tầng) & Monaco IDE', en: '4-Tier Inline Scripting & Monaco IDE' },
+    slug: 'components-overview',
+    section: 'components-logic',
+    title: { vi: 'Tổng quan 40+ Components & DataGrid', en: '40+ Components & DataGrid Overview' },
     summary: {
-      vi: 'Viết mã JS/async trực tiếp trên Studio với VS Code Monaco IDE (Lazy CDN + .d.ts IntelliSense), 4 tầng ưu tiên & lưu qua MCP.',
-      en: 'Author inline JS/async logic directly in Studio via VS Code Monaco IDE (Lazy CDN + .d.ts IntelliSense), 4-tier precedence & MCP persistence.',
+      vi: 'Bản đồ nhanh toàn bộ thư viện Components chia theo 5 nhóm chức năng, quy tắc ẩn/khóa động và năng lực DataGrid ERP.',
+      en: 'Visual directory of all 40+ components across 5 functional groups, declarative rules, and ERP DataGrid capabilities.',
     },
-    badge: 'v1.2.0',
-    keywords: ['inline script', 'monaco', 'scriptContent', 'ScriptCodeEditor', '4-tier', 'Grid Policy', 'LRU cache', 'showExp', 'addMenuItems'],
+    badge: '40+',
+    keywords: ['components', 'catalog', 'grid', 'ForgeTable', 'showExp', 'disabledExp'],
+  },
+  {
+    slug: 'business-logic',
+    section: 'components-logic',
+    title: { vi: 'Logic nghiệp vụ & Scripting', en: 'Business Logic & Scripting' },
+    summary: {
+      vi: 'Kết hợp viết logic trực tiếp trên Studio (Monaco IDE) và module *.bl.ts (BaseBL) theo 4 tầng ưu tiên rõ ràng.',
+      en: 'Combine Studio inline scripts (Monaco IDE) with typed *.bl.ts modules (BaseBL) using a clear 4-tier priority chain.',
+    },
+    keywords: ['script', 'monaco', 'BaseBL', 'registerBL', 'eventRunner', '4-tier'],
   },
   {
     slug: 'core-engines-sdk',
-    section: 'engines',
-    title: { vi: '11 Nhóm Core Engines Runtime SDK (uiforge.*)', en: '11 Core Engines Runtime SDK (uiforge.*)' },
+    section: 'components-logic',
+    title: { vi: 'Core Engines SDK (uiforge.*)', en: 'Core Engines SDK (uiforge.*)' },
     summary: {
-      vi: 'Tài liệu đầy đủ 11 namespace uiforge.data, nav, permission, validate, cascade, realtime, export, report, theme, ui, api & ctx.',
-      en: 'Complete reference for all 11 uiforge.* runtime SDK namespaces and ctx fields synced across Monaco IDE and MCP.',
+      vi: 'Bảng tra cứu tập trung 11 nhóm hàm SDK dùng chung cho dữ liệu, điều hướng Tab/Popup, kiểm tra hợp lệ, xuất Excel/PDF và hộp thoại.',
+      en: 'Consolidated reference for all 11 uiforge.* runtime namespaces: Data, Navigation, Validation, Realtime, Export, Reports & UI.',
     },
     badge: '11 SDK',
-    keywords: ['uiforge.data', 'uiforge.nav', 'uiforge.api', 'uiforge.ui', 'coreEngineCatalog', 'SDK', 'IntelliSense'],
+    keywords: ['uiforge.data', 'uiforge.nav', 'uiforge.ui', 'uiforge.api', 'sdk', 'odata', 'validation'],
   },
   {
-    slug: 'data-engine',
-    section: 'engines',
-    title: { vi: 'Data Engine & Dynamic OData Binding', en: 'Data Engine & Dynamic OData Binding' },
+    slug: 'security-rbac',
+    section: 'components-logic',
+    title: { vi: 'Phân quyền 3 tầng & Bảo mật', en: '3-Tier RBAC & Security' },
     summary: {
-      vi: 'Two-Way Binding, tháp ưu tiên Dynamic Entity / MasterData / Static Options, OData $filter, Auto-Populate & Dirty Tracking.',
-      en: 'Two-Way Binding, Dynamic Entity / MasterData / Static Options hierarchy, OData $filter, Auto-Populate & Dirty Tracking.',
+      vi: 'Kiểm soát quyền truy cập ở cấp Màn hình, Thành phần và Cột dữ liệu, Đa chi nhánh, Audit Trail và Phê duyệt đa cấp.',
+      en: 'Screen, Component, and Column-level RBAC, Multi-Branch isolation, Audit Trail, Multi-Level Approvals, and enterprise safety.',
     },
-    keywords: ['useDataEngine', 'odata', 'populate', 'dirty', 'saveRecord', 'MasterData', 'dropdownColumns', 'static options'],
+    keywords: ['rbac', 'permission', 'security', 'audit', 'approval', 'multi-branch'],
   },
-  {
-    slug: 'event-runner-bl',
-    section: 'engines',
-    title: { vi: 'Event Runner, BL Registry & BaseBL', en: 'Event Runner, BL Registry & BaseBL' },
-    summary: {
-      vi: 'Phối hợp Inline UI Scripts (Tầng 1a/1b/2) với module *.bl.ts (BaseBL Tầng 3) và vòng đời onInit/beforeSave/onSave.',
-      en: 'Coordinate Inline UI Scripts (Tiers 1a/1b/2) with *.bl.ts modules (BaseBL Tier 3) and lifecycle hooks.',
-    },
-    keywords: ['registerBL', 'BaseBL', 'defineBL', 'triggerComponentEvent', 'blRegistry'],
-  },
-  {
-    slug: 'validation-cascading',
-    section: 'engines',
-    title: { vi: 'Validation & Cascading Engine', en: 'Validation & Cascading Engine' },
-    summary: {
-      vi: 'Kiểm tra toàn vẹn form (ISO 6346, DateSequence, DD/MM/YYYY, Pattern) và Dropdown phụ thuộc (Cascading).',
-      en: 'Form validation (ISO 6346, DateSequence, DD/MM/YYYY, Pattern) and dependent Cascading Dropdowns.',
-    },
-    keywords: ['validateForm', 'ISO6346', 'cascadingRegistry', 'dateSequence', 'parseDDMMYYYY'],
-  },
-  {
-    slug: 'permission-rbac',
-    section: 'engines',
-    title: { vi: 'Permission Engine (Multi-tier RBAC)', en: 'Permission Engine (Multi-tier RBAC)' },
-    summary: {
-      vi: 'Phân quyền 3 tầng (Feature → Component → Column), Role Simulation và Partial Edit Mode.',
-      en: '3-tier RBAC (Feature → Component → Column), Role Simulation, and Partial Edit Mode.',
-    },
-    keywords: ['usePermissionEngine', 'PermissionGuard', 'RBAC', 'Partial Edit'],
-  },
-  {
-    slug: 'navigation-realtime-resilience',
-    section: 'engines',
-    title: { vi: 'Navigation, Realtime, Export & Resilience', en: 'Navigation, Realtime, Export & Resilience' },
-    summary: {
-      vi: 'Multi-Tab/Popup, SignalR Record Locking, xuất Excel/PDF/DOCX, Offline 502 Queue và Hotkeys.',
-      en: 'Multi-Tab/Popup navigation, SignalR locking, Excel/PDF/DOCX export, Offline 502 Queue, and Hotkeys.',
-    },
-    keywords: ['useNavigationEngine', 'useRealtimeEngine', 'exportGridToExcel', 'printGridReport', 'resilienceClient', 'useGlobalHotkeys'],
-  },
-  // AI & MCP Gateway
-  {
-    slug: 'mcp-gateway',
-    section: 'mcp',
-    title: { vi: 'MCP Gateway (POST /mcp) & 11 AI Tools', en: 'MCP Gateway (POST /mcp) & 11 AI Tools' },
-    summary: {
-      vi: 'Cổng Model Context Protocol 2025-03-26 tích hợp sẵn: Scoped API Keys, 11 Tools rèn màn hình, Rollback & SignalR Live Push.',
-      en: 'Built-in MCP 2025-03-26 Streamable HTTP Server: Scoped API Keys, 11 forging tools, Revision Rollback & SignalR Live Push.',
-    },
-    badge: 'MCP 2025',
-    keywords: ['mcp', 'McpGatewayController', 'uiforge_upsert_page', 'uiforge_patch_components', 'Ornn', 'Aevum', 'Claude', 'Cursor', 'JSON-RPC'],
-  },
-  {
-    slug: 'mcp-living-handbook',
-    section: 'mcp',
-    title: { vi: 'Living Handbook, Delta Auto-Sync & Drift Guard', en: 'Living Handbook, Delta Auto-Sync & Drift Guard' },
-    summary: {
-      vi: '7 MCP Resources, mã băm SHA-256 catalogHash tiết kiệm >90% token, rào chắn Cross-Stack Drift Guard & xuất gói Agent.',
-      en: '7 MCP Resources, deterministic SHA-256 catalogHash (>90% token savings), Cross-Stack Drift Guard & Agent Pack export.',
-    },
-    badge: 'NEW',
-    keywords: ['uiforge_get_core_handbook', 'catalogHash', 'Delta Auto-Sync', 'Living Handbook', 'Drift Guard', 'export-agent-pack', '41 components'],
-  },
-  // Backend Core
+
+  // 3. Backend Core (2 trang)
   {
     slug: 'backend-setup',
     section: 'backend',
-    title: { vi: 'Backend UIForge.Core (.NET 8) Setup', en: 'Backend UIForge.Core (.NET 8) Setup' },
+    title: { vi: 'Backend .NET 8 & Mở rộng Plugin', en: '.NET 8 Backend & Plugins' },
     summary: {
-      vi: 'Cấu hình Program.cs v1.2.0, Auto-Schema Multi-DB 21 bảng (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
-      en: 'Program.cs v1.2.0 wiring, 21-table Auto-Schema Multi-DB (PostgreSQL/SQL Server/SQLite), Multi-Branch, JWT & MCP Gateway.',
+      vi: 'Cấu hình UIForge.Core (.NET 8), hỗ trợ PostgreSQL / SQL Server / SQLite và viết module nghiệp vụ riêng qua IUIForgePlugin.',
+      en: 'Configure UIForge.Core (.NET 8) across PostgreSQL, SQL Server, and SQLite, and extend cleanly via IUIForgePlugin.',
     },
     badge: '.NET 8',
-    keywords: ['AddUIForgeCore', 'UseUIForgeAutoSchemaAsync', 'UIForgeDbContext', 'Multi-Branch'],
+    keywords: ['AddUIForgeCore', 'IUIForgePlugin', 'AddUIForgePlugin', 'postgresql', 'sqlserver', 'sqlite'],
   },
   {
-    slug: 'backend-entities',
+    slug: 'backend-data-api',
     section: 'backend',
-    title: { vi: 'BaseEntity & 21 Core Entities', en: 'BaseEntity & 21 Core Entities' },
+    title: { vi: 'Dữ liệu, Bảng động & API', en: 'Data, Dynamic Entities & API' },
     summary: {
-      vi: 'Quy chuẩn BaseEntity (Soft Delete, Audit Trail) và sơ đồ 21 bảng lõi (gồm CoreSequences, Approvals, Comments, Dictionary, Webhooks, RecordShares).',
-      en: 'BaseEntity conventions (Soft Delete, Audit Trail) and all 21 core DbSet tables including CoreSequences, Approvals, Comments, Dictionary, Webhooks & RecordShares.',
+      vi: '24 bảng Core chuẩn, tính năng tạo bảng nghiệp vụ động ngay lúc chạy (Dynamic Entities), 16 nhóm REST API và SignalR.',
+      en: '24 standard Core tables, runtime Dynamic Entities, 16 REST API controllers, and SignalR real-time hub.',
     },
-    keywords: ['BaseEntity', 'UIForgeDbContext', 'AuditLog', 'FeaturePolicy', 'ComponentPolicy', 'McpApiKey', 'PageRevision', 'CoreSequence', 'ApprovalConfig', 'CoreWebhook'],
+    badge: '24 Tables',
+    keywords: ['entities', 'dynamic entity', 'odata', 'api', 'controllers', 'signalr', 'UIForgeHub'],
+  },
+
+  // 4. Hỗ trợ AI (2 trang)
+  {
+    slug: 'mcp-gateway',
+    section: 'ai',
+    title: { vi: 'Kết nối AI (MCP Gateway)', en: 'AI Integration (MCP Gateway)' },
+    summary: {
+      vi: '21 công cụ chuẩn MCP giúp AI hỗ trợ đọc lược đồ, dựng màn hình, tạo bảng động với khóa phân quyền Scope và hoàn tác 1 chạm.',
+      en: '21 MCP tools letting AI inspect schemas, build screens, and manage dynamic entities safely with scoped keys and 1-click rollback.',
+    },
+    badge: '21 Tools',
+    keywords: ['mcp', 'ai', 'tools', 'scope', 'rollback', 'revisions'],
   },
   {
-    slug: 'backend-api',
-    section: 'backend',
-    title: { vi: 'REST & MCP API Reference (18 Controllers)', en: 'REST & MCP API Reference (18 Controllers)' },
+    slug: 'blueprint-system-map',
+    section: 'ai',
+    title: { vi: 'Blueprint & Bản đồ Hệ thống', en: 'Blueprint & System Map' },
     summary: {
-      vi: 'Toàn bộ 18 Controller: OData CRUD, Bulk/Aggregate/Import, AutoCode, Approval, Comments, Shares, i18n, Webhooks, GitOps Bundle & MCP.',
-      en: 'All 18 Controllers: OData CRUD, Bulk/Aggregate/Import, AutoCode, Approval, Comments, Shares, i18n, Webhooks, GitOps Bundle & MCP.',
+      vi: 'Thiết kế sơ đồ dữ liệu & màn hình trước khi triển khai, duyệt qua cổng kiểm soát (Human Gates) và theo dõi trạng thái vận hành.',
+      en: 'Design ERD and screen flows before building, approve via Human Gates, and track live operational status in the System Map.',
     },
-    keywords: ['DynamicMetadataController', 'PagesController', 'McpGatewayController', 'SequencesController', 'ApprovalsController', 'WebhooksController', 'FilesController', 'ReportsController'],
-  },
-  {
-    slug: 'backend-realtime-security',
-    section: 'backend',
-    title: { vi: 'SignalR Hub, Services & Bảo mật Fail-Closed', en: 'SignalR Hub, Services & Fail-Closed Security' },
-    summary: {
-      vi: 'UIForgeHub (/hubs/uiforge + PageForgedByAI), [RequireEntityPermission], McpAuthService và các dịch vụ Zero-Dependency.',
-      en: 'UIForgeHub (/hubs/uiforge + PageForgedByAI), [RequireEntityPermission], McpAuthService, and Zero-Dependency services.',
-    },
-    keywords: ['UIForgeHub', 'SignalR', 'PageForgedByAI', 'RequireEntityPermission', 'McpAuthService', 'ExcelExportService', 'PdfReportService'],
-  },
-  // Maintaining
-  {
-    slug: 'extending-docs',
-    section: 'maintaining',
-    title: { vi: 'Hướng dẫn Bổ sung, Sync Core & Bảo trì', en: 'Extending, Core Sync & Maintaining Docs' },
-    summary: {
-      vi: 'Quy trình cập nhật Component, đồng bộ CORE_ENGINE_API_CATALOG ↔ McpCoreHandbook và nâng cấp @kietvpt/uiforge-core.',
-      en: 'Workflow for adding components, syncing CORE_ENGINE_API_CATALOG ↔ McpCoreHandbook, and upgrading @kietvpt/uiforge-core.',
-    },
-    keywords: ['contributing', 'registry', 'mdx', 'upgrade', 'CORE_ENGINE_API_CATALOG', 'Drift Guard'],
+    keywords: ['blueprint', 'erd', 'human gate', 'system map', 'digital twin', 'reconciliation'],
   },
 ]
 

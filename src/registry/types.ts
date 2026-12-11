@@ -1,4 +1,4 @@
-import type { ComponentNode } from '@kietvpt/uiforge-core'
+import type { ComponentNode } from '@kietvpt/uiforge-core/runtime'
 import type { BilingualText } from '@/i18n/translations'
 
 export type ComponentCategory =
@@ -62,9 +62,24 @@ export interface ComponentDocEntry {
   reactSnippet: string
 }
 
+export interface ComponentScenarioPreset {
+  id: string
+  label: BilingualText
+  summary: BilingualText
+  /** Partial props merged into defaultNode.props (or full node override if `node` is provided) */
+  propsPatch?: Record<string, any>
+  node?: ComponentNode
+}
+
+export interface ComponentEnhancement {
+  capabilities: BilingualText[]
+  whenToUse: BilingualText
+  scenarios?: ComponentScenarioPreset[]
+}
+
 export interface GuideDocEntry {
   slug: string
-  section: 'getting-started' | 'engines' | 'mcp' | 'backend' | 'maintaining'
+  section: 'getting-started' | 'components-logic' | 'backend' | 'ai'
   title: BilingualText
   summary: BilingualText
   badge?: string

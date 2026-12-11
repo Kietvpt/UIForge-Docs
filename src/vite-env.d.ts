@@ -6,6 +6,10 @@ declare module '*.mdx' {
   export default MDXContent
 }
 
+declare module '@kietvpt/uiforge-core/runtime' {
+  export * from '@kietvpt/uiforge-core'
+}
+
 declare module '@kietvpt/uiforge-core' {
   import type { ComponentType, ReactNode } from 'react'
 
