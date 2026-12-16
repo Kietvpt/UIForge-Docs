@@ -36,39 +36,56 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Mở rộng nghiệp vụ riêng bằng IUIForgePlugin (v2.0)' : '2. Extending with Custom Plugins (IUIForgePlugin — v2.0)'}
+            {isVi ? '2. Mở rộng nghiệp vụ riêng: Plugin, Controller Override & Entity Hooks (v2.2)' : '2. Extending Backend Logic: Plugins, Controller Overrides & Hooks (v2.2)'}
           </h2>
           <p>
             {isVi
-              ? 'Thay vì sửa thẳng vào mã lõi, doanh nghiệp tách từng phân hệ nghiệp vụ riêng thành Plugin và đăng ký bằng một dòng lệnh trong Program.cs:'
-              : 'Instead of modifying Core internals, package domain-specific modules as plugins and register them cleanly in Program.cs:'}
+              ? 'Thay vì sửa thẳng vào mã lõi, doanh nghiệp có thể (a) đóng gói phân hệ bằng IUIForgePlugin, (b) kế thừa UIForgeEntityControllerBase / UIForgeEntityControllerBase<TEntity> để override CreateAsync/UpdateAsync ngay trên route /api/core/data/[controller] trong cùng ACID Transaction, hoặc (c) đăng ký IUIForgeEntityHook chạy song song theo thứ tự Order.'
+              : 'Instead of modifying Core internals, teams can (a) register modular IUIForgePlugin units, (b) inherit UIForgeEntityControllerBase / UIForgeEntityControllerBase<TEntity> to override CreateAsync/UpdateAsync on /api/core/data/[controller] inside the same ACID transaction, or (c) register ordered IUIForgeEntityHook interceptors.'}
           </p>
           <CodeBlock
             language="csharp"
-            title="MyInventoryPlugin.cs"
+            title="VendorController.cs & MyInventoryPlugin.cs"
             code={`using UIForge.Core.Contracts;
+using UIForge.Core.Controllers;
 
-public sealed class MyInventoryPlugin : IUIForgePlugin
+// A. Override CRUD trực tiếp cho thực thể Vendor (FE không cần sửa 1 dòng)
+[Route("api/core/data/[controller]")]
+public sealed class VendorController : UIForgeEntityControllerBase
 {
-    public string Name => "InventoryModule";
-    public string Version => "1.0.0";
-
-    public void ConfigureServices(IServiceCollection services, IConfiguration config)
+    public override async Task<IActionResult> CreateAsync(JsonElement payload)
     {
-        services.AddScoped<IStockCalculator, StockCalculator>();
+        var enriched = UIForgePayloadHelper.MutatePayload(payload, obj =>
+        {
+            obj["VendorCode"] = $"VND-{DateTime.UtcNow:yyyyMMddHHmmss}";
+        });
+        return await base.CreateAsync(enriched);
     }
 
-    public void ConfigureEndpoints(IEndpointRouteBuilder endpoints)
-    {
-        endpoints.MapGet("/api/inventory/summary", () => Results.Ok(new { status = "ready" }))
-                 .RequireAuthorization();
-    }
+    [HttpPost("sync-erp")]
+    [UIForgeCustomAction("sync-vendor-erp", "Đồng bộ nhà cung cấp từ ERP ngoài")]
+    public IActionResult SyncErp() => Ok(new { synced = true });
 }
 
-// Trong Program.cs:
+// B. Đăng ký trong Program.cs:
 builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
-builder.Services.AddUIForgePlugin<MyInventoryPlugin>();`}
+builder.Services.AddUIForgePlugin<MyInventoryPlugin>();
+builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1000`}
           />
+
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {isVi ? '3. Runtime Server-Side JS Sandbox (Jint 4) & Kho bí mật AES-256-GCM (v2.2.1)' : '3. Runtime Server-Side JS Sandbox (Jint 4) & AES-256-GCM Secrets Vault (v2.2.1)'}
+          </h2>
+          <p>
+            {isVi
+              ? 'Đối với các triển khai không có mã nguồn C# tại khách hàng (No-Source / Docker / SaaS), lập trình viên hoặc AI Agent viết logic Backend ngay lúc chạy bằng JavaScript trong hộp cát Jint 4 (entity_hook chạy tại Order >= 1000 hoặc custom_action tại /api/core/actions/{slug}). Mọi script chạy qua Sealed Dry-Run tự động Rollback và chỉ kích hoạt sau khi con người phê duyệt (Four-Eyes ở Production).'
+              : 'For no-source / Docker / SaaS deployments, builders and AI agents author server-side JavaScript inside a hardened Jint 4 sandbox (entity_hook at Order >= 1000 or custom_action at /api/core/actions/{slug}). Scripts support sealed auto-rollback Dry-Run testing and require explicit human approval (Four-Eyes in Production).'}
+          </p>
+          <Callout type="tip" title={isVi ? 'Kho bí mật Write-Only & Chống rò rỉ dữ liệu' : 'Write-Only Secrets Vault & Zero-Exfiltration Guard'}>
+            {isVi
+              ? 'API key thanh toán / webhook lưu trong CoreSecrets được mã hóa AES-256-GCM (Nonce 12B + Tag 16B + HKDF + AAD theo Chi nhánh) ở chế độ ghi-một-chiều (không bao giờ trả giá trị gốc ra UI hay MCP). Trong Dry-Run, ctx.db.query bị chặn đọc DB thật nếu khóa MCP không có scope data:read.'
+              : 'Payment and 3rd-party API keys stored in CoreSecrets use write-only AES-256-GCM encryption (12B Nonce + 16B Tag + HKDF + Branch AAD) and are never returned to Studio or MCP. Dry-Run blocks live ctx.db.query unless the caller holds the data:read scope.'}
+          </Callout>
         </div>
       )
 
@@ -76,7 +93,7 @@ builder.Services.AddUIForgePlugin<MyInventoryPlugin>();`}
       return (
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. 24 Bảng Core chuẩn (Tự động khởi tạo)' : '1. 24 Standard Core Tables (Auto-Schema)'}
+            {isVi ? '1. 28 Bảng Core chuẩn (Tự động khởi tạo)' : '1. 28 Standard Core Tables (Auto-Schema)'}
           </h2>
           <p>
             {isVi
@@ -98,8 +115,8 @@ builder.Services.AddUIForgePlugin<MyInventoryPlugin>();`}
                 items: 'AuditLogs, CoreSequences, ApprovalConfigs, ApprovalInstances, RecordComments, RecordSharePolicies, UiDictionaryEntries, CoreWebhooks',
               },
               {
-                g: isVi ? 'Bảng động Runtime & AI/Blueprint (5 bảng)' : 'Dynamic Entities & AI/Blueprints (5 tables)',
-                items: 'CoreDynamicEntities, CoreDynamicFields, CoreBlueprints, McpApiKeys, PageRevisions',
+                g: isVi ? 'Bảng động, Server Sandbox, AI & Session Brain (9 bảng)' : 'Dynamic Entities, Sandbox, AI & Session Brain (9 tables)',
+                items: 'CoreDynamicEntities, CoreDynamicFields, CoreBlueprints, McpApiKeys, PageRevisions, CoreServerScripts, CoreServerScriptRevisions, CoreSecrets, CoreWorkSessions',
               },
             ].map((box) => (
               <div
@@ -121,12 +138,12 @@ builder.Services.AddUIForgePlugin<MyInventoryPlugin>();`}
           </h2>
           <Callout type="tip" title={isVi ? 'Mở rộng cấu trúc dữ liệu không cần biên dịch lại' : 'Extend Data Models Without Redeploying'}>
             {isVi
-              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.0 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy (lưu metadata ở CoreDynamicEntities / CoreDynamicFields và tạo bảng thật trên PostgreSQL / SQL Server / SQLite) rồi dùng ngay với Generic CRUD, OData Filter và DataGrid.'
-              : 'Alongside standard C# EF Core models, UIForge Core v2.0 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids.'}
+              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.2.1 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy (lưu metadata ở CoreDynamicEntities / CoreDynamicFields và tạo bảng thật trên PostgreSQL / SQL Server / SQLite) rồi dùng ngay với Generic CRUD, OData Filter và DataGrid. Toàn bộ 27 bảng hệ thống Core được ẩn hoàn toàn khỏi MCP reflection.'
+              : 'Alongside standard C# EF Core models, UIForge Core v2.2.1 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids. All 27 internal Core system tables are hidden from MCP reflection.'}
           </Callout>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '3. 16 Nhóm REST API & Realtime Hub' : '3. 16 REST API Controllers & SignalR Hub'}
+            {isVi ? '3. 18 Nhóm REST API & Realtime Hub' : '3. 18 REST API Controllers & SignalR Hub'}
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -145,7 +162,8 @@ builder.Services.AddUIForgePlugin<MyInventoryPlugin>();`}
                   ['Policies & Settings', '/api/core/feature-policies, component-policies, user-settings', isVi ? 'Quản trị Vai trò, Người dùng, Phân quyền 3 tầng, Theme & GridPolicy' : 'Roles, Users, 3-tier RBAC, Theme & GridPolicy persistence'],
                   ['Sequences & Approvals', '/api/core/sequences, /api/core/approvals', isVi ? 'Sinh mã chứng từ tự tăng nguyên tử & phê duyệt đa cấp' : 'Atomic auto-code sequences & multi-level approvals'],
                   ['Files, Export & Reports', '/api/core/files, export, reports', isVi ? 'Upload tệp/ảnh, xuất Excel, kết xuất PDF & trộn mẫu Word (.docx)' : 'File/image uploads, Excel export, PDF & Word (.docx) reports'],
-                  ['Webhooks, MCP & Blueprints', '/api/core/webhooks, /mcp, /api/core/mcp-keys, /api/core/blueprints', isVi ? 'Webhook an toàn, cổng AI MCP (21 tools), Rollback & Blueprint Studio' : 'Safe webhooks, MCP Gateway (21 tools), Rollback & Blueprints'],
+                  ['Server Scripts & Secrets Vault', '/api/core/server-scripts, /api/core/secrets, /api/core/actions/{slug}', isVi ? 'Runtime JS Sandbox (Jint 4), Dry-Run tự rollback, phê duyệt Four-Eyes, kho bí mật AES-256-GCM & Custom Actions' : 'Runtime JS Sandbox (Jint 4), auto-rollback Dry-Run, Four-Eyes approval, AES-256-GCM Vault & Custom Actions'],
+                  ['Webhooks, MCP & Blueprints', '/api/core/webhooks, /mcp, /api/core/mcp-keys, /api/core/blueprints', isVi ? 'Webhook an toàn, cổng AI MCP (30 tools), Draft/Live Publish, Rollback 4 lớp & Blueprint Studio' : 'Safe webhooks, MCP Gateway (30 tools), Draft/Live Publish, 4-Layer Rollback & Blueprint Studio'],
                   ['Realtime SignalR Hub', '/hubs/uiforge', isVi ? 'Khóa bản ghi chống sửa đè (LockRecord) & cập nhật màn hình trực tiếp' : 'Multi-user record locking & live UI push'],
                 ].map(([name, route, desc]) => (
                   <tr key={name}>

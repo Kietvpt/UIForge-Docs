@@ -47,7 +47,7 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
       vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @kietvpt/uiforge-core/runtime + lazy studio vào ứng dụng của bạn.',
       en: '3 clean steps to wire UIForge.Core (.NET 8) and @kietvpt/uiforge-core/runtime + lazy studio into your host app.',
     },
-    badge: 'v2.0',
+    badge: 'v2.2.1',
     keywords: ['quick start', 'install', 'runtime', 'studio', 'Program.cs', 'css'],
   },
   {
@@ -109,23 +109,23 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
   {
     slug: 'backend-setup',
     section: 'backend',
-    title: { vi: 'Backend .NET 8 & Mở rộng Plugin', en: '.NET 8 Backend & Plugins' },
+    title: { vi: 'Backend .NET 8, Override & Sandbox', en: '.NET 8 Backend, Overrides & Sandbox' },
     summary: {
-      vi: 'Cấu hình UIForge.Core (.NET 8), hỗ trợ PostgreSQL / SQL Server / SQLite và viết module nghiệp vụ riêng qua IUIForgePlugin.',
-      en: 'Configure UIForge.Core (.NET 8) across PostgreSQL, SQL Server, and SQLite, and extend cleanly via IUIForgePlugin.',
+      vi: 'Cấu hình UIForge.Core (.NET 8), mở rộng qua IUIForgePlugin, Controller Override, IUIForgeEntityHook và Runtime Server-Side JS Sandbox (Jint 4) + AES-256-GCM Vault.',
+      en: 'Configure UIForge.Core (.NET 8), extend cleanly via IUIForgePlugin, Controller Overrides, Entity Hooks, and Runtime Server-Side JS Sandbox (Jint 4) + AES-256-GCM Vault.',
     },
     badge: '.NET 8',
-    keywords: ['AddUIForgeCore', 'IUIForgePlugin', 'AddUIForgePlugin', 'postgresql', 'sqlserver', 'sqlite'],
+    keywords: ['AddUIForgeCore', 'IUIForgePlugin', 'UIForgeEntityControllerBase', 'IUIForgeEntityHook', 'Jint', 'CoreSecrets', 'ServerScripts'],
   },
   {
     slug: 'backend-data-api',
     section: 'backend',
     title: { vi: 'Dữ liệu, Bảng động & API', en: 'Data, Dynamic Entities & API' },
     summary: {
-      vi: '24 bảng Core chuẩn, tính năng tạo bảng nghiệp vụ động ngay lúc chạy (Dynamic Entities), 16 nhóm REST API và SignalR.',
-      en: '24 standard Core tables, runtime Dynamic Entities, 16 REST API controllers, and SignalR real-time hub.',
+      vi: '28 bảng Core chuẩn (gồm ServerScripts, Secrets & WorkSessions), bảng nghiệp vụ động Runtime, 18 nhóm REST API và SignalR.',
+      en: '28 standard Core tables (incl. ServerScripts, Secrets & WorkSessions), runtime Dynamic Entities, 18 REST API controllers, and SignalR hub.',
     },
-    badge: '24 Tables',
+    badge: '28 Tables',
     keywords: ['entities', 'dynamic entity', 'odata', 'api', 'controllers', 'signalr', 'UIForgeHub'],
   },
 
@@ -135,21 +135,22 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'ai',
     title: { vi: 'Kết nối AI (MCP Gateway)', en: 'AI Integration (MCP Gateway)' },
     summary: {
-      vi: '21 công cụ chuẩn MCP giúp AI hỗ trợ đọc lược đồ, dựng màn hình, tạo bảng động với khóa phân quyền Scope và hoàn tác 1 chạm.',
-      en: '21 MCP tools letting AI inspect schemas, build screens, and manage dynamic entities safely with scoped keys and 1-click rollback.',
+      vi: '30 công cụ chuẩn MCP với Zero-Trust Anti-Exfiltration, Draft vs Live Publish, Hoàn tác 4 lớp, Server Scripts và Bộ não Phiên làm việc bền vững.',
+      en: '30 MCP tools with Zero-Trust Anti-Exfiltration, Draft vs Live Publish, 4-Layer Rollback, Server Scripts, and Persistent Session Brain.',
     },
-    badge: '21 Tools',
-    keywords: ['mcp', 'ai', 'tools', 'scope', 'rollback', 'revisions'],
+    badge: '30 Tools',
+    keywords: ['mcp', 'ai', 'tools', 'scope', 'rollback', 'revisions', 'session brain', 'zero-trust', 'draft', 'publish'],
   },
   {
     slug: 'blueprint-system-map',
     section: 'ai',
     title: { vi: 'Blueprint & Bản đồ Hệ thống', en: 'Blueprint & System Map' },
     summary: {
-      vi: 'Thiết kế sơ đồ dữ liệu & màn hình trước khi triển khai, duyệt qua cổng kiểm soát (Human Gates) và theo dõi trạng thái vận hành.',
-      en: 'Design ERD and screen flows before building, approve via Human Gates, and track live operational status in the System Map.',
+      vi: 'Thiết kế Diagram-First, Zero-Trust Hard Gates ép cứng tại Server, Unified Code Review Drawer, Quy trình 6 Agent SOP v3.0 và Digital Twin.',
+      en: 'Diagram-First design, Server-Side Zero-Trust Hard Gates, Unified Code Review Drawer, 6-Agent SOP v3.0, and Live Digital Twin.',
     },
-    keywords: ['blueprint', 'erd', 'human gate', 'system map', 'digital twin', 'reconciliation'],
+    badge: 'SOP v3.0',
+    keywords: ['blueprint', 'erd', 'human gate', 'hard gates', 'system map', 'digital twin', 'reconciliation', 'code review drawer', 'agent pack'],
   },
 ]
 

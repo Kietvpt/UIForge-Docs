@@ -58,7 +58,7 @@ export const translations = {
         'Chuyển các kịch bản mẫu hoặc chỉnh thuộc tính bên phải để xem thành phần thật phản hồi ngay lập tức.',
     },
     home: {
-      badge: 'UIForge Core v2.0',
+      badge: 'UIForge Core v2.2.1',
       titleLine1: 'Tập trung vào nghiệp vụ của bạn.',
       titleLine2: 'Phần nền tảng lõi để UIForge lo.',
       subtitle:
@@ -77,10 +77,10 @@ export const translations = {
         'Người dùng hàng ngày chỉ tải phần Runtime nhẹ, nhanh. Khi cần chỉnh sửa bố cục, thêm trường hay tùy biến giao diện, đội ngũ mở Studio trực quan ngay trên hệ thống.',
       pillar3Title: 'Sẵn sàng vận hành doanh nghiệp thực tế',
       pillar3Desc:
-        'Tích hợp sẵn phân quyền 3 tầng (màn hình → trường → cột), đa chi nhánh, nhật ký kiểm toán, quy trình phê duyệt đa cấp, hỗ trợ PostgreSQL / SQL Server / SQLite và mở rộng sạch bằng Plugin.',
+        'Tích hợp sẵn phân quyền 3 tầng (màn hình → trường → cột), đa chi nhánh, kiểm toán, phê duyệt đa cấp, mở rộng Backend bằng Controller Override / Hook / Runtime JS Sandbox (Jint 4) + Kho bí mật AES-256-GCM.',
       pillar4Title: 'Làm việc cùng AI có kiểm soát & an toàn',
       pillar4Desc:
-        'Hỗ trợ AI dựng sơ đồ thiết kế, tạo bảng dữ liệu và phác thảo màn hình qua chuẩn MCP với phân quyền chặt chẽ, cổng duyệt con người và khả năng hoàn tác chỉ bằng một lần bấm.',
+        '30 công cụ MCP với Zero-Trust Hard Gates tại Server, tách Draft vs Live, Unified Code Review Drawer, Bộ não Phiên làm việc bền vững (Zero-Amnesia) và hoàn tác 4 lớp chỉ bằng 1 chạm.',
     },
   },
   en: {
@@ -135,7 +135,7 @@ export const translations = {
         'Switch scenarios or adjust properties on the right to see the real component respond immediately.',
     },
     home: {
-      badge: 'UIForge Core v2.0',
+      badge: 'UIForge Core v2.2.1',
       titleLine1: 'Focus on your business logic.',
       titleLine2: 'Let UIForge handle the foundation.',
       subtitle:
@@ -154,10 +154,10 @@ export const translations = {
         'End users load only the slim Runtime package for fast daily work. Visual Studio loads on demand only when admins or developers customize screens.',
       pillar3Title: 'Enterprise governance built in',
       pillar3Desc:
-        '3-tier permissions (screen → component → column), multi-branch support, UTF-8 audit trail, multi-level approvals, PostgreSQL / SQL Server / SQLite support, and clean Plugin extensions.',
+        '3-tier permissions (screen → component → column), multi-branch isolation, UTF-8 audit trail, multi-level approvals, plus clean Backend Controller Overrides, Entity Hooks, and Runtime JS Sandbox (Jint 4) with AES-256-GCM Secrets Vault.',
       pillar4Title: 'Safe, controlled human + AI collaboration',
       pillar4Desc:
-        'Connect AI assistants via MCP with scoped keys, blueprint review gates, and one-click rollback so teams stay fully in control of every change.',
+        '30 MCP tools with Server-Side Zero-Trust Hard Gates, Draft vs Live isolation, Unified Code Review Drawer, Persistent Session Brain (Zero-Amnesia resume), and 1-click 4-layer rollback.',
     },
   },
 } as const

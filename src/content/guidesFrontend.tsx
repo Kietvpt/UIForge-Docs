@@ -187,8 +187,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core v2.0 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: gắn lõi Backend (.NET 8), gắn gói Frontend tách Runtime/Studio và đảm bảo thứ tự nạp CSS.'
-              : 'Integrating UIForge Core v2.0 takes 3 clean steps: wire the .NET 8 backend, connect the split Frontend Runtime/Studio entrypoints, and follow the CSS import order.'}
+              ? 'UIForge Core v2.2.1 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: gắn lõi Backend (.NET 8), gắn gói Frontend tách Runtime/Studio và đảm bảo thứ tự nạp CSS.'
+              : 'Integrating UIForge Core v2.2.1 takes 3 clean steps: wire the .NET 8 backend, connect the split Frontend Runtime/Studio entrypoints, and follow the CSS import order.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -209,7 +209,7 @@ builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
 
 var app = builder.Build();
 
-// 3. Tự động đồng bộ 24 bảng Core theo PostgreSQL / SQL Server / SQLite
+// 3. Tự động đồng bộ 28 bảng Core theo PostgreSQL / SQL Server / SQLite
 await app.UseUIForgeAutoSchemaAsync<AppDbContext>();
 
 app.UseAuthentication();
@@ -298,8 +298,8 @@ export function App() {
                   </td>
                   <td className="px-4 py-3">
                     {isVi
-                      ? 'UIForgeApp, Visual Canvas, PropertyPanel, Monaco Script Editor, Blueprint & MCP Modals'
-                      : 'UIForgeApp, Visual Canvas, PropertyPanel, Monaco Script Editor, Blueprint & MCP Modals'}
+                      ? 'UIForgeApp, Visual Canvas, PropertyPanel, Monaco Script Editor, ServerScriptsModal, CodeReviewDrawerModal, Blueprint & MCP Modals'
+                      : 'UIForgeApp, Visual Canvas, PropertyPanel, Monaco Script Editor, ServerScriptsModal, CodeReviewDrawerModal, Blueprint & MCP Modals'}
                   </td>
                   <td className="px-4 py-3">
                     {isVi ? 'Nạp lười (React.lazy) cho quản trị viên / lập trình viên' : 'Lazy-loaded via React.lazy for admins / builders'}
