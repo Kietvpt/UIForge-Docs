@@ -21,8 +21,8 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
           </h2>
           <p>
             {isVi
-              ? 'Tạo khóa ngay trong Studio → AI / MCP Gateway. Mỗi khóa chỉ được cấp đúng quyền cần thiết trong 7 mức: schema:read, pages:read, pages:write, theme:write, và 3 quyền mở rộng bảng động tách riêng (schema:create, schema:alter, schema:drop).'
-              : 'Issue keys inside Studio → AI / MCP Gateway. Each key grants only the scopes you choose across 7 granular permissions: schema:read, pages:read, pages:write, theme:write, plus separate dynamic DDL scopes (schema:create, schema:alter, schema:drop).'}
+              ? 'Tạo khóa ngay trong Studio → AI / MCP Gateway. Mỗi khóa chỉ được cấp đúng quyền cần thiết trong 11 mức phân quyền chi tiết: schema:read, schema:create, schema:alter, schema:drop, pages:read, pages:write, theme:write, policies:write, data:read, server_scripts:read và server_scripts:write.'
+              : 'Issue keys inside Studio → AI / MCP Gateway. Each key grants only the scopes you choose across 11 granular permissions: schema:read, schema:create, schema:alter, schema:drop, pages:read, pages:write, theme:write, policies:write, data:read, server_scripts:read, and server_scripts:write.'}
           </p>
           <CodeBlock
             language="json"
@@ -95,7 +95,7 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
                   <td className="px-4 py-3 font-mono text-xs text-blue-700 dark:text-blue-400">
                     uiforge_list_server_scripts, uiforge_upsert_server_script, uiforge_test_server_script, uiforge_rollback_server_script
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs">scripts:read / scripts:write</td>
+                  <td className="px-4 py-3 font-mono text-xs">server_scripts:read / server_scripts:write</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">

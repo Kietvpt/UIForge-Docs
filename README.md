@@ -1,14 +1,14 @@
-# UIForge Docs (`v1.1.3`)
+# UIForge Docs (`v2.2.1`)
 
-Cổng tài liệu chính thức song ngữ **Việt – Anh (`VI / EN`)** và **Live Component Playground** cho **UIForge** — nền tảng **Enterprise Low-Code & AI-Native Framework** trung lập nghiệp vụ (100% Domain-Agnostic).
+Cổng tài liệu chính thức song ngữ **Việt – Anh (`VI / EN`)** và **Live Component Playground** cho **UIForge Core `v2.2.1`** — nền tảng **Enterprise Low-Code & AI-Native Framework** trung lập nghiệp vụ (100% Domain-Agnostic).
 
-## Điểm mới nổi bật trong phiên bản `v1.1.3`
+## Điểm mới nổi bật trong phiên bản `v2.2.1`
 
-- **4-Tier Inline UI Scripting & VS Code Monaco Web IDE**: Soạn thảo logic JS/`async-await` trực tiếp trong tab `<> SCRIPT` (Feature, Component, Grid Policy Column) với Lazy CDN Monaco Editor, tự sinh `ts:uiforge/core-sdk.d.ts` IntelliSense, Format (`Shift+Alt+F`), kéo giãn chiều cao & Fullscreen.
-- **11 Nhóm Core Engines Runtime SDK (`uiforge.*`)**: `data`, `nav`, `permission`, `validate`, `cascade`, `realtime`, `export`, `report`, `theme`, `ui`, `api` đồng bộ 1-1 giữa Frontend, Monaco IDE và Backend MCP.
-- **Built-in MCP Gateway (`POST /mcp` — MCP 2025-03-26)**: 11 MCP Tools, 7 MCP Resources, Scoped SHA-256 API Keys, 1-click Revision Rollback, SignalR `PageForgedByAI` Live Push.
-- **Server-Driven Living Handbook & Delta Auto-Sync**: Đủ **23/23 Components**, mã băm tất định SHA-256 `catalogHash` giúp AI Agent tiết kiệm >90% token qua `uiforge_get_core_handbook(lastKnownHash)`, kèm rào chắn **Cross-Stack Drift Guard**.
-- **Production CSS Cascade Shield & Data Binding Clarity**: Lớp unlayered `.uf-modal-grid-*` bảo vệ tuyệt đối 5 Studio Modals trên Tailwind v4 Host App + bảng CRUD `Static Options` minh bạch cho `Select`.
+- **Multi-DB Support Chính Thức:** Hỗ trợ đầy đủ **PostgreSQL (`TIMESTAMPTZ`/`BIGINT`), Microsoft SQL Server, và SQLite** với Auto-Schema Bootstrap (`UseUIForgeAutoSchemaAsync`).
+- **41+ Enterprise Components & `@uiforge/core` Multi-Entrypoint:** Tách sạch `@uiforge/core/runtime`, `@uiforge/core/studio`, `@uiforge/core/style.css` (cô lập CSS `.uiforge-app-root`, 3-tier `ForgeErrorBoundary`, Air-Gapped Monaco 3s fallback).
+- **11 Nhóm Core Engines Runtime SDK (`uiforge.*`):** `data`, `nav`, `permission`, `validate`, `cascade`, `realtime`, `export`, `report`, `theme`, `ui`, `api`.
+- **Built-in Zero-Trust MCP Gateway (`POST /mcp` — MCP 2025-03-26):** **30 MCP Tools**, **11 Granular Scopes** (`server_scripts:read/write`, `schema:*`, `pages:*`, `data:read`, `policies:write`, `theme:write`), Fail-Closed Hard Gates (`Gate 1 → Gate 2 → Gate 3`), Draft/Live Publish, Persistent Session Brain và **Atomic 4-Layer Rollback**.
+- **Runtime Server-Side JS Sandbox (Jint 4) & AES-256-GCM Secrets Vault:** Viết logic Backend không cần biên dịch lại, chạy Dry-Run tự Rollback, phê duyệt Four-Eyes trên Production.
 
 ## Chạy Local
 

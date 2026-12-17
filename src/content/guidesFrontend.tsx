@@ -197,32 +197,58 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
           <CodeBlock
             language="csharp"
             title="Program.cs"
-            code={`using UIForge.Core.Extensions;
+            code={`using Microsoft.EntityFrameworkCore;
+using UIForge.Core.Extensions;
+using UIForge.Core.Hubs;
+using UIForge.Core.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Đăng ký lõi UIForge Core (Auto-Schema, Auth, Metadata, MCP, SignalR)
-builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
+// 1. Multi-Branch DbContext (PostgreSQL / SQL Server / SQLite)
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    var http = sp.GetService<IHttpContextAccessor>()?.HttpContext;
+    var branch = http?.User?.FindFirst("branch")?.Value
+                 ?? http?.Request?.Headers["X-Branch"].FirstOrDefault();
+    var options = new DbContextOptionsBuilder<AppDbContext>()
+        .UseUIForgeDatabase(config, branch)
+        .Options;
+    return new AppDbContext(options);
+});
 
-// 2. (Tùy chọn) Đăng ký module nghiệp vụ riêng của bạn
+// 2. Đăng ký lõi UIForge Core v2.2.1 (Auto-Schema, Auth, Rate Limiting, Metadata, MCP, SignalR)
+builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
+builder.Services.AddUIForgeJwtAuthentication(builder.Configuration);
+builder.Services.AddUIForgeRateLimiting(builder.Configuration);
+builder.Services.AddControllers().AddUIForgeControllers();
+builder.Services.AddSignalR();
+
+// (Tùy chọn) Đăng ký module nghiệp vụ riêng của bạn
 // builder.Services.AddUIForgePlugin<MyBusinessPlugin>();
 
 var app = builder.Build();
 
-// 3. Tự động đồng bộ 28 bảng Core theo PostgreSQL / SQL Server / SQLite
-await app.UseUIForgeAutoSchemaAsync<AppDbContext>();
-
+app.UseUIForgeSecurityHeaders();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapUIForgeCore(); // Đăng ký toàn bộ API, /hubs/uiforge, /mcp & Plugin endpoints
+
+// 3. Tự động đồng bộ schema Core theo PostgreSQL / SQL Server / SQLite
+await app.UseUIForgeAutoSchemaAsync();
+
+app.MapUIForgeHealthChecks();
+app.MapControllers();
+app.MapHub<UIForgeHub>("/hubs/uiforge");
 
 app.Run();`}
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             {isVi
-              ? 'Bước 2: Gắn Frontend (@kietvpt/uiforge-core/runtime + lazy studio)'
-              : 'Step 2: Connect Frontend (@kietvpt/uiforge-core/runtime + lazy studio)'}
+              ? 'Bước 2: Gắn Frontend (@uiforge/core/runtime + lazy studio)'
+              : 'Step 2: Connect Frontend (@uiforge/core/runtime + lazy studio)'}
           </h2>
           <p>
             {isVi
@@ -233,12 +259,12 @@ app.Run();`}
             language="tsx"
             title="src/App.tsx"
             code={`import React, { Suspense } from 'react'
-import { setApiBaseUrl } from '@kietvpt/uiforge-core/runtime'
-import '@kietvpt/uiforge-core/style.css'
+import { setApiBaseUrl } from '@uiforge/core/runtime'
+import '@uiforge/core/style.css'
 import './logic' // Đăng ký các module *.bl.ts của dự án
 
 const LazyUIForgeApp = React.lazy(() =>
-  import('@kietvpt/uiforge-core/studio').then((m) => ({ default: m.UIForgeApp }))
+  import('@uiforge/core/studio').then((m) => ({ default: m.UIForgeApp }))
 )
 
 setApiBaseUrl(import.meta.env.VITE_API_URL || window.location.origin)
@@ -257,8 +283,8 @@ export function App() {
           </h2>
           <Callout type="info" title={isVi ? 'Giữ ổn định giao diện khi dùng cùng Tailwind' : 'Preventing Tailwind Cascade Conflicts'}>
             {isVi
-              ? 'Trong src/main.tsx, luôn import ./index.css của ứng dụng trước khi import App (nơi nạp @kietvpt/uiforge-core/style.css) để các lớp nền tảng và lưới hộp thoại của Core không bị ghi đè.'
-              : 'In src/main.tsx, always import your app ./index.css before App (which imports @kietvpt/uiforge-core/style.css) so Core layout utilities stay intact.'}
+              ? 'Trong src/main.tsx, luôn import ./index.css của ứng dụng trước khi import App (nơi nạp @uiforge/core/style.css) để các lớp nền tảng và lưới hộp thoại của Core không bị ghi đè.'
+              : 'In src/main.tsx, always import your app ./index.css before App (which imports @uiforge/core/style.css) so Core layout utilities stay intact.'}
           </Callout>
         </div>
       )
@@ -281,7 +307,7 @@ export function App() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-blue-700 dark:text-blue-400">
-                    @kietvpt/uiforge-core/runtime
+                    @uiforge/core/runtime
                   </td>
                   <td className="px-4 py-3">
                     {isVi
@@ -294,7 +320,7 @@ export function App() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-indigo-700 dark:text-indigo-400">
-                    @kietvpt/uiforge-core/studio
+                    @uiforge/core/studio
                   </td>
                   <td className="px-4 py-3">
                     {isVi
@@ -307,7 +333,7 @@ export function App() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                    @kietvpt/uiforge-core/style.css
+                    @uiforge/core/style.css
                   </td>
                   <td className="px-4 py-3">
                     {isVi ? 'Hệ thống Design Tokens (--uf-*) và lớp bảo vệ bố cục' : 'Semantic Design Tokens (--uf-*) and layout utilities'}
@@ -355,7 +381,7 @@ export function App() {
           <CodeBlock
             language="ts"
             title="setDefaultTheme"
-            code={`import { setDefaultTheme } from '@kietvpt/uiforge-core/runtime'
+            code={`import { setDefaultTheme } from '@uiforge/core/runtime'
 
 setDefaultTheme({
   mode: 'light',                 // 'light' | 'dark'
@@ -446,7 +472,7 @@ setDefaultTheme({
           <CodeBlock
             language="ts"
             title="src/logic/order.bl.ts"
-            code={`import { defineBL, registerBL } from '@kietvpt/uiforge-core/runtime'
+            code={`import { defineBL, registerBL } from '@uiforge/core/runtime'
 
 const orderBL = defineBL({
   async beforeSave(ctx) {
@@ -469,8 +495,8 @@ registerBL('order.bl.ts', orderBL)`}
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Toàn bộ 11 nhóm hàm SDK được cung cấp sẵn qua đối tượng toàn cục uiforge.* (trong Inline Script) hoặc import trực tiếp từ @kietvpt/uiforge-core/runtime (trong TypeScript).'
-              : 'All 11 runtime SDK namespaces are available directly via uiforge.* inside inline scripts or imported from @kietvpt/uiforge-core/runtime in TypeScript.'}
+              ? 'Toàn bộ 11 nhóm hàm SDK được cung cấp sẵn qua đối tượng toàn cục uiforge.* (trong Inline Script) hoặc import trực tiếp từ @uiforge/core/runtime (trong TypeScript).'
+              : 'All 11 runtime SDK namespaces are available directly via uiforge.* inside inline scripts or imported from @uiforge/core/runtime in TypeScript.'}
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">

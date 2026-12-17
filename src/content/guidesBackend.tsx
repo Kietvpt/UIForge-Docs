@@ -21,16 +21,33 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
           </h2>
           <CodeBlock
             language="json"
-            title="appsettings.json"
+            title="appsettings.json (Production v2.2.1)"
             code={`{
-  "DatabaseProvider": "PostgreSQL",
+  "Database": {
+    "Provider": "PostgreSQL"
+  },
   "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=my_erp;Username=postgres;Password=***"
+    "BranchTemplate": "Host=localhost;Port=5432;Database=uiforge_{branch};Username=postgres;Password=***"
+  },
+  "Branching": {
+    "DefaultBranch": "Main",
+    "AllowedBranches": ["Main"]
+  },
+  "UIForge": {
+    "DemoMode": false,
+    "SecretMasterKey": "YOUR_BASE64_OR_32_BYTE_MASTER_KEY",
+    "Governance": {
+      "EnforceHardGates": true
+    },
+    "Sandbox": {
+      "AllowedHttpDomains": ["api.your-partner.com"]
+    }
   },
   "Jwt": {
-    "Key": "YOUR_32_CHAR_SECRET_KEY",
+    "Key": "YOUR_32_CHAR_RANDOM_JWT_SECRET_KEY",
     "Issuer": "UIForge.API",
-    "Audience": "UIForge.Client"
+    "Audience": "UIForge.Client",
+    "ExpiresMinutes": 30
   }
 }`}
           />
@@ -46,16 +63,21 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
           <CodeBlock
             language="csharp"
             title="VendorController.cs & MyInventoryPlugin.cs"
-            code={`using UIForge.Core.Contracts;
+            code={`using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
+using UIForge.Core.Contracts;
 using UIForge.Core.Controllers;
+using UIForge.Core.Data;
 
 // A. Override CRUD trực tiếp cho thực thể Vendor (FE không cần sửa 1 dòng)
 [Route("api/core/data/[controller]")]
 public sealed class VendorController : UIForgeEntityControllerBase
 {
+    public VendorController(UIForgeDbContext db) : base(db) { }
+
     public override async Task<IActionResult> CreateAsync(JsonElement payload)
     {
-        var enriched = UIForgePayloadHelper.MutatePayload(payload, obj =>
+        var enriched = UIForgePayloadHelper.Mutate(payload, obj =>
         {
             obj["VendorCode"] = $"VND-{DateTime.UtcNow:yyyyMMddHHmmss}";
         });
@@ -63,7 +85,7 @@ public sealed class VendorController : UIForgeEntityControllerBase
     }
 
     [HttpPost("sync-erp")]
-    [UIForgeCustomAction("sync-vendor-erp", "Đồng bộ nhà cung cấp từ ERP ngoài")]
+    [UIForgeCustomAction("sync-vendor-erp", Description = "Đồng bộ nhà cung cấp từ ERP ngoài")]
     public IActionResult SyncErp() => Ok(new { synced = true });
 }
 
@@ -83,8 +105,8 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
           </p>
           <Callout type="tip" title={isVi ? 'Kho bí mật Write-Only & Chống rò rỉ dữ liệu' : 'Write-Only Secrets Vault & Zero-Exfiltration Guard'}>
             {isVi
-              ? 'API key thanh toán / webhook lưu trong CoreSecrets được mã hóa AES-256-GCM (Nonce 12B + Tag 16B + HKDF + AAD theo Chi nhánh) ở chế độ ghi-một-chiều (không bao giờ trả giá trị gốc ra UI hay MCP). Trong Dry-Run, ctx.db.query bị chặn đọc DB thật nếu khóa MCP không có scope data:read.'
-              : 'Payment and 3rd-party API keys stored in CoreSecrets use write-only AES-256-GCM encryption (12B Nonce + 16B Tag + HKDF + Branch AAD) and are never returned to Studio or MCP. Dry-Run blocks live ctx.db.query unless the caller holds the data:read scope.'}
+              ? 'API key thanh toán / webhook lưu trong Kho Bí Mật được mã hóa AES-256-GCM (Nonce 12B + Tag 16B + HKDF + AAD theo Chi nhánh) ở chế độ ghi-một-chiều (không bao giờ trả giá trị gốc ra UI hay MCP). Trong Dry-Run, ctx.db.query bị chặn đọc DB thật nếu khóa MCP không có scope data:read.'
+              : 'Payment and 3rd-party API keys stored in the Secrets Vault use write-only AES-256-GCM encryption (12B Nonce + 16B Tag + HKDF + Branch AAD) and are never returned to Studio or MCP. Dry-Run blocks live ctx.db.query unless the caller holds the data:read scope.'}
           </Callout>
         </div>
       )
@@ -93,30 +115,38 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
       return (
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '1. 28 Bảng Core chuẩn (Tự động khởi tạo)' : '1. 28 Standard Core Tables (Auto-Schema)'}
+            {isVi ? '1. Hạ tầng Lưu trữ Lõi (Tự động khởi tạo theo CSDL)' : '1. Managed Core Storage Domains (Auto-Schema)'}
           </h2>
           <p>
             {isVi
-              ? 'Toàn bộ bảng lõi kế thừa chuẩn BaseEntity (khóa chính int, Soft Delete Active, thời gian chuẩn UTC và người tạo/sửa) và tự động khởi tạo theo hãng CSDL bạn chọn:'
-              : 'All core tables follow BaseEntity conventions (int PK, soft delete, UTC timestamps, audit columns) and auto-initialize for your selected database provider:'}
+              ? 'Toàn bộ phân hệ lưu trữ lõi tuân thủ chuẩn khóa chính int, Soft Delete, dấu thời gian UTC và kiểm toán thay đổi; tự động khởi tạo an toàn theo PostgreSQL, SQL Server hoặc SQLite thông qua UseUIForgeAutoSchemaAsync(). Các bảng hệ thống nội bộ được cô lập hoàn toàn khỏi Dynamic CRUD và MCP reflection:'
+              : 'All managed core storage domains follow standard integer PK, soft-delete, UTC timestamp, and audit conventions, auto-provisioning cleanly across PostgreSQL, SQL Server, and SQLite via UseUIForgeAutoSchemaAsync(). Internal system tables are isolated from Dynamic CRUD and MCP reflection:'}
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
               {
-                g: isVi ? 'Giao diện & Danh mục (5 bảng)' : 'UI & Master Data (5 tables)',
-                items: 'Projects, Pages, Components, MasterDatas, UserSettings',
+                g: isVi ? 'Giao diện, Bố cục & Danh mục chung' : 'UI Schemas, Settings & Master Catalogs',
+                items: isVi
+                  ? 'Lưu trữ Dự án, Cây màn hình, Thành phần UI, Danh mục tra cứu dùng chung (MasterData) và Tùy chọn giao diện/bảng theo người dùng.'
+                  : 'Projects, hierarchical screens, component trees, shared MasterData catalogs, and per-user theme/grid preferences.',
               },
               {
-                g: isVi ? 'Người dùng & Phân quyền 3 tầng (6 bảng)' : 'Users & 3-Tier RBAC (6 tables)',
-                items: 'Users, Roles, UserRoles, RolePermissions, FeaturePolicies, ComponentPolicies',
+                g: isVi ? 'Định danh & Phân quyền 3 tầng (RBAC + Field Masking)' : 'Identity & 3-Tier RBAC + Field Masking',
+                items: isVi
+                  ? 'Quản trị Người dùng, Vai trò, Chính sách màn hình và Che giấu/khóa sửa cấp từng trường dữ liệu theo vai trò.'
+                  : 'Users, roles, feature-level policies, and field-level read masking and write restrictions.',
               },
               {
-                g: isVi ? 'Nghiệp vụ, Duyệt & Cộng tác (8 bảng)' : 'Workflow, Audit & Collaboration (8 tables)',
-                items: 'AuditLogs, CoreSequences, ApprovalConfigs, ApprovalInstances, RecordComments, RecordSharePolicies, UiDictionaryEntries, CoreWebhooks',
+                g: isVi ? 'Quy trình Phê duyệt, Sinh mã & Cộng tác' : 'Approvals, Atomic Sequences & Collaboration',
+                items: isVi
+                  ? 'Nhật ký kiểm toán (Audit), Bộ sinh mã tự tăng nguyên tử đa node, Phê duyệt đa cấp, Bình luận, Chia sẻ bản ghi, Đa ngôn ngữ và Webhook an toàn.'
+                  : 'Audit trails, multi-node atomic document numbering, multi-level approvals, comments, record sharing, runtime i18n, and SSRF-safe webhooks.',
               },
               {
-                g: isVi ? 'Bảng động, Server Sandbox, AI & Session Brain (9 bảng)' : 'Dynamic Entities, Sandbox, AI & Session Brain (9 tables)',
-                items: 'CoreDynamicEntities, CoreDynamicFields, CoreBlueprints, McpApiKeys, PageRevisions, CoreServerScripts, CoreServerScriptRevisions, CoreSecrets, CoreWorkSessions',
+                g: isVi ? 'Thực thể động, Sandbox, Blueprint & AI Governance' : 'Dynamic Entities, Sandbox, Blueprints & AI Governance',
+                items: isVi
+                  ? 'Siêu dữ liệu bảng động lúc chạy, Bản thiết kế kiến trúc & Cổng duyệt (Gates), Phiên bản màn hình Draft/Live, Server Scripts Jint 4, Kho bí mật mã hóa và Trạng thái phiên làm việc AI.'
+                  : 'Runtime dynamic entity metadata, architecture blueprints & human gates, Draft/Live page revisions, Jint 4 server scripts, encrypted secrets vault, and persistent AI session state.',
               },
             ].map((box) => (
               <div
@@ -126,7 +156,7 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
                 <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
                   {box.g}
                 </div>
-                <p className="mt-1.5 font-mono text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                   {box.items}
                 </p>
               </div>
@@ -138,8 +168,8 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
           </h2>
           <Callout type="tip" title={isVi ? 'Mở rộng cấu trúc dữ liệu không cần biên dịch lại' : 'Extend Data Models Without Redeploying'}>
             {isVi
-              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.2.1 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy (lưu metadata ở CoreDynamicEntities / CoreDynamicFields và tạo bảng thật trên PostgreSQL / SQL Server / SQLite) rồi dùng ngay với Generic CRUD, OData Filter và DataGrid. Toàn bộ 27 bảng hệ thống Core được ẩn hoàn toàn khỏi MCP reflection.'
-              : 'Alongside standard C# EF Core models, UIForge Core v2.2.1 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids. All 27 internal Core system tables are hidden from MCP reflection.'}
+              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.2.1 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy trên PostgreSQL, SQL Server hoặc SQLite rồi dùng ngay với Generic CRUD, OData Filter và DataGrid. Mọi bảng nội bộ của Core đều được bảo vệ và ẩn khỏi MCP reflection.'
+              : 'Alongside standard C# EF Core models, UIForge Core v2.2.1 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids. All internal Core system tables are protected and hidden from MCP reflection.'}
           </Callout>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
