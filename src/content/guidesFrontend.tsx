@@ -187,8 +187,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core v2.2.1 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: gắn lõi Backend (.NET 8), gắn gói Frontend tách Runtime/Studio và đảm bảo thứ tự nạp CSS.'
-              : 'Integrating UIForge Core v2.2.1 takes 3 clean steps: wire the .NET 8 backend, connect the split Frontend Runtime/Studio entrypoints, and follow the CSS import order.'}
+              ? 'UIForge Core v2.3.0 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: gắn lõi Backend (.NET 8), gắn gói Frontend tách Runtime/Studio và đảm bảo thứ tự nạp CSS.'
+              : 'Integrating UIForge Core v2.3.0 takes 3 clean steps: wire the .NET 8 backend, connect the split Frontend Runtime/Studio entrypoints, and follow the CSS import order.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -218,7 +218,7 @@ builder.Services.AddScoped(sp =>
     return new AppDbContext(options);
 });
 
-// 2. Đăng ký lõi UIForge Core v2.2.1 (Auto-Schema, Auth, Rate Limiting, Metadata, MCP, SignalR)
+// 2. Đăng ký lõi UIForge Core v2.3.0 (Auto-Schema, Auth, Rate Limiting, Metadata, MCP, SignalR)
 builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
 builder.Services.AddUIForgeJwtAuthentication(builder.Configuration);
 builder.Services.AddUIForgeRateLimiting(builder.Configuration);

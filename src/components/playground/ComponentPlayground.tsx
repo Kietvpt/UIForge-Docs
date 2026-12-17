@@ -474,7 +474,7 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
               ))}
             </div>
           </div>
-          <span className="font-mono text-[10px] text-slate-400">Live @uiforge/core/runtime v2.2.1</span>
+          <span className="font-mono text-[10px] text-slate-400">Live @uiforge/core/runtime v2.3.0</span>
         </div>
       )}
 
