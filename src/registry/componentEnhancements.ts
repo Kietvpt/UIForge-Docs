@@ -500,8 +500,8 @@ export function getComponentEnhancement(entry: ComponentDocEntry): ComponentEnha
     })
   } else {
     caps.push({
-      vi: 'Nhập trực tiếp từ @kietvpt/uiforge-core/runtime để kiểm soát linh hoạt state và sự kiện bằng React/TypeScript.',
-      en: 'Import directly from @kietvpt/uiforge-core/runtime for direct React/TypeScript state and event control.',
+      vi: 'Nhập trực tiếp từ @uiforge-sdk/core/runtime để kiểm soát linh hoạt state và sự kiện bằng React/TypeScript.',
+      en: 'Import directly from @uiforge-sdk/core/runtime for direct React/TypeScript state and event control.',
     })
   }
 

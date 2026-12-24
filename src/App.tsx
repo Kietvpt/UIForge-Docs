@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { ForgeConfirmDialog, ForgeSpinner } from '@kietvpt/uiforge-core/runtime'
+import { ForgeConfirmDialog, ForgeSpinner } from '@uiforge-sdk/core/runtime'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { LanguageProvider } from '@/i18n/LanguageContext'
 import { HomePage } from '@/pages/HomePage'

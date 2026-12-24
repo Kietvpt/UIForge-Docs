@@ -1,4 +1,4 @@
-import type { ComponentNode } from '@kietvpt/uiforge-core/runtime'
+import type { ComponentNode } from '@uiforge-sdk/core/runtime'
 import type { BilingualText } from '@/i18n/translations'
 
 export type ComponentCategory =

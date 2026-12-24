@@ -14,8 +14,8 @@ export const navigationComponents: ComponentDocEntry[] = [
       en: 'Multi-tab navigation header with optional count/status badges for complex detail screens.',
     },
     description: {
-      vi: 'ForgeTabs tổ chức màn hình nhiều phân khu thành các tab gọn gàng. Import trực tiếp từ @kietvpt/uiforge-core; bỏ trống props.activeTabId để chuyển tab tự động bằng state nội bộ.',
-      en: 'ForgeTabs organizes multi-section screens into clean tabbed views. Import directly from @kietvpt/uiforge-core; omit props.activeTabId in standalone mode to let internal state switch tabs.',
+      vi: 'ForgeTabs tổ chức màn hình nhiều phân khu thành các tab gọn gàng. Import trực tiếp từ @uiforge-sdk/core; bỏ trống props.activeTabId để chuyển tab tự động bằng state nội bộ.',
+      en: 'ForgeTabs organizes multi-section screens into clean tabbed views. Import directly from @uiforge-sdk/core; omit props.activeTabId in standalone mode to let internal state switch tabs.',
     },
     defaultNode: {
       id: 'demo_tabs_1',
@@ -44,7 +44,7 @@ export const navigationComponents: ComponentDocEntry[] = [
         en: 'In ComponentRenderer, ComponentType="Tabs" renders ForgeContainer for dynamic tab-stacking (ForgeTabStack). Use direct import of ForgeTabs for standalone tab bars.',
       },
     ],
-    reactSnippet: `import { ForgeTabs } from '@kietvpt/uiforge-core'
+    reactSnippet: `import { ForgeTabs } from '@uiforge-sdk/core'
 
 export function OrderTabs() {
   return (
@@ -103,7 +103,7 @@ export function OrderTabs() {
       { name: 'parentId', type: 'string | null', required: true, description: { vi: 'ID của node cha.', en: 'Parent node ID.' } },
       { name: 'renderChild', type: '(child: ComponentNode, flexConfig?) => React.ReactNode', required: true, description: { vi: 'Hàm render nội dung tab đang chọn (bắt buộc khi dùng độc lập).', en: 'Renderer callback for the active tab node (required in standalone usage).' } },
     ],
-    reactSnippet: `import { ForgeTabStack, ComponentRenderer } from '@kietvpt/uiforge-core'
+    reactSnippet: `import { ForgeTabStack, ComponentRenderer } from '@uiforge-sdk/core'
 
 <ForgeTabStack
   parentId="root"
@@ -219,7 +219,7 @@ export function OrderTabs() {
       { name: 'onClose', type: '() => void', required: true, description: { vi: 'Callback đóng modal.', en: 'Callback when closed.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { ForgeSearchModal } from '@kietvpt/uiforge-core'
+import { ForgeSearchModal } from '@uiforge-sdk/core'
 
 export function VendorLookupDemo() {
   const [open, setOpen] = useState(false)

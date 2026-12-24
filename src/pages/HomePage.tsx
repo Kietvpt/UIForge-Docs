@@ -7,7 +7,7 @@ import {
   type DensityType,
   type FormLabelPositionType,
   type RadiusType,
-} from '@kietvpt/uiforge-core/runtime'
+} from '@uiforge-sdk/core/runtime'
 import {
   ArrowRight,
   Blocks,

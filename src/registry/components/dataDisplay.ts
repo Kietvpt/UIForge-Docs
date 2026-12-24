@@ -117,7 +117,7 @@ export const dataDisplayComponents: ComponentDocEntry[] = [
       en: 'Read-only analytical data grid with search, sorting, sticky left column, summary row, and pagination.',
     },
     description: {
-      vi: 'ForgeAdvancedGrid phù hợp cho các màn hình báo cáo chỉ đọc cần phân trang sẵn và tốc độ render cao. Import trực tiếp từ @kietvpt/uiforge-core.',
+      vi: 'ForgeAdvancedGrid phù hợp cho các màn hình báo cáo chỉ đọc cần phân trang sẵn và tốc độ render cao. Import trực tiếp từ @uiforge-sdk/core.',
       en: 'ForgeAdvancedGrid is tailored for read-only reporting views with built-in client pagination, sorting, and sticky lead column.',
     },
     defaultNode: {
@@ -142,7 +142,7 @@ export const dataDisplayComponents: ComponentDocEntry[] = [
       { name: 'node.props.columns', type: 'TableColumn[]', defaultValue: '8 built-in columns', description: { vi: 'Danh sách cột hiển thị.', en: 'Column definitions.' } },
       { name: 'node.props.pageSize', type: 'number', defaultValue: '10', description: { vi: 'Số dòng mỗi trang.', en: 'Rows per page.' } },
     ],
-    reactSnippet: `import { ForgeAdvancedGrid } from '@kietvpt/uiforge-core'
+    reactSnippet: `import { ForgeAdvancedGrid } from '@uiforge-sdk/core'
 
 export function ReportGrid() {
   return (

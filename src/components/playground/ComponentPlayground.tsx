@@ -14,7 +14,7 @@ import {
   type DensityType,
   type FormLabelPositionType,
   type RadiusType,
-} from '@kietvpt/uiforge-core/runtime'
+} from '@uiforge-sdk/core/runtime'
 import { Activity, Code2, Eye, FileJson, RotateCcw, SlidersHorizontal, Sparkles } from 'lucide-react'
 import type { ComponentDocEntry, ComponentScenarioPreset } from '@/registry/types'
 import { getComponentEnhancement } from '@/registry/componentEnhancements'
@@ -474,7 +474,7 @@ export function ComponentPlayground({ entry }: ComponentPlaygroundProps) {
               ))}
             </div>
           </div>
-          <span className="font-mono text-[10px] text-slate-400">Live @uiforge/core/runtime v2.3.0</span>
+          <span className="font-mono text-[10px] text-slate-400">Live @uiforge-sdk/core/runtime v2.3.0</span>
         </div>
       )}
 

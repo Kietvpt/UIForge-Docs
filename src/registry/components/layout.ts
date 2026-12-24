@@ -194,7 +194,7 @@ export const layoutComponents: ComponentDocEntry[] = [
       en: 'Enterprise form shell with title header, subtitle, and standard action bar.',
     },
     description: {
-      vi: 'ForgeFormContainer cung cấp khung vỏ thống nhất cho các màn hình chi tiết (Detail Forms). Component này được import trực tiếp từ @kietvpt/uiforge-core.',
+      vi: 'ForgeFormContainer cung cấp khung vỏ thống nhất cho các màn hình chi tiết (Detail Forms). Component này được import trực tiếp từ @uiforge-sdk/core.',
       en: 'ForgeFormContainer provides a consistent enterprise header and content frame for detail screens via direct React import.',
     },
     defaultNode: {
@@ -219,7 +219,7 @@ export const layoutComponents: ComponentDocEntry[] = [
       { name: 'node.props.placeholder', type: 'string', defaultValue: "'Biểu mẫu nhập liệu & quản lý giao dịch'", description: { vi: 'Dòng mô tả ngắn bên dưới tiêu đề.', en: 'Subtitle description below header.' } },
       { name: 'children', type: 'React.ReactNode', description: { vi: 'Nội dung các Section / trường nhập bên trong.', en: 'Inner sections and fields.' } },
     ],
-    reactSnippet: `import { ForgeFormContainer } from '@kietvpt/uiforge-core'
+    reactSnippet: `import { ForgeFormContainer } from '@uiforge-sdk/core'
 
 export function OrderFormShell({ children }: { children: React.ReactNode }) {
   return (

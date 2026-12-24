@@ -44,8 +44,8 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'getting-started',
     title: { vi: 'Tích hợp nhanh (Quick Start)', en: 'Quick Start' },
     summary: {
-      vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @kietvpt/uiforge-core/runtime + lazy studio vào ứng dụng của bạn.',
-      en: '3 clean steps to wire UIForge.Core (.NET 8) and @kietvpt/uiforge-core/runtime + lazy studio into your host app.',
+      vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @uiforge-sdk/core/runtime + lazy studio vào ứng dụng của bạn.',
+      en: '3 clean steps to wire UIForge.Core (.NET 8) and @uiforge-sdk/core/runtime + lazy studio into your host app.',
     },
     badge: 'v2.3.0',
     keywords: ['quick start', 'install', 'runtime', 'studio', 'Program.cs', 'css'],

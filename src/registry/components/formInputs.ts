@@ -146,7 +146,7 @@ export const formInputComponents: ComponentDocEntry[] = [
       { trigger: 'focus', payload: '{ componentId, fieldName }', description: { vi: 'Kích hoạt khi người dùng focus vào ô nhập.', en: 'Fired on input focus.' } },
       { trigger: 'blur', payload: '{ componentId, fieldName, value }', description: { vi: 'Kích hoạt khi rời khỏi ô nhập.', en: 'Fired on input blur.' } },
     ],
-    reactSnippet: `import { ComponentRenderer, type ComponentNode } from '@kietvpt/uiforge-core'
+    reactSnippet: `import { ComponentRenderer, type ComponentNode } from '@uiforge-sdk/core'
 
 const node: ComponentNode = {
   id: 'txt_customer_code',
@@ -539,7 +539,7 @@ export function Demo() {
       { name: 'isGridCell', type: 'boolean', defaultValue: 'false', description: { vi: 'Chế độ gọn nhẹ không viền khi nhúng trong cell bảng.', en: 'Compact borderless mode for inline grid cells.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { EnterpriseSelect } from '@kietvpt/uiforge-core'
+import { EnterpriseSelect } from '@uiforge-sdk/core'
 
 export function ProductPicker() {
   const [val, setVal] = useState('P01')
@@ -676,7 +676,7 @@ export function ProductPicker() {
       { name: 'isGridCell', type: 'boolean', defaultValue: 'false', description: { vi: 'Chế độ gọn cho cell trong bảng.', en: 'Compact mode for grid cells.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { EnterpriseDatePicker } from '@kietvpt/uiforge-core'
+import { EnterpriseDatePicker } from '@uiforge-sdk/core'
 
 export function DeliveryDateField() {
   const [date, setDate] = useState('22/11/2026')

@@ -67,7 +67,7 @@ export const translations = {
       ctaComponents: 'Xem bộ Components trực tiếp',
       liveShowcaseTitle: 'Trải nghiệm trực tiếp thành phần thật',
       liveShowcaseDesc:
-        'Biểu mẫu bên dưới chạy trực tiếp từ @uiforge/core/runtime. Hãy thử gõ, chọn nhà cung cấp nhiều cột, hoặc đổi mật độ hiển thị ngay tại đây.',
+        'Biểu mẫu bên dưới chạy trực tiếp từ @uiforge-sdk/core/runtime. Hãy thử gõ, chọn nhà cung cấp nhiều cột, hoặc đổi mật độ hiển thị ngay tại đây.',
       pillarsTitle: 'UIForge Core mang lại giá trị gì?',
       pillar1Title: 'Rút ngắn thời gian làm giao diện quản trị',
       pillar1Desc:
@@ -144,7 +144,7 @@ export const translations = {
       ctaComponents: 'Try Live Components',
       liveShowcaseTitle: 'Try real components live',
       liveShowcaseDesc:
-        'The form below runs live on @uiforge/core/runtime. Edit fields, test multi-column lookup, or switch density and label placement right here.',
+        'The form below runs live on @uiforge-sdk/core/runtime. Edit fields, test multi-column lookup, or switch density and label placement right here.',
       pillarsTitle: 'What value does UIForge Core deliver?',
       pillar1Title: 'Ship complex business screens faster',
       pillar1Desc:

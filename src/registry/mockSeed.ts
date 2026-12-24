@@ -1,4 +1,4 @@
-import { useDataEngine } from '@kietvpt/uiforge-core/runtime'
+import { useDataEngine } from '@uiforge-sdk/core/runtime'
 
 let seeded = false
 

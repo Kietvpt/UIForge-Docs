@@ -247,8 +247,8 @@ app.Run();`}
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             {isVi
-              ? 'Bước 2: Gắn Frontend (@uiforge/core/runtime + lazy studio)'
-              : 'Step 2: Connect Frontend (@uiforge/core/runtime + lazy studio)'}
+              ? 'Bước 2: Gắn Frontend (@uiforge-sdk/core/runtime + lazy studio)'
+              : 'Step 2: Connect Frontend (@uiforge-sdk/core/runtime + lazy studio)'}
           </h2>
           <p>
             {isVi
@@ -259,12 +259,12 @@ app.Run();`}
             language="tsx"
             title="src/App.tsx"
             code={`import React, { Suspense } from 'react'
-import { setApiBaseUrl } from '@uiforge/core/runtime'
-import '@uiforge/core/style.css'
+import { setApiBaseUrl } from '@uiforge-sdk/core/runtime'
+import '@uiforge-sdk/core/style.css'
 import './logic' // Đăng ký các module *.bl.ts của dự án
 
 const LazyUIForgeApp = React.lazy(() =>
-  import('@uiforge/core/studio').then((m) => ({ default: m.UIForgeApp }))
+  import('@uiforge-sdk/core/studio').then((m) => ({ default: m.UIForgeApp }))
 )
 
 setApiBaseUrl(import.meta.env.VITE_API_URL || window.location.origin)
@@ -283,8 +283,8 @@ export function App() {
           </h2>
           <Callout type="info" title={isVi ? 'Giữ ổn định giao diện khi dùng cùng Tailwind' : 'Preventing Tailwind Cascade Conflicts'}>
             {isVi
-              ? 'Trong src/main.tsx, luôn import ./index.css của ứng dụng trước khi import App (nơi nạp @uiforge/core/style.css) để các lớp nền tảng và lưới hộp thoại của Core không bị ghi đè.'
-              : 'In src/main.tsx, always import your app ./index.css before App (which imports @uiforge/core/style.css) so Core layout utilities stay intact.'}
+              ? 'Trong src/main.tsx, luôn import ./index.css của ứng dụng trước khi import App (nơi nạp @uiforge-sdk/core/style.css) để các lớp nền tảng và lưới hộp thoại của Core không bị ghi đè.'
+              : 'In src/main.tsx, always import your app ./index.css before App (which imports @uiforge-sdk/core/style.css) so Core layout utilities stay intact.'}
           </Callout>
         </div>
       )
@@ -307,7 +307,7 @@ export function App() {
               <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-blue-700 dark:text-blue-400">
-                    @uiforge/core/runtime
+                    @uiforge-sdk/core/runtime
                   </td>
                   <td className="px-4 py-3">
                     {isVi
@@ -320,7 +320,7 @@ export function App() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-indigo-700 dark:text-indigo-400">
-                    @uiforge/core/studio
+                    @uiforge-sdk/core/studio
                   </td>
                   <td className="px-4 py-3">
                     {isVi
@@ -333,7 +333,7 @@ export function App() {
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                    @uiforge/core/style.css
+                    @uiforge-sdk/core/style.css
                   </td>
                   <td className="px-4 py-3">
                     {isVi ? 'Hệ thống Design Tokens (--uf-*) và lớp bảo vệ bố cục' : 'Semantic Design Tokens (--uf-*) and layout utilities'}
@@ -381,7 +381,7 @@ export function App() {
           <CodeBlock
             language="ts"
             title="setDefaultTheme"
-            code={`import { setDefaultTheme } from '@uiforge/core/runtime'
+            code={`import { setDefaultTheme } from '@uiforge-sdk/core/runtime'
 
 setDefaultTheme({
   mode: 'light',                 // 'light' | 'dark'
@@ -472,7 +472,7 @@ setDefaultTheme({
           <CodeBlock
             language="ts"
             title="src/logic/order.bl.ts"
-            code={`import { defineBL, registerBL } from '@uiforge/core/runtime'
+            code={`import { defineBL, registerBL } from '@uiforge-sdk/core/runtime'
 
 const orderBL = defineBL({
   async beforeSave(ctx) {
@@ -495,8 +495,8 @@ registerBL('order.bl.ts', orderBL)`}
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Toàn bộ 11 nhóm hàm SDK được cung cấp sẵn qua đối tượng toàn cục uiforge.* (trong Inline Script) hoặc import trực tiếp từ @uiforge/core/runtime (trong TypeScript).'
-              : 'All 11 runtime SDK namespaces are available directly via uiforge.* inside inline scripts or imported from @uiforge/core/runtime in TypeScript.'}
+              ? 'Toàn bộ 11 nhóm hàm SDK được cung cấp sẵn qua đối tượng toàn cục uiforge.* (trong Inline Script) hoặc import trực tiếp từ @uiforge-sdk/core/runtime (trong TypeScript).'
+              : 'All 11 runtime SDK namespaces are available directly via uiforge.* inside inline scripts or imported from @uiforge-sdk/core/runtime in TypeScript.'}
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
