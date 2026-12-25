@@ -146,7 +146,7 @@ export const formInputComponents: ComponentDocEntry[] = [
       { trigger: 'focus', payload: '{ componentId, fieldName }', description: { vi: 'Kích hoạt khi người dùng focus vào ô nhập.', en: 'Fired on input focus.' } },
       { trigger: 'blur', payload: '{ componentId, fieldName, value }', description: { vi: 'Kích hoạt khi rời khỏi ô nhập.', en: 'Fired on input blur.' } },
     ],
-    reactSnippet: `import { ComponentRenderer, type ComponentNode } from '@uiforge-sdk/core'
+    reactSnippet: `import { ComponentRenderer, type ComponentNode } from '@uiforge-sdk/core/runtime'
 
 const node: ComponentNode = {
   id: 'txt_customer_code',
@@ -539,7 +539,7 @@ export function Demo() {
       { name: 'isGridCell', type: 'boolean', defaultValue: 'false', description: { vi: 'Chế độ gọn nhẹ không viền khi nhúng trong cell bảng.', en: 'Compact borderless mode for inline grid cells.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { EnterpriseSelect } from '@uiforge-sdk/core'
+import { EnterpriseSelect } from '@uiforge-sdk/core/runtime'
 
 export function ProductPicker() {
   const [val, setVal] = useState('P01')
@@ -676,7 +676,7 @@ export function ProductPicker() {
       { name: 'isGridCell', type: 'boolean', defaultValue: 'false', description: { vi: 'Chế độ gọn cho cell trong bảng.', en: 'Compact mode for grid cells.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { EnterpriseDatePicker } from '@uiforge-sdk/core'
+import { EnterpriseDatePicker } from '@uiforge-sdk/core/runtime'
 
 export function DeliveryDateField() {
   const [date, setDate] = useState('22/11/2026')
@@ -913,8 +913,8 @@ export function DeliveryDateField() {
       en: 'Multi-value Tag/Chip selector supporting CSV or array valueMode, Select All, and OData Entity binding.',
     },
     description: {
-      vi: 'ForgeMultiSelect (v1.2.0) hỗ trợ valueMode="csv" ("KHO1,KHO2") hoặc "array", tìm kiếm nhanh trong danh sách, nút Chọn tất cả / Xóa hết và xóa từng chip độc lập.',
-      en: 'ForgeMultiSelect (v1.2.0) supports valueMode="csv" ("KHO1,KHO2") or "array", live option search, Select All / Clear All, and per-chip removal.',
+      vi: 'ForgeMultiSelect hỗ trợ valueMode="csv" ("KHO1,KHO2") hoặc "array", tìm kiếm nhanh trong danh sách, nút Chọn tất cả / Xóa hết và xóa từng chip độc lập.',
+      en: 'ForgeMultiSelect supports valueMode="csv" ("KHO1,KHO2") or "array", live option search, Select All / Clear All, and per-chip removal.',
     },
     defaultNode: {
       id: 'demo_multiselect_1',
@@ -980,8 +980,8 @@ export function DeliveryDateField() {
       en: '24-hour HH:mm time picker with two-way DataEngine binding.',
     },
     description: {
-      vi: 'ForgeTimePicker (v1.2.0) phục vụ nhập giờ xuất kho, ca làm việc, lịch hẹn chuẩn 24h và tự động đồng bộ DataEngine.',
-      en: 'ForgeTimePicker (v1.2.0) captures 24-hour dispatch/shift times with reactive DataEngine binding.',
+      vi: 'ForgeTimePicker phục vụ nhập giờ xuất kho, ca làm việc, lịch hẹn chuẩn 24h và tự động đồng bộ DataEngine.',
+      en: 'ForgeTimePicker captures 24-hour dispatch/shift times with reactive DataEngine binding.',
     },
     defaultNode: {
       id: 'demo_timepicker_1',
@@ -1014,8 +1014,8 @@ export function DeliveryDateField() {
       en: 'YYYY-MM accounting and reporting month picker.',
     },
     description: {
-      vi: 'ForgeMonthPicker (v1.2.0) chọn kỳ tháng/năm chuẩn ISO YYYY-MM cho bảng lương, kỳ kế toán và báo cáo tổng hợp.',
-      en: 'ForgeMonthPicker (v1.2.0) selects ISO YYYY-MM periods for accounting, payroll, and monthly reports.',
+      vi: 'ForgeMonthPicker chọn kỳ tháng/năm chuẩn ISO YYYY-MM cho bảng lương, kỳ kế toán và báo cáo tổng hợp.',
+      en: 'ForgeMonthPicker selects ISO YYYY-MM periods for accounting, payroll, and monthly reports.',
     },
     defaultNode: {
       id: 'demo_monthpicker_1',
@@ -1048,8 +1048,8 @@ export function DeliveryDateField() {
       en: 'Enterprise date-range picker with 6 quick presets (Today, Last 7 Days, This/Last Month, This Quarter, This Year).',
     },
     description: {
-      vi: 'ForgeDateRangePicker (v1.2.0) hỗ trợ lưu object { from, to } hoặc chuỗi CSV ("YYYY-MM-DD,YYYY-MM-DD") khi đặt valueMode="csv".',
-      en: 'ForgeDateRangePicker (v1.2.0) stores { from, to } or CSV ("YYYY-MM-DD,YYYY-MM-DD") when valueMode="csv".',
+      vi: 'ForgeDateRangePicker hỗ trợ lưu object { from, to } hoặc chuỗi CSV ("YYYY-MM-DD,YYYY-MM-DD") khi đặt valueMode="csv".',
+      en: 'ForgeDateRangePicker stores { from, to } or CSV ("YYYY-MM-DD,YYYY-MM-DD") when valueMode="csv".',
     },
     defaultNode: {
       id: 'demo_daterange_1',
@@ -1093,8 +1093,8 @@ export function DeliveryDateField() {
       en: 'Multi-condition AND/OR query builder generating escaped OData $filter strings.',
     },
     description: {
-      vi: 'ForgeAdvancedFilter (v1.2.0) cho phép người dùng thêm/xóa nhiều điều kiện (eq, ne, contains, startswith, gt, ge, lt, le, between) và xuất thẳng OData $filter dùng cho ForgeTable hoặc /api/core/data/{entity}/aggregate.',
-      en: 'ForgeAdvancedFilter (v1.2.0) builds multi-clause AND/OR OData $filter expressions directly consumable by ForgeTable and /api/core/data/{entity}/aggregate.',
+      vi: 'ForgeAdvancedFilter cho phép người dùng thêm/xóa nhiều điều kiện (eq, ne, contains, startswith, gt, ge, lt, le, between) và xuất thẳng OData $filter dùng cho ForgeTable hoặc /api/core/data/{entity}/aggregate.',
+      en: 'ForgeAdvancedFilter builds multi-clause AND/OR OData $filter expressions directly consumable by ForgeTable and /api/core/data/{entity}/aggregate.',
     },
     defaultNode: {
       id: 'demo_advfilter_1',
@@ -1134,8 +1134,8 @@ export function DeliveryDateField() {
       en: 'Zero-dependency WYSIWYG HTML editor with formatting toolbar, HTML mode, and built-in XSS sanitization.',
     },
     description: {
-      vi: 'ForgeRichTextEditor (v1.2.0) hỗ trợ in đậm/nghiêng/gạch chân, danh sách, chế độ HTML nguồn và tự động lọc sạch thẻ <script>, sự kiện on* và URL javascript:.',
-      en: 'ForgeRichTextEditor (v1.2.0) provides rich formatting, HTML source toggle, and automatic XSS sanitization via sanitizeRichHtml().',
+      vi: 'ForgeRichTextEditor hỗ trợ in đậm/nghiêng/gạch chân, danh sách, chế độ HTML nguồn và tự động lọc sạch thẻ <script>, sự kiện on* và URL javascript:.',
+      en: 'ForgeRichTextEditor provides rich formatting, HTML source toggle, and automatic XSS sanitization via sanitizeRichHtml().',
     },
     defaultNode: {
       id: 'demo_richtext_1',
@@ -1168,8 +1168,8 @@ export function DeliveryDateField() {
       en: 'Masked password input with accessible show/hide visibility toggle.',
     },
     description: {
-      vi: 'ForgePassword (v1.2.0) chuyên dụng cho mật khẩu SMTP, khóa API hoặc thông tin nhạy cảm, hỗ trợ chuyển đổi hiển thị mượt mà.',
-      en: 'ForgePassword (v1.2.0) secures credentials and secrets with an accessible Eye/EyeOff toggle.',
+      vi: 'ForgePassword chuyên dụng cho mật khẩu SMTP, khóa API hoặc thông tin nhạy cảm, hỗ trợ chuyển đổi hiển thị mượt mà.',
+      en: 'ForgePassword secures credentials and secrets with an accessible Eye/EyeOff toggle.',
     },
     defaultNode: {
       id: 'demo_password_1',
@@ -1202,8 +1202,8 @@ export function DeliveryDateField() {
       en: 'Interactive 1..N star rating input bound two-way to DataEngine.',
     },
     description: {
-      vi: 'ForgeRating (v1.2.0) hỗ trợ chọn số sao tối đa (maxRating), hiệu ứng hover trực quan và chế độ chỉ đọc.',
-      en: 'ForgeRating (v1.2.0) renders interactive star buttons with hover preview and configurable maxRating.',
+      vi: 'ForgeRating hỗ trợ chọn số sao tối đa (maxRating), hiệu ứng hover trực quan và chế độ chỉ đọc.',
+      en: 'ForgeRating renders interactive star buttons with hover preview and configurable maxRating.',
     },
     defaultNode: {
       id: 'demo_rating_1',
@@ -1240,8 +1240,8 @@ export function DeliveryDateField() {
       en: 'Monospace JSON/JS/SQL/HTML form editor with line numbers, copy button, and Format JSON.',
     },
     description: {
-      vi: 'ForgeCodeEditor (v1.2.0) cho phép người dùng soạn thảo cấu hình JSON, payload Webhook hoặc câu lệnh tùy chỉnh ngay trên Form.',
-      en: 'ForgeCodeEditor (v1.2.0) edits structured JSON/SQL/JS payloads directly inside ERP forms with one-click JSON formatting.',
+      vi: 'ForgeCodeEditor cho phép người dùng soạn thảo cấu hình JSON, payload Webhook hoặc câu lệnh tùy chỉnh ngay trên Form.',
+      en: 'ForgeCodeEditor edits structured JSON/SQL/JS payloads directly inside ERP forms with one-click JSON formatting.',
     },
     defaultNode: {
       id: 'demo_codeeditor_1',

@@ -58,7 +58,7 @@ export const translations = {
         'Chuyển các kịch bản mẫu hoặc chỉnh thuộc tính bên phải để xem thành phần thật phản hồi ngay lập tức.',
     },
     home: {
-      badge: 'UIForge Core v2.3.0',
+      badge: 'UIForge Core v2.3.2',
       titleLine1: 'Tập trung vào nghiệp vụ của bạn.',
       titleLine2: 'Phần nền tảng lõi để UIForge lo.',
       subtitle:
@@ -71,7 +71,7 @@ export const translations = {
       pillarsTitle: 'UIForge Core mang lại giá trị gì?',
       pillar1Title: 'Rút ngắn thời gian làm giao diện quản trị',
       pillar1Desc:
-        'Bộ 40+ thành phần dựng sẵn cho form phức tạp, bảng dữ liệu sửa trực tiếp như Excel, lọc nâng cao, biểu đồ, mã vạch và luồng trao đổi — không phải xây lại từ đầu cho mỗi dự án.',
+        'Bộ 44 thành phần dựng sẵn cho form phức tạp, bảng dữ liệu sửa trực tiếp như Excel, lọc nâng cao, biểu đồ, mã vạch và luồng trao đổi — không phải xây lại từ đầu cho mỗi dự án.',
       pillar2Title: 'Tách gọn Runtime nhẹ & Studio trực quan',
       pillar2Desc:
         'Người dùng hàng ngày chỉ tải phần Runtime nhẹ, nhanh. Khi cần chỉnh sửa bố cục, thêm trường hay tùy biến giao diện, đội ngũ mở Studio trực quan ngay trên hệ thống.',
@@ -135,7 +135,7 @@ export const translations = {
         'Switch scenarios or adjust properties on the right to see the real component respond immediately.',
     },
     home: {
-      badge: 'UIForge Core v2.3.0',
+      badge: 'UIForge Core v2.3.2',
       titleLine1: 'Focus on your business logic.',
       titleLine2: 'Let UIForge handle the foundation.',
       subtitle:
@@ -148,7 +148,7 @@ export const translations = {
       pillarsTitle: 'What value does UIForge Core deliver?',
       pillar1Title: 'Ship complex business screens faster',
       pillar1Desc:
-        '40+ ready-made components for multi-column forms, Excel-like inline editable grids, advanced filtering, charts, barcodes, and record collaboration — stop rebuilding boilerplate every project.',
+        '44 ready-made components for multi-column forms, Excel-like inline editable grids, advanced filtering, charts, barcodes, and record collaboration — stop rebuilding boilerplate every project.',
       pillar2Title: 'Lightweight Runtime separated from Studio',
       pillar2Desc:
         'End users load only the slim Runtime package for fast daily work. Visual Studio loads on demand only when admins or developers customize screens.',

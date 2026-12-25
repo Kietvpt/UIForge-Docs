@@ -219,7 +219,7 @@ export const layoutComponents: ComponentDocEntry[] = [
       { name: 'node.props.placeholder', type: 'string', defaultValue: "'Biểu mẫu nhập liệu & quản lý giao dịch'", description: { vi: 'Dòng mô tả ngắn bên dưới tiêu đề.', en: 'Subtitle description below header.' } },
       { name: 'children', type: 'React.ReactNode', description: { vi: 'Nội dung các Section / trường nhập bên trong.', en: 'Inner sections and fields.' } },
     ],
-    reactSnippet: `import { ForgeFormContainer } from '@uiforge-sdk/core'
+    reactSnippet: `import { ForgeFormContainer } from '@uiforge-sdk/core/runtime'
 
 export function OrderFormShell({ children }: { children: React.ReactNode }) {
   return (

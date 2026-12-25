@@ -146,8 +146,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
               {
                 t: isVi ? 'Giảm mạnh thời gian dựng màn hình' : 'Faster screen delivery',
                 d: isVi
-                  ? '40+ thành phần quản trị dựng sẵn (Form, DataGrid sửa trực tiếp, Lọc nâng cao, Biểu đồ, Mã vạch, Audit, Bình luận) dùng chung một chuẩn cấu hình.'
-                  : '40+ business-ready components (forms, inline editable grids, filters, charts, barcodes, audit timelines, comments) sharing one consistent schema.',
+                  ? '44 thành phần quản trị dựng sẵn (Form, DataGrid sửa trực tiếp, Lọc nâng cao, Biểu đồ, Mã vạch, Audit, Bình luận) dùng chung một chuẩn cấu hình.'
+                  : '44 business-ready components (forms, inline editable grids, filters, charts, barcodes, audit timelines, comments) sharing one consistent schema.',
               },
               {
                 t: isVi ? 'Phân quyền & kiểm soát chặt chẽ' : 'Built-in governance',
@@ -187,8 +187,8 @@ export function renderFrontendGuide(slug: string, locale: Locale): ReactNode | n
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core v2.3.0 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: gắn lõi Backend (.NET 8), gắn gói Frontend tách Runtime/Studio và đảm bảo thứ tự nạp CSS.'
-              : 'Integrating UIForge Core v2.3.0 takes 3 clean steps: wire the .NET 8 backend, connect the split Frontend Runtime/Studio entrypoints, and follow the CSS import order.'}
+              ? 'UIForge Core v2.3.2 tích hợp vào dự án ứng dụng của bạn theo 3 bước gọn gàng: cấu hình registry private (.npmrc / nuget.config) & biến môi trường bắt buộc, gắn lõi Backend (.NET 8) và gắn gói Frontend tách Runtime/Studio.'
+              : 'Integrating UIForge Core v2.3.2 takes 3 clean steps: configure private registries (.npmrc / nuget.config) & required secrets, wire the .NET 8 backend, and connect the split Frontend Runtime/Studio entrypoints.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -218,19 +218,28 @@ builder.Services.AddScoped(sp =>
     return new AppDbContext(options);
 });
 
-// 2. Đăng ký lõi UIForge Core v2.3.0 (Auto-Schema, Auth, Rate Limiting, Metadata, MCP, SignalR)
+// 2. Đăng ký lõi UIForge Core v2.3.2 (Auto-Schema, Auth, Rate Limiting, Metadata, MCP, SignalR)
+builder.Services.AddProblemDetails();
 builder.Services.AddUIForgeCore<AppDbContext>(builder.Configuration);
 builder.Services.AddUIForgeJwtAuthentication(builder.Configuration);
 builder.Services.AddUIForgeRateLimiting(builder.Configuration);
+builder.Services.AddCors(options =>
+{
+    var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+    options.AddPolicy("HostCors", policy =>
+        policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().AllowCredentials());
+});
 builder.Services.AddControllers().AddUIForgeControllers();
 builder.Services.AddSignalR();
 
 // (Tùy chọn) Đăng ký module nghiệp vụ riêng của bạn
-// builder.Services.AddUIForgePlugin<MyBusinessPlugin>();
+// builder.Services.AddUIForgePlugin<MyBusinessPlugin>(builder.Configuration);
 
 var app = builder.Build();
 
+app.UseUIForgeExceptionHandler();
 app.UseUIForgeSecurityHeaders();
+app.UseCors("HostCors");
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -279,8 +288,22 @@ export function App() {
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? 'Bước 3: Thứ tự nạp CSS chuẩn' : 'Step 3: CSS Import Order'}
+            {isVi ? 'Bước 3: Thứ tự nạp CSS, Registry & Biến môi trường bắt buộc' : 'Step 3: CSS Order, Private Registries & Required Secrets'}
           </h2>
+          <CodeBlock
+            language="bash"
+            title=".npmrc / nuget.config / Required Environment Variables"
+            code={`# .npmrc (Frontend private GitHub Packages)
+@uiforge-sdk:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=\${GITHUB_TOKEN}
+
+# nuget.config (Backend private GitHub Packages)
+# Add packageSource "https://nuget.pkg.github.com/uiforge-sdk/index.json"
+
+# Required secrets (Production fail-fast)
+UIFORGE_SECRET_MASTER_KEY=<base64-or-32-byte-random-key>
+UIFORGE_INIT_ADMIN_PASSWORD=<strong-initial-admin-password>`}
+          />
           <Callout type="info" title={isVi ? 'Giữ ổn định giao diện khi dùng cùng Tailwind' : 'Preventing Tailwind Cascade Conflicts'}>
             {isVi
               ? 'Trong src/main.tsx, luôn import ./index.css của ứng dụng trước khi import App (nơi nạp @uiforge-sdk/core/style.css) để các lớp nền tảng và lưới hộp thoại của Core không bị ghi đè.'
@@ -311,8 +334,8 @@ export function App() {
                   </td>
                   <td className="px-4 py-3">
                     {isVi
-                      ? '40+ Components, ComponentRenderer, PermissionGuard, 11 Core Engines SDK, Auth & Stores'
-                      : '40+ Components, ComponentRenderer, PermissionGuard, 11 Core Engines SDK, Auth & Stores'}
+                      ? '44 Components, ComponentRenderer, PermissionGuard, 11 Core Engines SDK, Auth & Stores'
+                      : '44 Components, ComponentRenderer, PermissionGuard, 11 Core Engines SDK, Auth & Stores'}
                   </td>
                   <td className="px-4 py-3">
                     {isVi ? 'Mọi màn hình người dùng cuối & các file *.bl.ts' : 'End-user screens & all *.bl.ts logic modules'}
@@ -400,8 +423,8 @@ setDefaultTheme({
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'Thư viện UIForge Core cung cấp sẵn 40+ thành phần hướng thẳng vào nhu cầu phần mềm quản trị doanh nghiệp. Bấm vào bất kỳ thẻ nào bên dưới để xem rõ tác dụng, kịch bản dùng thử trực tiếp và bảng thuộc tính.'
-              : 'UIForge Core ships 40+ components tailored for business software. Click any card below to view its practical use cases, interactive scenarios, and props reference.'}
+              ? 'Thư viện UIForge Core cung cấp sẵn 44 thành phần hướng thẳng vào nhu cầu phần mềm quản trị doanh nghiệp. Bấm vào bất kỳ thẻ nào bên dưới để xem rõ tác dụng, kịch bản dùng thử trực tiếp và bảng thuộc tính.'
+              : 'UIForge Core ships 44 components tailored for business software. Click any card below to view its practical use cases, interactive scenarios, and props reference.'}
           </p>
           <ComponentsDirectoryWidget locale={locale} />
         </div>
@@ -475,13 +498,12 @@ setDefaultTheme({
             code={`import { defineBL, registerBL } from '@uiforge-sdk/core/runtime'
 
 const orderBL = defineBL({
-  async beforeSave(ctx) {
-    const rec = ctx.uiforge.data.getFormRecord(ctx.formId)
-    if (!rec.VendorId) {
-      ctx.uiforge.ui.warn('Vui lòng chọn Nhà cung cấp trước khi lưu.')
-      return { allow: false }
+  async beforeSave(entity, ctx) {
+    if (!entity?.VendorId) {
+      ctx?.uiforge?.ui?.warn('Vui lòng chọn Nhà cung cấp trước khi lưu.')
+      return { valid: false, message: 'Vui lòng chọn Nhà cung cấp trước khi lưu.' }
     }
-    return { allow: true }
+    return { valid: true }
   },
 })
 

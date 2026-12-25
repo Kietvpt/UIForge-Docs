@@ -47,7 +47,7 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
       vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @uiforge-sdk/core/runtime + lazy studio vào ứng dụng của bạn.',
       en: '3 clean steps to wire UIForge.Core (.NET 8) and @uiforge-sdk/core/runtime + lazy studio into your host app.',
     },
-    badge: 'v2.3.0',
+    badge: 'v2.3.2',
     keywords: ['quick start', 'install', 'runtime', 'studio', 'Program.cs', 'css'],
   },
   {
@@ -65,12 +65,12 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
   {
     slug: 'components-overview',
     section: 'components-logic',
-    title: { vi: 'Tổng quan 40+ Components & DataGrid', en: '40+ Components & DataGrid Overview' },
+    title: { vi: 'Tổng quan 44 Components & DataGrid', en: '44 Components & DataGrid Overview' },
     summary: {
       vi: 'Bản đồ nhanh toàn bộ thư viện Components chia theo 5 nhóm chức năng, quy tắc ẩn/khóa động và năng lực DataGrid ERP.',
-      en: 'Visual directory of all 40+ components across 5 functional groups, declarative rules, and ERP DataGrid capabilities.',
+      en: 'Visual directory of all 44 components across 5 functional groups, declarative rules, and ERP DataGrid capabilities.',
     },
-    badge: '40+',
+    badge: '44',
     keywords: ['components', 'catalog', 'grid', 'ForgeTable', 'showExp', 'disabledExp'],
   },
   {
@@ -122,8 +122,8 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
     section: 'backend',
     title: { vi: 'Dữ liệu, Bảng động & API', en: 'Data, Dynamic Entities & API' },
     summary: {
-      vi: '28 bảng Core chuẩn (gồm ServerScripts, Secrets & WorkSessions), bảng nghiệp vụ động Runtime, 18 nhóm REST API và SignalR.',
-      en: '28 standard Core tables (incl. ServerScripts, Secrets & WorkSessions), runtime Dynamic Entities, 18 REST API controllers, and SignalR hub.',
+      vi: '28 bảng Core chuẩn (gồm ServerScripts, Secrets & WorkSessions), bảng nghiệp vụ động Runtime, 21 nhóm REST API và SignalR.',
+      en: '28 standard Core tables (incl. ServerScripts, Secrets & WorkSessions), runtime Dynamic Entities, 21 REST API controllers, and SignalR hub.',
     },
     badge: '28 Tables',
     keywords: ['entities', 'dynamic entity', 'odata', 'api', 'controllers', 'signalr', 'UIForgeHub'],

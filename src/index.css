@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@kietvpt/uiforge-core/style.css";
+@import "@uiforge-sdk/core/style.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "installCommand": "echo @uiforge:registry=https://npm.pkg.github.com > .npmrc && echo //npm.pkg.github.com/:_authToken=$GITHUB_TOKEN >> .npmrc && npm install",
+  "installCommand": "echo @uiforge-sdk:registry=https://npm.pkg.github.com > .npmrc && echo //npm.pkg.github.com/:_authToken=$GITHUB_TOKEN >> .npmrc && npm install && rm -f .npmrc",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [

@@ -44,7 +44,7 @@ export const navigationComponents: ComponentDocEntry[] = [
         en: 'In ComponentRenderer, ComponentType="Tabs" renders ForgeContainer for dynamic tab-stacking (ForgeTabStack). Use direct import of ForgeTabs for standalone tab bars.',
       },
     ],
-    reactSnippet: `import { ForgeTabs } from '@uiforge-sdk/core'
+    reactSnippet: `import { ForgeTabs } from '@uiforge-sdk/core/runtime'
 
 export function OrderTabs() {
   return (
@@ -103,7 +103,7 @@ export function OrderTabs() {
       { name: 'parentId', type: 'string | null', required: true, description: { vi: 'ID của node cha.', en: 'Parent node ID.' } },
       { name: 'renderChild', type: '(child: ComponentNode, flexConfig?) => React.ReactNode', required: true, description: { vi: 'Hàm render nội dung tab đang chọn (bắt buộc khi dùng độc lập).', en: 'Renderer callback for the active tab node (required in standalone usage).' } },
     ],
-    reactSnippet: `import { ForgeTabStack, ComponentRenderer } from '@uiforge-sdk/core'
+    reactSnippet: `import { ForgeTabStack, ComponentRenderer } from '@uiforge-sdk/core/runtime'
 
 <ForgeTabStack
   parentId="root"
@@ -219,7 +219,7 @@ export function OrderTabs() {
       { name: 'onClose', type: '() => void', required: true, description: { vi: 'Callback đóng modal.', en: 'Callback when closed.' } },
     ],
     reactSnippet: `import { useState } from 'react'
-import { ForgeSearchModal } from '@uiforge-sdk/core'
+import { ForgeSearchModal } from '@uiforge-sdk/core/runtime'
 
 export function VendorLookupDemo() {
   const [open, setOpen] = useState(false)
@@ -304,8 +304,8 @@ export function VendorLookupDemo() {
       en: 'Slide-over side drawer (right/left Portal, Escape close) for detail & EntityRef inspection.',
     },
     description: {
-      vi: 'ForgeDrawer (v1.2.0) mở bảng chi tiết trượt mượt mà mà không làm mất ngữ cảnh màn hình chính. Bật công tắc open ở cột bên phải để xem thử!',
-      en: 'ForgeDrawer (v1.2.0) opens a slide-over inspection panel without leaving the active page. Toggle open on the right to test!',
+      vi: 'ForgeDrawer mở bảng chi tiết trượt mượt mà mà không làm mất ngữ cảnh màn hình chính. Bật công tắc open ở cột bên phải để xem thử!',
+      en: 'ForgeDrawer opens a slide-over inspection panel without leaving the active page. Toggle open on the right to test!',
     },
     defaultNode: {
       id: 'demo_drawer_1',
@@ -356,8 +356,8 @@ export function VendorLookupDemo() {
       en: 'Internal Tab/Popup route trigger or XSS-safe external hyperlink.',
     },
     description: {
-      vi: 'ForgeLink (v1.2.0) hỗ trợ mở Feature nội bộ bằng targetRoute + openInPopup hoặc mở đường dẫn ngoài đã kiểm tra qua isSafeLinkUrl().',
-      en: 'ForgeLink (v1.2.0) navigates internally via NavigationEngine or opens validated external href URLs.',
+      vi: 'ForgeLink hỗ trợ mở Feature nội bộ bằng targetRoute + openInPopup hoặc mở đường dẫn ngoài đã kiểm tra qua isSafeLinkUrl().',
+      en: 'ForgeLink navigates internally via NavigationEngine or opens validated external href URLs.',
     },
     defaultNode: {
       id: 'demo_link_1',
@@ -365,7 +365,7 @@ export function VendorLookupDemo() {
       parentId: null,
       pageId: 'docs_playground',
       order: 7,
-      props: { label: 'Mở tài liệu UIForge', href: 'https://uiforgedemo.online/' },
+      props: { label: 'Mở Live Demo UIForge', href: 'https://uiforgedemo.online/' },
       style: {},
       events: [],
     },

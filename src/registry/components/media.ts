@@ -71,8 +71,8 @@ export const mediaComponents: ComponentDocEntry[] = [
       en: 'Single/Gallery image uploader with Ctrl+V Base64 paste, Zoom/Rotate Lightbox, and ConfirmDialog delete.',
     },
     description: {
-      vi: 'ForgeImageUploader (v1.2.0) hỗ trợ multiple=false/true, kết nối /api/core/files/upload và /api/core/files/base64, click ảnh để phóng to/xoay 90 độ.',
-      en: 'ForgeImageUploader (v1.2.0) supports single or multi-image galleries, multipart/Base64 uploads, Lightbox zoom/rotation, and confirmed deletion.',
+      vi: 'ForgeImageUploader hỗ trợ multiple=false/true, kết nối /api/core/files/upload và /api/core/files/base64, click ảnh để phóng to/xoay 90 độ.',
+      en: 'ForgeImageUploader supports single or multi-image galleries, multipart/Base64 uploads, Lightbox zoom/rotation, and confirmed deletion.',
     },
     defaultNode: {
       id: 'demo_image_1',
@@ -113,8 +113,8 @@ export const mediaComponents: ComponentDocEntry[] = [
       en: 'Embedded PDF previewer with Zoom controls, Open Tab, Download, and XSS-safe URL guard.',
     },
     description: {
-      vi: 'ForgePdfViewer (v1.2.0) hiển thị trực tiếp hóa đơn/hợp đồng PDF qua URL an toàn đã xác thực bằng isSafePdfUrl().',
-      en: 'ForgePdfViewer (v1.2.0) previews invoices and contracts inline with Zoom controls and isSafePdfUrl() validation.',
+      vi: 'ForgePdfViewer hiển thị trực tiếp hóa đơn/hợp đồng PDF qua URL an toàn đã xác thực bằng isSafePdfUrl().',
+      en: 'ForgePdfViewer previews invoices and contracts inline with Zoom controls and isSafePdfUrl() validation.',
     },
     defaultNode: {
       id: 'demo_pdf_1',

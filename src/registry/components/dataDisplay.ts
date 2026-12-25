@@ -142,7 +142,7 @@ export const dataDisplayComponents: ComponentDocEntry[] = [
       { name: 'node.props.columns', type: 'TableColumn[]', defaultValue: '8 built-in columns', description: { vi: 'Danh sách cột hiển thị.', en: 'Column definitions.' } },
       { name: 'node.props.pageSize', type: 'number', defaultValue: '10', description: { vi: 'Số dòng mỗi trang.', en: 'Rows per page.' } },
     ],
-    reactSnippet: `import { ForgeAdvancedGrid } from '@uiforge-sdk/core'
+    reactSnippet: `import { ForgeAdvancedGrid } from '@uiforge-sdk/core/runtime'
 
 export function ReportGrid() {
   return (
@@ -350,8 +350,8 @@ export function ReportGrid() {
       en: 'Zero-dependency crisp SVG Code128B Barcode & QR Code renderer.',
     },
     description: {
-      vi: 'ForgeBarcode (v1.2.0) chuyển giá trị trường DataEngine thành mã vạch Code128B hoặc QR Code dạng SVG chuẩn in tem kho / hóa đơn.',
-      en: 'ForgeBarcode (v1.2.0) renders scalable SVG Code128B barcodes or QR codes directly from bound values.',
+      vi: 'ForgeBarcode chuyển giá trị trường DataEngine thành mã vạch Code128B hoặc QR Code dạng SVG chuẩn in tem kho / hóa đơn.',
+      en: 'ForgeBarcode renders scalable SVG Code128B barcodes or QR codes directly from bound values.',
     },
     defaultNode: {
       id: 'demo_barcode_1',
@@ -396,8 +396,8 @@ export function ReportGrid() {
       en: 'Declarative ERP status pill mapping values via statusMap semantic variants.',
     },
     description: {
-      vi: 'ForgeStatusBadge (v1.2.0) tự động ánh xạ mã trạng thái từ DataEngine sang nhãn hiển thị tiếng Việt/Anh và màu ngữ nghĩa kèm chấm trạng thái.',
-      en: 'ForgeStatusBadge (v1.2.0) maps raw status codes to localized labels and semantic badge colors.',
+      vi: 'ForgeStatusBadge tự động ánh xạ mã trạng thái từ DataEngine sang nhãn hiển thị tiếng Việt/Anh và màu ngữ nghĩa kèm chấm trạng thái.',
+      en: 'ForgeStatusBadge maps raw status codes to localized labels and semantic badge colors.',
     },
     defaultNode: {
       id: 'demo_statusbadge_1',
@@ -447,8 +447,8 @@ export function ReportGrid() {
       en: 'Vertical audit timeline displaying oldValue → newValue diffs and highlighted reasonOfChange.',
     },
     description: {
-      vi: 'ForgeAuditTimeline (v1.2.0) tự động đọc /api/core/audit/{entityName}/{recordId} (hoặc props.auditItems) và hiển thị lịch sử thay đổi đầy đủ từ AuditLogs.',
-      en: 'ForgeAuditTimeline (v1.2.0) fetches /api/core/audit/{entityName}/{recordId} (or static auditItems) to render full change diffs.',
+      vi: 'ForgeAuditTimeline tự động đọc /api/core/audit/{entityName}/{recordId} (hoặc props.auditItems) và hiển thị lịch sử thay đổi đầy đủ từ AuditLogs.',
+      en: 'ForgeAuditTimeline fetches /api/core/audit/{entityName}/{recordId} (or static auditItems) to render full change diffs.',
     },
     defaultNode: {
       id: 'demo_audit_1',
@@ -501,8 +501,8 @@ export function ReportGrid() {
       en: 'Record-scoped discussion thread with @mention highlighting and ConfirmDialog-protected delete.',
     },
     description: {
-      vi: 'ForgeCommentThread (v1.2.0) bóc tách & highlight @username trực tiếp và kết nối CommentsController (/api/core/comments/{entity}/{id}).',
-      en: 'ForgeCommentThread (v1.2.0) extracts and highlights @mentions and integrates with /api/core/comments/{entity}/{id}.',
+      vi: 'ForgeCommentThread bóc tách & highlight @username trực tiếp và kết nối CommentsController (/api/core/comments/{entity}/{id}).',
+      en: 'ForgeCommentThread extracts and highlights @mentions and integrates with /api/core/comments/{entity}/{id}.',
     },
     defaultNode: {
       id: 'demo_comment_1',
@@ -538,8 +538,8 @@ export function ReportGrid() {
       en: 'Real-time notification bell with unread badge and popover wired to useRealtimeEngine.',
     },
     description: {
-      vi: 'ForgeNotificationCenter (v1.2.0) hiển thị thông báo đẩy từ SignalR, hỗ trợ đánh dấu đã đọc từng mục hoặc toàn bộ.',
-      en: 'ForgeNotificationCenter (v1.2.0) surfaces SignalR notifications with mark-read and clear actions.',
+      vi: 'ForgeNotificationCenter hiển thị thông báo đẩy từ SignalR, hỗ trợ đánh dấu đã đọc từng mục hoặc toàn bộ.',
+      en: 'ForgeNotificationCenter surfaces SignalR notifications with mark-read and clear actions.',
     },
     defaultNode: {
       id: 'demo_notif_1',
