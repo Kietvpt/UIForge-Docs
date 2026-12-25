@@ -21,7 +21,7 @@ export function renderBackendGuide(slug: string, locale: Locale): ReactNode | nu
           </h2>
           <CodeBlock
             language="json"
-            title="appsettings.json (Production v2.3.2)"
+            title="appsettings.json (Production v2.3.3)"
             code={`{
   "Database": {
     "Provider": "PostgreSQL"
@@ -96,7 +96,7 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '3. Runtime Server-Side JS Sandbox (Jint 4) & Kho bí mật AES-256-GCM (v2.3.2)' : '3. Runtime Server-Side JS Sandbox (Jint 4) & AES-256-GCM Secrets Vault (v2.3.2)'}
+            {isVi ? '3. Runtime Server-Side JS Sandbox (Jint 4) & Kho bí mật AES-256-GCM (v2.3.3)' : '3. Runtime Server-Side JS Sandbox (Jint 4) & AES-256-GCM Secrets Vault (v2.3.3)'}
           </h2>
           <p>
             {isVi
@@ -168,8 +168,8 @@ builder.Services.AddUIForgeEntityHook<VendorAuditHook>(); // Native C# Order < 1
           </h2>
           <Callout type="tip" title={isVi ? 'Mở rộng cấu trúc dữ liệu không cần biên dịch lại' : 'Extend Data Models Without Redeploying'}>
             {isVi
-              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.3.2 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy trên PostgreSQL, SQL Server hoặc SQLite rồi dùng ngay với Generic CRUD, OData Filter và DataGrid. Mọi bảng nội bộ của Core đều được bảo vệ và ẩn khỏi MCP reflection.'
-              : 'Alongside standard C# EF Core models, UIForge Core v2.3.2 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids. All internal Core system tables are protected and hidden from MCP reflection.'}
+              ? 'Ngoài các bảng EF Core truyền thống viết bằng C#, UIForge Core v2.3.3 cho phép định nghĩa thêm bảng và cột nghiệp vụ ngay lúc chạy trên PostgreSQL, SQL Server hoặc SQLite rồi dùng ngay với Generic CRUD, OData Filter và DataGrid. Mọi bảng nội bộ của Core đều được bảo vệ và ẩn khỏi MCP reflection.'
+              : 'Alongside standard C# EF Core models, UIForge Core v2.3.3 lets you define new business tables and fields at runtime on PostgreSQL, SQL Server, or SQLite and immediately use them with Generic CRUD, OData filters, and DataGrids. All internal Core system tables are protected and hidden from MCP reflection.'}
           </Callout>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">

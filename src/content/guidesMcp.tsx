@@ -12,8 +12,8 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
         <div className="space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
             {isVi
-              ? 'UIForge Core v2.3.2 tích hợp sẵn máy chủ chuẩn mở MCP (Model Context Protocol) ngay tại endpoint POST /mcp của Backend .NET 8 với 30 công cụ chuẩn hóa, khóa phân quyền chi tiết, Zero-Trust Hard Gates tại Server, Bộ não Phiên làm việc bền vững (Zero-Amnesia) và Hoàn tác 4 lớp chỉ bằng 1 chạm.'
-              : 'UIForge Core v2.3.2 ships a native MCP (Model Context Protocol) server at POST /mcp on .NET 8 with 30 structured tools, granular scopes, Server-Side Zero-Trust Hard Gates, Persistent Session Brain (Zero-Amnesia resume), and 1-click 4-layer rollback.'}
+              ? 'UIForge Core v2.3.3 tích hợp sẵn máy chủ chuẩn mở MCP (Model Context Protocol) ngay tại endpoint POST /mcp của Backend .NET 8 với 30 công cụ chuẩn hóa, khóa phân quyền chi tiết, Zero-Trust Hard Gates tại Server, Bộ não Phiên làm việc bền vững (Zero-Amnesia) và Hoàn tác 4 lớp chỉ bằng 1 chạm.'
+              : 'UIForge Core v2.3.3 ships a native MCP (Model Context Protocol) server at POST /mcp on .NET 8 with 30 structured tools, granular scopes, Server-Side Zero-Trust Hard Gates, Persistent Session Brain (Zero-Amnesia resume), and 1-click 4-layer rollback.'}
           </p>
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -40,7 +40,7 @@ export function renderMcpGuide(slug: string, locale: Locale): ReactNode | null {
           />
 
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {isVi ? '2. Toàn bộ 30 Công cụ MCP (v2.3.2)' : '2. Complete 30 MCP Tools (v2.3.2)'}
+            {isVi ? '2. Toàn bộ 30 Công cụ MCP (v2.3.3)' : '2. Complete 30 MCP Tools (v2.3.3)'}
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left text-xs sm:text-sm">

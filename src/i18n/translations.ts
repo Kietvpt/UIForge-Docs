@@ -58,7 +58,7 @@ export const translations = {
         'Chuyển các kịch bản mẫu hoặc chỉnh thuộc tính bên phải để xem thành phần thật phản hồi ngay lập tức.',
     },
     home: {
-      badge: 'UIForge Core v2.3.2',
+      badge: 'UIForge Core v2.3.3',
       titleLine1: 'Tập trung vào nghiệp vụ của bạn.',
       titleLine2: 'Phần nền tảng lõi để UIForge lo.',
       subtitle:
@@ -135,7 +135,7 @@ export const translations = {
         'Switch scenarios or adjust properties on the right to see the real component respond immediately.',
     },
     home: {
-      badge: 'UIForge Core v2.3.2',
+      badge: 'UIForge Core v2.3.3',
       titleLine1: 'Focus on your business logic.',
       titleLine2: 'Let UIForge handle the foundation.',
       subtitle:

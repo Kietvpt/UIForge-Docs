@@ -1,8 +1,8 @@
-# UIForge Docs (`v2.3.2`)
+# UIForge Docs (`v2.3.3`)
 
-Cổng tài liệu chính thức song ngữ **Việt – Anh (`VI / EN`)** và **Live Component Playground** cho **UIForge Core `v2.3.2`** — nền tảng **Enterprise Low-Code & AI-Native Framework** trung lập nghiệp vụ (100% Domain-Agnostic).
+Cổng tài liệu chính thức song ngữ **Việt – Anh (`VI / EN`)** và **Live Component Playground** cho **UIForge Core `v2.3.3`** — nền tảng **Enterprise Low-Code & AI-Native Framework** trung lập nghiệp vụ (100% Domain-Agnostic).
 
-## Điểm mới nổi bật trong phiên bản `v2.3.2`
+## Điểm mới nổi bật trong phiên bản `v2.3.3`
 
 - **Multi-DB Support Chính Thức:** Hỗ trợ đầy đủ **PostgreSQL (`TIMESTAMPTZ`/`BIGINT`), Microsoft SQL Server, và SQLite** với Auto-Schema Bootstrap (`UseUIForgeAutoSchemaAsync`).
 - **44 Enterprise Components & `@uiforge-sdk/core` Multi-Entrypoint:** Tách sạch `@uiforge-sdk/core/runtime`, `@uiforge-sdk/core/studio`, `@uiforge-sdk/core/style.css` (cô lập CSS `.uiforge-app-root`, 3-tier `ForgeErrorBoundary`, Air-Gapped Monaco 3s fallback).

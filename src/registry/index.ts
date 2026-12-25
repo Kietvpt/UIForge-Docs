@@ -47,7 +47,7 @@ export const GUIDE_PAGES: GuideDocEntry[] = [
       vi: '3 bước gọn gàng để tích hợp UIForge.Core (.NET 8) và @uiforge-sdk/core/runtime + lazy studio vào ứng dụng của bạn.',
       en: '3 clean steps to wire UIForge.Core (.NET 8) and @uiforge-sdk/core/runtime + lazy studio into your host app.',
     },
-    badge: 'v2.3.2',
+    badge: 'v2.3.3',
     keywords: ['quick start', 'install', 'runtime', 'studio', 'Program.cs', 'css'],
   },
   {
